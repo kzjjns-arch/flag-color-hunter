@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>นักล่าสีธง - เกมตามล่าสีรอบตัว</title>
+  <!-- โหลดฟอนต์ไทยน่ารักจาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FFFDF4;
+      --bg-dots: #F2E9D0;
+      --ink: #22223B;
+      --muted: #5C5B74;
+      --card-bg: #FFFFFF;
+      --yellow: #FFD93D;
+      --yellow-dark: #F4B400;
+      --blue: #4D96FF;
+      --blue-dark: #2B6CB0;
+      --red: #FF6B6B;
+      --red-dark: #D94848;
+      --green: #6BCB77;
+      --green-dark: #3D994B;
+      --orange: #FF9F43;
+      --border: 3px solid #22223B;
+      --shadow-sm: 0 3px 0 #22223B;
+      --shadow-md: 0 5px 0 #22223B;
+      --shadow-lg: 0 7px 0 #22223B;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--bg-dots) 2px, transparent 2px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: 'Mali', 'Itim', 'Tahoma', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* กรอบหลักสำหรับมือถือแนวตั้ง */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* แถบด้านบน */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #22223B;
+    }
+
+    /* การ์ดสไตล์หนังสือภาพเด็ก */
+    .card {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .card-yellow { background: #FFF8D6; }
+    .card-blue { background: #EBF4FF; }
+    .card-green { background: #EAFBEF; }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .title-big {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ปุ่มกดแบบยุบตัวได้ */
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: var(--border);
+      box-shadow: var(--shadow-md);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--yellow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #22223B;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: var(--ink); }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-white { background: var(--card-bg); color: var(--ink); }
+    .btn-orange { background: var(--orange); color: var(--ink); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      width: auto;
+    }
+
+    /* หน้าจอหลัก */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* สถิติผู้เล่น */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* ตัวเลือกโหมดและระดับความยาก */
+    .section-label {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-grid-2 { grid-template-columns: 1fr 1fr; }
+    .choice-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .choice-card {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .choice-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #22223B;
+    }
+
+    .choice-card.selected {
+      background: var(--yellow);
+      box-shadow: var(--shadow-md);
+    }
+
+    .choice-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .choice-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .choice-card.selected .choice-desc {
+      color: var(--ink);
+    }
+
+    /* หน้าจอเล่นเกม: แถบสถานะ */
+    .play-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-timer.warning {
+      background: var(--red);
+      color: #FFFFFF;
+      animation: pulseWarn 0.7s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    /* กรอบธงปริศนา */
+    .flag-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flag-frame {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3 / 2;
+      border: var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #EEE;
+      position: relative;
+    }
+
+    .flag-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mystery-badge {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* ช่องสีให้ผู้เล่นเลือกถ่าย */
+    .color-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .color-slot {
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      position: relative;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .color-slot:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #22223B;
+    }
+
+    .color-slot.done {
+      background: #EAFBEF;
+    }
+
+    .swatch-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .slot-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .slot-score {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .color-slot.done .slot-score {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .tip-banner {
+      background: #FFF8D6;
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    /* หน้าจอกล้อง */
+    .camera-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .target-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .target-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+    }
+
+    .viewfinder-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 52dvh;
+      background: #1A1A2E;
+      border: var(--border);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #cameraVideo, #uploadedPreview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* วงเล็งตรงกลางจอ */
+    .reticle-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reticle-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 0 0 3px #22223B, inset 0 0 0 2px #22223B;
+      position: relative;
+    }
+
+    .reticle-box::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid #22223B;
+      transform: translate(-50%, -50%);
+    }
+
+    .reticle-label {
+      margin-top: 10px;
+      background: rgba(34, 34, 59, 0.88);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* หน้าแจ้งเตือนสิทธิ์กล้อง */
+    .camera-fallback {
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+
+    .camera-fallback p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+    }
+
+    .shutter-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .shutter-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 4px solid var(--ink);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .shutter-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #22223B;
+    }
+
+    /* การ์ดแสดงผลหลังถ่ายแต่ละสี */
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .compare-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-swatch {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .score-big {
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .encourage-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* หน้าสรุปผลและเฉลย */
+    .reveal-country {
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .knowledge-card {
+      background: #FFF8D6;
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .knowledge-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .knowledge-body {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #F8FAFC;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .summary-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+
+    /* กล่องข้อความในหน้าเว็บ (แทน alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 34, 59, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card-bg);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- แถบด้านบน -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+          <line x1="4" y1="22" x2="4" y2="15"/>
+        </svg>
+        <span>นักล่าสีธง</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btnSoundToggle" class="icon-btn" type="button" aria-label="เปิดหรือปิดเสียง">
+          <svg id="iconSoundOn" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="btnHelp" class="icon-btn" type="button" aria-label="วิธีเล่น">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- หน้าจอ 1: หน้าแรก -->
+    <section id="screenHome" class="screen active">
+      <div class="card card-yellow" style="text-align:center;">
+        <h1 class="title-big">ตามล่าสีธงชาติรอบตัว!</h1>
+        <p class="subtitle" style="margin-top:6px;">
+          สุ่มธงปริศนาจากครบ 195 ประเทศทั่วโลก แล้วออกไปหาสีรอบตัวมาถ่ายรูปเก็บคะแนนกัน!
+        </p>
+      </div>
+
+      <!-- สถิติคะแนนสูงสุดและจำนวนรอบ -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-icon" style="background:var(--yellow);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">คะแนนสูงสุด</div>
+            <div class="stat-value" id="statHighScore">0%</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background:var(--green);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">เล่นไปแล้ว</div>
+            <div class="stat-value" id="statRounds">0 รอบ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- เลือกโหมดการเล่น -->
+      <div class="card">
+        <div class="section-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>เลือกโหมดการเล่น</span>
+        </div>
+        <div class="choice-grid choice-grid-2" id="modeChoices">
+          <button type="button" class="choice-card selected" data-mode="relaxed">
+            <span class="choice-title">โหมดสบายๆ</span>
+            <span class="choice-desc">ไม่จับเวลา ถ่ายซ้ำได้เรื่อยๆ</span>
+          </button>
+          <button type="button" class="choice-card" data-mode="timed">
+            <span class="choice-title">โหมดจับเวลา</span>
+            <span class="choice-desc">แข่งกับเวลา สนุกตื่นเต้น</span>
+          </button>
+        </div>
+
+        <div class="section-label" style="margin-top:16px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-4"/>
+          </svg>
+          <span>เลือกระดับความยาก</span>
+        </div>
+        <div class="choice-grid choice-grid-3" id="diffChoices">
+          <button type="button" class="choice-card selected" data-diff="easy">
+            <span class="choice-title">ง่าย</span>
+            <span class="choice-desc">ธง 2 สี<br><span class="diff-time-hint">ไม่จับเวลา</span></span>
+          </button>
+          <button type="button" class="choice-card" data-diff="medium">
+            <span class="choice-title">กลาง</span>
+            <span class="choice-desc">ธง 3 สี<br><span class="diff-time-hint">ไม่จับเวลา</span></span>
+          </button>
+          <button type="button" class="choice-card" data-diff="hard">
+            <span class="choice-title">ยาก</span>
+            <span class="choice-desc">ธง 4 สี<br><span class="diff-time-hint">ไม่จับเวลา</span></span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnStartGame" class="btn btn-green" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>เริ่มล่าสีธงเลย!</span>
+      </button>
+    </section>
+
+    <!-- หน้าจอ 2: กระดานธงและเลือกสีที่จะถ่าย -->
+    <section id="screenHunt" class="screen">
+      <div class="play-hud">
+        <button id="btnQuitRound" class="btn btn-white btn-sm" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <span>ออก</span>
+        </button>
+        <div id="hudTimer" class="hud-pill hud-timer hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="timerText">60 วิ</span>
+        </div>
+        <div class="hud-pill">
+          <span id="hudProgress">0 / 2 สี</span>
+        </div>
+      </div>
+
+      <div class="card flag-stage">
+        <span class="mystery-badge">ประเทศปริศนา ???</span>
+        <div class="flag-frame" id="huntFlagBox"></div>
+        <p class="subtitle">แตะที่ช่องสีด้านล่างเพื่อเปิดกล้องถ่ายสีนั้นเลย (ถ่ายซ้ำได้นะ)</p>
+
+        <div class="color-slots" id="colorSlots"></div>
+
+        <div class="tip-banner">
+          <svg width="22" height="22" style="flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+          </svg>
+          <span>ถ่ายตรงที่มีแสงสว่างพอ ไม่มีเงา จะได้คะแนนดีขึ้น</span>
+        </div>
+
+        <button id="btnFinishEarly" class="btn btn-blue hidden" type="button">
+          <span>เฉลยธงและดูคะแนนรวม!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- หน้าจอ 3: กล้องถ่ายสี -->
+    <section id="screenCamera" class="screen">
+      <div class="camera-header">
+        <button id="btnBackToHunt" class="btn btn-white btn-sm" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <span>กลับ</span>
+        </button>
+        <div class="target-chip">
+          <span class="target-dot" id="camTargetDot"></span>
+          <span id="camTargetName">กำลังหาสี...</span>
+        </div>
+      </div>
+
+      <div class="viewfinder-wrap">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <img id="uploadedPreview" class="hidden" alt="ภาพที่เลือก" />
+
+        <div class="reticle-overlay" id="reticleOverlay">
+          <div class="reticle-box"></div>
+          <div class="reticle-label">เล็งสีให้อยู่ในกรอบกลาง</div>
+        </div>
+
+        <!-- กรณีไม่ได้รับสิทธิ์กล้อง -->
+        <div id="cameraFallback" class="camera-fallback hidden">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFD93D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <line x1="2" y1="2" x2="22" y2="22"/>
+          </svg>
+          <h3>เปิดกล้องไม่ได้</h3>
+          <p id="cameraErrorMsg">
+            เบราว์เซอร์ยังไม่ได้รับอนุญาตให้ใช้กล้อง หรืออุปกรณ์นี้ไม่มีกล้องหลัง แต่ไม่ต้องห่วง เลือกรูปจากเครื่องมาวัดสีแทนได้เลย!
+          </p>
+          <button id="btnRetryCamera" class="btn btn-yellow btn-sm" type="button">ลองเปิดกล้องอีกครั้ง</button>
+        </div>
+      </div>
+
+      <div class="tip-banner">
+        <svg width="20" height="20" style="flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+        </svg>
+        <span>ถ่ายตรงที่มีแสงสว่างพอ ไม่มีเงา จะได้คะแนนดีขึ้น</span>
+      </div>
+
+      <div class="shutter-row">
+        <label class="btn btn-white btn-sm" for="fileUploadInput" style="cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>เลือกรูปจากเครื่อง</span>
+        </label>
+        <input id="fileUploadInput" type="file" accept="image/*" class="hidden" />
+
+        <button id="btnSnap" class="shutter-btn" type="button" aria-label="ถ่ายรูปวัดสี">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- หน้าจอ 4: แสดงผลสีที่ถ่ายได้ -->
+    <section id="screenResult" class="screen">
+      <div class="card" style="text-align:center;">
+        <h2 style="font-size:1.25rem;">ความเหมือนของสี</h2>
+
+        <div class="compare-row">
+          <div class="compare-box">
+            <div class="compare-swatch" id="resTargetSwatch"></div>
+            <span class="compare-label">สีของธง</span>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          <div class="compare-box">
+            <div class="compare-swatch" id="resCapturedSwatch"></div>
+            <span class="compare-label">สีที่ถ่ายได้</span>
+          </div>
+        </div>
+
+        <div class="score-big" id="resScoreAnim">0%</div>
+        <div class="encourage-text" id="resEncourage">เก่งมาก!</div>
+      </div>
+
+      <button id="btnResultKeep" class="btn btn-green" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>เก็บสีนี้ไว้เลย!</span>
+      </button>
+
+      <button id="btnResultRetry" class="btn btn-white" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span>ลองถ่ายใหม่อีกที</span>
+      </button>
+    </section>
+
+    <!-- หน้าจอ 5: เฉลยประเทศและการ์ดความรู้ -->
+    <section id="screenReveal" class="screen">
+      <div class="card card-green" style="text-align:center;">
+        <span class="mystery-badge" id="revealReasonBadge">ภารกิจสำเร็จ!</span>
+        <div class="score-big" id="revealTotalScore" style="margin-top:8px;">0%</div>
+        <p class="subtitle" id="revealSubText">คะแนนเฉลี่ยรวมของคุณ</p>
+
+        <div class="flag-frame" id="revealFlagBox" style="margin:12px auto 10px;"></div>
+        <h2 class="reveal-country" id="revealCountryName">ประเทศไทย</h2>
+      </div>
+
+      <div class="knowledge-card">
+        <div class="knowledge-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+          <span>เกร็ดน่ารู้เกี่ยวกับธงนี้</span>
+        </div>
+        <p class="knowledge-body" id="revealFact"></p>
+      </div>
+
+      <div class="card">
+        <div class="section-label">สรุปคะแนนแต่ละสี</div>
+        <div class="summary-list" id="revealSummaryList"></div>
+      </div>
+
+      <button id="btnPlayAgain" class="btn btn-yellow" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span>เล่นรอบใหม่</span>
+      </button>
+      <button id="btnGoHome" class="btn btn-white" type="button">กลับหน้าแรก</button>
+    </section>
+  </div>
+
+  <!-- กล่องข้อความในหน้าเว็บ (ไม่ใช้ alert/confirm) -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="font-size:1.25rem;">วิธีเล่นนักล่าสีธง</h3>
+      <p id="modalMessage" style="font-size:0.95rem; line-height:1.55; color:var(--muted);"></p>
+      <div style="display:flex; gap:10px; margin-top:6px;">
+        <button id="modalBtnCancel" class="btn btn-white btn-sm hidden" style="flex:1;" type="button">ยกเลิก</button>
+        <button id="modalBtnOk" class="btn btn-yellow btn-sm" style="flex:1;" type="button">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แคนวาสซ่อนสำหรับคำนวณสีจากกล้อง/รูปภาพ -->
+  <canvas id="samplerCanvas" class="hidden"></canvas>
+
+  <script>
+    // ==========================================
+    // 1. ฐานข้อมูลธง 45 ประเทศทั่วโลก (วาดด้วย SVG)
+    // ==========================================
+    const FLAGS = [{"id": "af", "name": "อัฟกานิสถาน", "diff": "hard", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#D32011"}, {"name": "สีเขียว", "hex": "#007A36"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#000000\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#D32011\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#007A36\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/></svg>", "fact": "สีดำแทนอดีตที่ยากลำบาก สีแดงแทนความกล้าหาญ และสีเขียวแทนความเจริญรุ่งเรืองและความหวัง ตรงกลางมีตราแผ่นดินสีขาว"}, {"id": "am", "name": "อาร์เมเนีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D90012"}, {"name": "สีน้ำเงิน", "hex": "#0033A0"}, {"name": "สีส้ม", "hex": "#F2A800"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#D90012\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#0033A0\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#F2A800\"/></svg>", "fact": "สีแดงแทนความกล้าหาญ สีน้ำเงินแทนท้องฟ้าที่สงบสุข และสีส้มด้านล่างแทนความขยันขันแข็งและความคิดสร้างสรรค์ของชาวอาร์เมเนีย"}, {"id": "az", "name": "อาเซอร์ไบจาน", "diff": "hard", "colors": [{"name": "สีฟ้า", "hex": "#00B5E2"}, {"name": "สีแดง", "hex": "#EF3340"}, {"name": "สีเขียว", "hex": "#509E2F"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#00B5E2\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#EF3340\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#509E2F\"/><circle cx=\"145\" cy=\"100\" r=\"22\" fill=\"#FFFFFF\"/><circle cx=\"152\" cy=\"100\" r=\"18\" fill=\"#EF3340\"/><circle cx=\"176\" cy=\"100\" r=\"7\" fill=\"#FFFFFF\"/></svg>", "fact": "สีฟ้าสื่อถึงชนชาติเติร์ก สีแดงแทนความทันสมัยและก้าวหน้า สีเขียวแทนธรรมชาติ และมีพระจันทร์เสี้ยวกับดาว 8 แฉกสีขาวตรงกลาง"}, {"id": "bh", "name": "บาห์เรน", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#CE1126\"/><polygon points=\"0,0 85,0 115,20 85,40 115,60 85,80 115,100 85,120 115,140 85,160 115,180 85,200 0,200\" fill=\"#FFFFFF\"/></svg>", "fact": "รอยหยักสามเหลี่ยมสีขาว 5 แฉกที่แบ่งระหว่างสีขาวกับสีแดง หมายถึงหลักปฏิบัติสำคัญ 5 ประการของศาสนาอิสลาม"}, {"id": "bd", "name": "บังกลาเทศ", "diff": "easy", "colors": [{"name": "สีเขียว", "hex": "#006A4E"}, {"name": "สีแดง", "hex": "#F42A41"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#006A4E\"/><circle cx=\"135\" cy=\"100\" r=\"58\" fill=\"#F42A41\"/></svg>", "fact": "พื้นสีเขียวหมายถึงทุ่งหญ้าและธรรมชาติที่อุดมสมบูรณ์ ส่วนวงกลมสีแดงเยื้องซ้ายเล็กน้อยเพื่อให้ดูอยู่ตรงกลางเวลาธงโบกสะบัด"}, {"id": "bt", "name": "ภูฏาน", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FFCC33"}, {"name": "สีส้ม", "hex": "#FF4E12"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 300,0 0,200\" fill=\"#FFCC33\"/><polygon points=\"300,0 300,200 0,200\" fill=\"#FF4E12\"/><path d=\"M100 135 Q145 75 205 65 Q175 110 130 145 Z\" fill=\"#FFFFFF\"/></svg>", "fact": "ภูฏานมีชื่อว่าดินแดนมังกรสายฟ้า ตรงกลางธงจึงมีมังกรสีขาวถืออัญมณี แสดงถึงความบริสุทธิ์และความมั่งคั่งของประเทศบนเทือกเขาหิมาลัย"}, {"id": "bn", "name": "บรูไน", "diff": "hard", "colors": [{"name": "สีเหลือง", "hex": "#F7E017"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#CF1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#F7E017\"/><polygon points=\"0,30 300,145 300,175 0,60\" fill=\"#FFFFFF\"/><polygon points=\"0,60 300,175 300,200 0,85\" fill=\"#000000\"/><circle cx=\"150\" cy=\"100\" r=\"28\" fill=\"#CF1126\"/></svg>", "fact": "พื้นสีเหลืองเป็นสีประจำพระมหากษัตริย์ของบรูไน มีแถบเฉียงสีขาวและดำพาดผ่าน พร้อมตราแผ่นดินสีแดงรูปพระจันทร์เสี้ยวและร่มตรงกลาง"}, {"id": "kh", "name": "กัมพูชา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#032EA1"}, {"name": "สีแดง", "hex": "#E00025"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#032EA1\"/><rect y=\"50\" width=\"300\" height=\"100\" fill=\"#E00025\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#032EA1\"/><path d=\"M108 130 L108 110 L120 110 L120 96 L130 96 L130 85 L140 85 L150 70 L160 85 L170 85 L170 96 L180 96 L180 110 L192 110 L192 130 Z\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงกัมพูชาเป็นหนึ่งในไม่กี่ธงของโลกที่มีรูปสิ่งก่อสร้างอยู่ตรงกลาง นั่นคือปราสาทนครวัดสีขาวที่ยิ่งใหญ่และสวยงาม"}, {"id": "cn", "name": "จีน", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#EE1C25"}, {"name": "สีเหลือง", "hex": "#FFFF00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#EE1C25\"/><polygon points=\"52,26 58.7,43.3 76,44.7 61.1,54.3 66.4,71.1 52,60.8 37.6,71.1 42.9,54.3 28,44.7 45.3,43.3\" fill=\"#FFFF00\"/><circle cx=\"96\" cy=\"24\" r=\"7\" fill=\"#FFFF00\"/><circle cx=\"110\" cy=\"44\" r=\"7\" fill=\"#FFFF00\"/><circle cx=\"108\" cy=\"68\" r=\"7\" fill=\"#FFFF00\"/><circle cx=\"92\" cy=\"84\" r=\"7\" fill=\"#FFFF00\"/></svg>", "fact": "สีแดงเป็นสีแห่งความโชคดีและความสุขของชาวจีน ดาวดวงใหญ่ 1 ดวงและดาวเล็ก 4 ดวงล้อมรอบสื่อถึงความสามัคคีเป็นหนึ่งเดียว"}, {"id": "cy", "name": "ไซปรัส", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีส้ม", "hex": "#D57800"}, {"name": "สีเขียว", "hex": "#4E5B31"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><path d=\"M95 85 Q135 65 185 75 L205 60 L190 95 Q150 115 100 105 Z\" fill=\"#D57800\"/><path d=\"M110 135 Q150 150 190 135\" stroke=\"#4E5B31\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "fact": "ธงไซปรัสวาดรูปแผนที่เกาะของตัวเองไว้ตรงกลางเลย! สีส้มหมายถึงแร่ทองแดงที่มีมากบนเกาะ และช่อมะกอกสีเขียวแทนสันติภาพ"}, {"id": "ge", "name": "จอร์เจีย", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#FF0000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"130\" width=\"40\" height=\"200\" fill=\"#FF0000\"/><rect y=\"80\" width=\"300\" height=\"40\" fill=\"#FF0000\"/><rect x=\"52\" y=\"30\" width=\"22\" height=\"22\" fill=\"#FF0000\"/><rect x=\"226\" y=\"30\" width=\"22\" height=\"22\" fill=\"#FF0000\"/><rect x=\"52\" y=\"148\" width=\"22\" height=\"22\" fill=\"#FF0000\"/><rect x=\"226\" y=\"148\" width=\"22\" height=\"22\" fill=\"#FF0000\"/></svg>", "fact": "ธงจอร์เจียมีชื่อว่าธงห้ากางเขน สีขาวสื่อถึงความบริสุทธิ์และปัญญา ส่วนสีแดงสื่อถึงความกล้าหาญและความยุติธรรม"}, {"id": "in", "name": "อินเดีย", "diff": "medium", "colors": [{"name": "สีส้ม", "hex": "#FF9933"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#138808"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FF9933\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#138808\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"none\" stroke=\"#000080\" stroke-width=\"3.5\"/><circle cx=\"150\" cy=\"100\" r=\"4\" fill=\"#000080\"/></svg>", "fact": "สีส้มหมายถึงความกล้าหาญ สีขาวแทนความจริงและสันติภาพ สีเขียวแทนความอุดมสมบูรณ์ และมีกงล้อธรรมจักรสีน้ำเงินเข้มตรงกลาง"}, {"id": "id", "name": "อินโดนีเซีย", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#FF0000\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงนี้มีชื่อเล่นว่า ซังเมระห์ปูติฮ์ แปลว่าแดงขาว สีแดงหมายถึงร่างกายและความกล้าหาญ ส่วนสีขาวหมายถึงจิตใจที่บริสุทธิ์"}, {"id": "ir", "name": "อิหร่าน", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#239F40"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#DA0000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#239F40\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#DA0000\"/><circle cx=\"150\" cy=\"100\" r=\"18\" fill=\"none\" stroke=\"#DA0000\" stroke-width=\"4\"/></svg>", "fact": "สีเขียวหมายถึงการเติบโตและความสุข สีขาวหมายถึงสันติภาพ และสีแดงหมายถึงความกล้าหาญ มีสัญลักษณ์รูปดอกทิวลิปสีแดงอยู่ตรงกลาง"}, {"id": "iq", "name": "อิรัก", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#007A3D"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#CE1126\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#000000\"/><rect x=\"105\" y=\"92\" width=\"90\" height=\"16\" rx=\"4\" fill=\"#007A3D\"/></svg>", "fact": "ธงอิรักใช้ 4 สีอาหรับดั้งเดิม คือแดง ขาว ดำ และมีข้อความภาษาอาหรับสีเขียวอยู่ตรงกลางแถบสีขาว"}, {"id": "il", "name": "อิสราเอล", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#0038B8"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"22\" width=\"300\" height=\"24\" fill=\"#0038B8\"/><rect y=\"154\" width=\"300\" height=\"24\" fill=\"#0038B8\"/><polygon points=\"150,62 182,118 118,118\" fill=\"none\" stroke=\"#0038B8\" stroke-width=\"5\"/><polygon points=\"150,138 182,82 118,82\" fill=\"none\" stroke=\"#0038B8\" stroke-width=\"5\"/></svg>", "fact": "แถบสีน้ำเงินบนพื้นขาวได้แรงบันดาลใจจากผ้าคลุมสวดมนต์โบราณ และมีดาว 6 แฉกที่เรียกว่าดาราแห่งดาวิดอยู่ตรงกลาง"}, {"id": "jp", "name": "ญี่ปุ่น", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#BC002D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"60\" fill=\"#BC002D\"/></svg>", "fact": "วงกลมสีแดงตรงกลางหมายถึงดวงอาทิตย์ที่กำลังขึ้น ชาวญี่ปุ่นจึงเรียกประเทศตัวเองว่าดินแดนแห่งพระอาทิตย์อุทัย"}, {"id": "jo", "name": "จอร์แดน", "diff": "hard", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#007A3D"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#000000\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#007A3D\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#CE1126\"/><circle cx=\"48\" cy=\"100\" r=\"15\" fill=\"#FFFFFF\"/></svg>", "fact": "สามเหลี่ยมสีแดงทางซ้ายมีดาวสีขาว 7 แฉก ซึ่งหมายถึงเนินเขาทั้ง 7 ลูกที่เป็นที่ตั้งของกรุงอัมมาน เมืองหลวงของจอร์แดน"}, {"id": "kz", "name": "คาซัคสถาน", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#00AFCA"}, {"name": "สีเหลือง", "hex": "#FEC50C"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#00AFCA\"/><circle cx=\"150\" cy=\"92\" r=\"28\" fill=\"#FEC50C\"/><path d=\"M110 135 Q150 115 190 135\" stroke=\"#FEC50C\" stroke-width=\"8\" fill=\"none\"/></svg>", "fact": "สีฟ้าสดใสแทนท้องฟ้ากว้างใหญ่ไร้ขอบเขต ตรงกลางมีดวงอาทิตย์สีทองและนกอินทรีสยายปีก สื่อถึงอิสรภาพและความฝันอันยิ่งใหญ่"}, {"id": "kw", "name": "คูเวต", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#007A3D"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#007A3D\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#CE1126\"/><polygon points=\"0,0 80,66.7 80,133.4 0,200\" fill=\"#000000\"/></svg>", "fact": "สีทั้ง 4 บนธงคูเวตมาจากบทกวีอาหรับโบราณที่พูดถึงทุ่งหญ้าสีเขียว ความบริสุทธิ์สีขาว ดาบสีแดง และสนามรบสีดำ"}, {"id": "kg", "name": "คีร์กีซสถาน", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#E8112D"}, {"name": "สีเหลือง", "hex": "#FFEF00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#E8112D\"/><circle cx=\"150\" cy=\"100\" r=\"42\" fill=\"#FFEF00\"/><circle cx=\"150\" cy=\"100\" r=\"26\" fill=\"none\" stroke=\"#E8112D\" stroke-width=\"4\"/></svg>", "fact": "ดวงอาทิตย์สีเหลือง 40 แฉกตรงกลางมีลวดลายของหลังคากระโจมแบบดั้งเดิม ที่ชาวคีร์กีซใช้เป็นที่อยู่อาศัยกลางทุ่งหญ้าบนภูเขา"}, {"id": "la", "name": "ลาว", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีน้ำเงิน", "hex": "#002868"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#CE1126\"/><rect y=\"50\" width=\"300\" height=\"100\" fill=\"#002868\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#CE1126\"/><circle cx=\"150\" cy=\"100\" r=\"36\" fill=\"#FFFFFF\"/></svg>", "fact": "วงกลมสีขาวตรงกลางหมายถึงพระจันทร์เต็มดวงที่ส่องสว่างเหนือแม่น้ำโขง และยังเป็นสัญลักษณ์ของความสามัคคีของชาวลาว"}, {"id": "lb", "name": "เลบานอน", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#EE161F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#00A651"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#EE161F\"/><rect y=\"50\" width=\"300\" height=\"100\" fill=\"#FFFFFF\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#EE161F\"/><polygon points=\"150,62 124,124 176,124\" fill=\"#00A651\"/><rect x=\"145\" y=\"124\" width=\"10\" height=\"14\" fill=\"#00A651\"/></svg>", "fact": "ตรงกลางธงมีรูปต้นซีดาร์สีเขียว ซึ่งเป็นต้นไม้เก่าแก่และแข็งแรงมากที่ขึ้นอยู่บนภูเขาของเลบานอน ส่วนสีขาวหมายถึงหิมะบนยอดเขา"}, {"id": "my", "name": "มาเลเซีย", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CC0001"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#010066"}, {"name": "สีเหลือง", "hex": "#FFCC00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"0\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"29\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"58\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"87\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"116\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"145\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect y=\"174\" width=\"300\" height=\"15\" fill=\"#CC0001\"/><rect width=\"150\" height=\"114\" fill=\"#010066\"/><circle cx=\"66\" cy=\"57\" r=\"28\" fill=\"#FFCC00\"/><circle cx=\"76\" cy=\"57\" r=\"23\" fill=\"#010066\"/><circle cx=\"106\" cy=\"57\" r=\"13\" fill=\"#FFCC00\"/></svg>", "fact": "แถบแดงขาวทั้ง 14 แถบและดาว 14 แฉก หมายถึงรัฐต่างๆ ที่รวมตัวกันเป็นประเทศมาเลเซีย ส่วนสีเหลืองเป็นสีของราชวงศ์"}, {"id": "mv", "name": "มัลดีฟส์", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D21034"}, {"name": "สีเขียว", "hex": "#007E3A"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#D21034\"/><rect x=\"45\" y=\"40\" width=\"210\" height=\"120\" fill=\"#007E3A\"/><circle cx=\"155\" cy=\"100\" r=\"34\" fill=\"#FFFFFF\"/><circle cx=\"167\" cy=\"100\" r=\"30\" fill=\"#007E3A\"/></svg>", "fact": "กรอบสีแดงรอบนอกแทนความกล้าหาญของบรรพบุรุษ พื้นสีเขียวตรงกลางแทนต้นมะพร้าวบนเกาะสวยงาม และพระจันทร์เสี้ยวสีขาวแทนความสงบสุข"}, {"id": "mn", "name": "มองโกเลีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#DA2032"}, {"name": "สีน้ำเงิน", "hex": "#0066B3"}, {"name": "สีเหลือง", "hex": "#FFD900"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#DA2032\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#0066B3\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#DA2032\"/><rect x=\"38\" y=\"55\" width=\"24\" height=\"90\" rx=\"6\" fill=\"#FFD900\"/></svg>", "fact": "แถบสีฟ้าตรงกลางแทนท้องฟ้าชั่วนิรันดร์ของมองโกเลีย และมีสัญลักษณ์โบราณสีเหลืองทองชื่อโซยอมโบอยู่ทางด้านซ้าย"}, {"id": "mm", "name": "เมียนมา", "diff": "hard", "colors": [{"name": "สีเหลือง", "hex": "#FECB00"}, {"name": "สีเขียว", "hex": "#34B233"}, {"name": "สีแดง", "hex": "#EA2839"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FECB00\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#34B233\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#EA2839\"/><polygon points=\"150,55 162.6,87.4 195,90.1 167.1,108.1 177.0,139.6 150,120.2 123.0,139.6 132.9,108.1 105,90.1 137.4,87.4\" fill=\"#FFFFFF\"/></svg>", "fact": "สีเหลืองหมายถึงความสามัคคี สีเขียวหมายถึงสันติภาพและความอุดมสมบูรณ์ สีแดงหมายถึงความกล้าหาญ และดาวสีขาวดวงใหญ่แทนความเป็นหนึ่งเดียว"}, {"id": "np", "name": "เนปาล", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#DC143C"}, {"name": "สีน้ำเงิน", "hex": "#003893"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#E8EEF5\"/><polygon points=\"75,15 215,105 125,105 225,185 75,185\" fill=\"#DC143C\" stroke=\"#003893\" stroke-width=\"10\"/><circle cx=\"120\" cy=\"78\" r=\"14\" fill=\"#FFFFFF\"/><circle cx=\"125\" cy=\"145\" r=\"16\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงเนปาลเป็นธงชาติเดียวในโลกที่ไม่ได้เป็นรูปสี่เหลี่ยม! แต่เป็นรูปสามเหลี่ยมซ้อนกัน 2 ชิ้นเหมือนยอดเขาหิมาลัย"}, {"id": "kp", "name": "เกาหลีเหนือ", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#024FA2"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#ED1C27"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"35\" fill=\"#024FA2\"/><rect y=\"35\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"43\" width=\"300\" height=\"114\" fill=\"#ED1C27\"/><rect y=\"157\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"165\" width=\"300\" height=\"35\" fill=\"#024FA2\"/><circle cx=\"105\" cy=\"100\" r=\"36\" fill=\"#FFFFFF\"/><polygon points=\"105,74 112.3,92.7 131,94.3 114.9,104.7 120.6,122.9 105,111.7 89.4,122.9 95.1,104.7 79,94.3 97.7,92.7\" fill=\"#ED1C27\"/></svg>", "fact": "แถบสีน้ำเงินด้านบนและล่างแทนความปรารถนาในสันติภาพและมิตรภาพ ส่วนวงกลมสีขาวมีดาวแดงห้าแฉกอยู่ภายใน"}, {"id": "om", "name": "โอมาน", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#DB161B"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#008000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"75\" width=\"225\" height=\"66.7\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"66.7\" width=\"225\" height=\"66.7\" fill=\"#DB161B\"/><rect x=\"75\" y=\"133.4\" width=\"225\" height=\"66.6\" fill=\"#008000\"/><rect width=\"75\" height=\"200\" fill=\"#DB161B\"/><circle cx=\"37\" cy=\"40\" r=\"16\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/></svg>", "fact": "สีขาวแทนสันติภาพ สีเขียวแทนความอุดมสมบูรณ์ของภูเขาสีเขียวในโอมาน และมุมบนซ้ายมีรูปกริชและดาบไขว้ประจำชาติ"}, {"id": "pk", "name": "ปากีสถาน", "diff": "easy", "colors": [{"name": "สีเขียว", "hex": "#01411C"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#01411C\"/><rect width=\"75\" height=\"200\" fill=\"#FFFFFF\"/><circle cx=\"188\" cy=\"100\" r=\"46\" fill=\"#FFFFFF\"/><circle cx=\"201\" cy=\"90\" r=\"40\" fill=\"#01411C\"/><polygon points=\"214,62 217.9,72.1 228,72.9 219.3,78.5 222.4,88.3 214,82.3 205.6,88.3 208.7,78.5 200,72.9 210.1,72.1\" fill=\"#FFFFFF\"/></svg>", "fact": "พระจันทร์เสี้ยวสื่อถึงความก้าวหน้า ดาวห้าแฉกสื่อถึงแสงสว่างและความรู้ และแถบสีขาวด้านซ้ายหมายถึงการอยู่ร่วมกันอย่างสงบสุข"}, {"id": "ps", "name": "ปาเลสไตน์", "diff": "hard", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#009736"}, {"name": "สีแดง", "hex": "#EE2A35"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#000000\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#009736\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#EE2A35\"/></svg>", "fact": "ธงปาเลสไตน์ประกอบด้วยแถบแนวนอนสีดำ ขาว เขียว และสามเหลี่ยมสีแดงทางซ้าย ซึ่งเป็นชุดสีอาหรับโบราณ"}, {"id": "ph", "name": "ฟิลิปปินส์", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#0038A8"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#0038A8\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#CE1126\"/><polygon points=\"0,0 140,100 0,200\" fill=\"#FFFFFF\"/><circle cx=\"52\" cy=\"100\" r=\"20\" fill=\"#FCD116\"/><circle cx=\"18\" cy=\"30\" r=\"6\" fill=\"#FCD116\"/><circle cx=\"18\" cy=\"170\" r=\"6\" fill=\"#FCD116\"/><circle cx=\"112\" cy=\"100\" r=\"6\" fill=\"#FCD116\"/></svg>", "fact": "ธงฟิลิปปินส์มีความลับพิเศษคือในยามสงบจะเอาสีน้ำเงินไว้ข้างบน แต่ถ้ามีสงครามจะพลิกเอาสีแดงขึ้นข้างบนแทน"}, {"id": "qa", "name": "กาตาร์", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดงเลือดหมู", "hex": "#8A1538"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#8A1538\"/><polygon points=\"0,0 80,0 105,11 80,22 105,33 80,44 105,55 80,66 105,77 80,88 105,99 80,110 105,121 80,132 105,143 80,154 105,165 80,176 105,187 80,200 0,200\" fill=\"#FFFFFF\"/></svg>", "fact": "สีแดงอมม่วงเข้มของกาตาร์เป็นสีที่ได้จากสีย้อมหอยทะเลโบราณ และรอยหยัก 9 แฉกแทนการรวมตัวของแคว้นต่างๆ ในภูมิภาค"}, {"id": "sa", "name": "ซาอุดีอาระเบีย", "diff": "easy", "colors": [{"name": "สีเขียว", "hex": "#006C35"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#006C35\"/><rect x=\"75\" y=\"75\" width=\"150\" height=\"18\" rx=\"6\" fill=\"#FFFFFF\"/><rect x=\"85\" y=\"112\" width=\"130\" height=\"10\" rx=\"4\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงซาอุดีอาระเบียมีพื้นสีเขียวสดใส พร้อมตัวอักษรภาษาอาหรับและรูปดาบสีขาวตรงกลาง จึงห้ามลดธงลงครึ่งเสาเด็ดขาด"}, {"id": "sg", "name": "สิงคโปร์", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#EF3340"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#EF3340\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#FFFFFF\"/><circle cx=\"58\" cy=\"50\" r=\"28\" fill=\"#FFFFFF\"/><circle cx=\"70\" cy=\"50\" r=\"24\" fill=\"#EF3340\"/><circle cx=\"88\" cy=\"34\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"102\" cy=\"46\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"97\" cy=\"64\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"79\" cy=\"64\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"74\" cy=\"46\" r=\"4.5\" fill=\"#FFFFFF\"/></svg>", "fact": "ดาว 5 ดวงแทนอุดมการณ์ 5 ข้อ คือประชาธิปไตย สันติภาพ ความก้าวหน้า ความยุติธรรม และความเสมอภาค ส่วนพระจันทร์เสี้ยวแทนชาติที่กำลังเติบโต"}, {"id": "kr", "name": "เกาหลีใต้", "diff": "hard", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CD2E3A"}, {"name": "สีน้ำเงิน", "hex": "#0047A0"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"44\" fill=\"#CD2E3A\"/><path d=\"M106 100 A44 44 0 0 0 194 100 A22 22 0 0 0 150 100 A22 22 0 0 1 106 100 Z\" fill=\"#0047A0\"/><rect x=\"45\" y=\"45\" width=\"38\" height=\"8\" transform=\"rotate(-35 64 49)\" fill=\"#000000\"/><rect x=\"217\" y=\"45\" width=\"38\" height=\"8\" transform=\"rotate(35 236 49)\" fill=\"#000000\"/><rect x=\"45\" y=\"147\" width=\"38\" height=\"8\" transform=\"rotate(35 64 151)\" fill=\"#000000\"/><rect x=\"217\" y=\"147\" width=\"38\" height=\"8\" transform=\"rotate(-35 236 151)\" fill=\"#000000\"/></svg>", "fact": "ธงแทกึกกีมีวงกลมแดงน้ำเงินตรงกลางแทนความสมดุลของธรรมชาติ และขีดสีดำทั้ง 4 มุมแทนสวรรค์ ดิน น้ำ และไฟ"}, {"id": "lk", "name": "ศรีลังกา", "diff": "hard", "colors": [{"name": "สีเหลือง", "hex": "#FFBE29"}, {"name": "สีแดงเลือดหมู", "hex": "#8D153A"}, {"name": "สีเขียว", "hex": "#00534E"}, {"name": "สีส้ม", "hex": "#EB7400"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFBE29\"/><rect x=\"16\" y=\"16\" width=\"42\" height=\"168\" fill=\"#00534E\"/><rect x=\"58\" y=\"16\" width=\"42\" height=\"168\" fill=\"#EB7400\"/><rect x=\"114\" y=\"16\" width=\"170\" height=\"168\" fill=\"#8D153A\"/><rect x=\"165\" y=\"75\" width=\"70\" height=\"45\" rx=\"8\" fill=\"#FFBE29\"/></svg>", "fact": "บนพื้นสีแดงเข้มมีรูปสิงโตสีทองถือดาบ ซึ่งเป็นสัญลักษณ์ความกล้าหาญของชาวศรีลังกา ส่วนแถบสีเขียวและส้มด้านซ้ายแทนกลุ่มผู้คนในประเทศ"}, {"id": "sy", "name": "ซีเรีย", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเขียว", "hex": "#007A3D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#CE1126\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#000000\"/><polygon points=\"105,84 109.5,95.5 121,96.5 111.1,102.9 114.6,114.1 105,107.2 95.4,114.1 98.9,102.9 89,96.5 100.5,95.5\" fill=\"#007A3D\"/><polygon points=\"195,84 199.5,95.5 211,96.5 201.1,102.9 204.6,114.1 195,107.2 185.4,114.1 188.9,102.9 179,96.5 190.5,95.5\" fill=\"#007A3D\"/></svg>", "fact": "ดาวสีเขียว 2 ดวงบนแถบสีขาวเป็นสัญลักษณ์ของความสามัคคีในโลกอาหรับ ล้อมด้วยแถบสีแดงด้านบนและสีดำด้านล่าง"}, {"id": "tj", "name": "ทาจิกิสถาน", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CC0000"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#006600"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"55\" fill=\"#CC0000\"/><rect y=\"55\" width=\"300\" height=\"90\" fill=\"#FFFFFF\"/><rect y=\"145\" width=\"300\" height=\"55\" fill=\"#006600\"/><path d=\"M125 110 Q150 85 175 110\" stroke=\"#F8C300\" stroke-width=\"6\" fill=\"none\"/></svg>", "fact": "แถบสีขาวตรงกลางกว้างเป็นพิเศษ มีมงกุฎสีทองและดาว 7 ดวงเรียงโค้งอยู่ข้างบน สีเขียวแทนหุบเขาเกษตรกรรมของทาจิกิสถาน"}, {"id": "th", "name": "ไทย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#A51931"}, {"name": "สีขาว", "hex": "#F4F5F8"}, {"name": "สีน้ำเงิน", "hex": "#2D2A4A"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#A51931\"/><rect y=\"33.3\" width=\"300\" height=\"133.4\" fill=\"#F4F5F8\"/><rect y=\"66.6\" width=\"300\" height=\"66.8\" fill=\"#2D2A4A\"/></svg>", "fact": "ธงไตรรงค์ของไทยมี 3 สี 5 แถบ สีแดงหมายถึงชาติ สีขาวหมายถึงศาสนา และสีน้ำเงินตรงกลางหมายถึงพระมหากษัตริย์ผู้ทรงเป็นศูนย์รวมจิตใจ"}, {"id": "tl", "name": "ติมอร์-เลสเต", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#DC241F"}, {"name": "สีเหลือง", "hex": "#FFC726"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#DC241F\"/><polygon points=\"0,0 160,100 0,200\" fill=\"#FFC726\"/><polygon points=\"0,0 105,100 0,200\" fill=\"#000000\"/><polygon points=\"40,80 45.6,94.4 60,95.6 47.6,103.6 52.0,117.6 40,109.0 28.0,117.6 32.4,103.6 20,95.6 34.4,94.4\" fill=\"#FFFFFF\"/></svg>", "fact": "สามเหลี่ยมสีเหลืองและสีดำซ้อนกันอยู่ทางด้านซ้าย มีดาวสีขาวเป็นแสงนำทาง ส่วนพื้นสีแดงหมายถึงการต่อสู้เพื่อเอกราช"}, {"id": "tr", "name": "ตุรกี", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#E30A17"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#E30A17\"/><circle cx=\"120\" cy=\"100\" r=\"46\" fill=\"#FFFFFF\"/><circle cx=\"133\" cy=\"100\" r=\"37\" fill=\"#E30A17\"/><polygon points=\"186,82 191.0,95.0 204,96.0 192.8,103.2 196.8,115.8 186,108.1 175.2,115.8 179.2,103.2 168,96.0 181.0,95.0\" fill=\"#FFFFFF\"/></svg>", "fact": "พระจันทร์เสี้ยวและดาวสีขาวบนพื้นสีแดงเป็นสัญลักษณ์เก่าแก่ของชาวตุรกี เล่ากันว่าเกิดจากเงาพระจันทร์และดาวสะท้อนบนผิวน้ำยามค่ำคืน"}, {"id": "tm", "name": "เติร์กเมนิสถาน", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#00843D"}, {"name": "สีแดง", "hex": "#D22630"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#00843D\"/><rect x=\"36\" width=\"44\" height=\"200\" fill=\"#D22630\"/><circle cx=\"58\" cy=\"40\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"58\" cy=\"80\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"58\" cy=\"120\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"58\" cy=\"160\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"145\" cy=\"65\" r=\"24\" fill=\"#FFFFFF\"/><circle cx=\"153\" cy=\"61\" r=\"20\" fill=\"#00843D\"/></svg>", "fact": "แถบสีแดงด้านซ้ายมีลวดลายพรมทอมือแบบดั้งเดิม 5 ลาย ซึ่งขึ้นชื่อเรื่องความสวยงามที่สุดแห่งหนึ่งของโลก"}, {"id": "ae", "name": "สหรัฐอาหรับเอมิเรตส์", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีเขียว", "hex": "#00732F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"75\" width=\"225\" height=\"66.7\" fill=\"#00732F\"/><rect x=\"75\" y=\"66.7\" width=\"225\" height=\"66.7\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"133.4\" width=\"225\" height=\"66.6\" fill=\"#000000\"/><rect width=\"75\" height=\"200\" fill=\"#FF0000\"/></svg>", "fact": "ธงนี้ออกแบบโดยเด็กหนุ่มวัย 19 ปีที่ชนะการประกวด! สีเขียวหมายถึงความอุดมสมบูรณ์ สีขาวคือสันติภาพ สีดำคือความแข็งแกร่ง และสีแดงคือความกล้าหาญ"}, {"id": "uz", "name": "อุซเบกิสถาน", "diff": "hard", "colors": [{"name": "สีฟ้า", "hex": "#0099B5"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#1EB53A"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"62\" fill=\"#0099B5\"/><rect y=\"62\" width=\"300\" height=\"7\" fill=\"#CE1126\"/><rect y=\"69\" width=\"300\" height=\"62\" fill=\"#FFFFFF\"/><rect y=\"131\" width=\"300\" height=\"7\" fill=\"#CE1126\"/><rect y=\"138\" width=\"300\" height=\"62\" fill=\"#1EB53A\"/><circle cx=\"42\" cy=\"31\" r=\"16\" fill=\"#FFFFFF\"/><circle cx=\"48\" cy=\"31\" r=\"13\" fill=\"#0099B5\"/></svg>", "fact": "แถบสีฟ้า ขาว เขียว คั่นด้วยเส้นสีแดงบางๆ และมีดาวสีขาว 12 ดวงมุมบนซ้าย แทนเดือนทั้ง 12 เดือนของปี"}, {"id": "vn", "name": "เวียดนาม", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#DA251D"}, {"name": "สีเหลือง", "hex": "#FFFF00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#DA251D\"/><polygon points=\"150,48 164.6,85.4 202,88.6 169.8,109.4 181.2,145.8 150,123.4 118.8,145.8 130.2,109.4 98,88.6 135.4,85.4\" fill=\"#FFFF00\"/></svg>", "fact": "ดาวสีเหลือง 5 แฉกตรงกลางแทนกลุ่มคน 5 อาชีพที่ร่วมกันสร้างชาติ ได้แก่ ชาวนา คนงาน ทหาร ปัญญาชน และเยาวชน"}, {"id": "ye", "name": "เยเมน", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#CE1126\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#000000\"/></svg>", "fact": "สีแดงหมายถึงความกล้าหาญและเอกภาพ สีขาวหมายถึงอนาคตที่สดใส และสีดำหมายถึงการก้าวผ่านอดีตที่มืดมน"}, {"id": "al", "name": "แอลเบเนีย", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#E41E20"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#E41E20\"/><path d=\"M125 65 L150 90 L175 65 L185 110 L150 140 L115 110 Z\" fill=\"#000000\"/></svg>", "fact": "ตรงกลางธงสีแดงมีรูปนกอินทรีสองหัวสีดำ เพราะชาวแอลเบเนียเรียกประเทศตัวเองว่าดินแดนแห่งนกอินทรี"}, {"id": "ad", "name": "อันดอร์รา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0018A8"}, {"name": "สีเหลือง", "hex": "#FEDF00"}, {"name": "สีแดง", "hex": "#D52B1E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#0018A8\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FEDF00\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#D52B1E\"/><rect x=\"128\" y=\"72\" width=\"44\" height=\"56\" rx=\"8\" fill=\"#D52B1E\" stroke=\"#7A4900\" stroke-width=\"4\"/></svg>", "fact": "อันดอร์ราเป็นประเทศเล็กๆ บนเทือกเขาอยู่ระหว่างฝรั่งเศสกับสเปน สีธงจึงนำสีของทั้งสองประเทศเพื่อนบ้านมาผสมกัน"}, {"id": "at", "name": "ออสเตรีย", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#ED2939"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#ED2939\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#ED2939\"/></svg>", "fact": "ธงออสเตรียเป็นหนึ่งในธงที่เก่าแก่ที่สุดในโลก มีตำนานเล่าว่าเสื้อคลุมสีขาวของอัศวินเปื้อนสีแดงยกเว้นตรงกลางที่คาดเข็มขัดไว้"}, {"id": "by", "name": "เบลารุส", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D22730"}, {"name": "สีเขียว", "hex": "#007A33"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"133\" fill=\"#D22730\"/><rect y=\"133\" width=\"300\" height=\"67\" fill=\"#007A33\"/><rect width=\"42\" height=\"200\" fill=\"#FFFFFF\"/><polygon points=\"21,20 35,40 21,60 7,40\" fill=\"#D22730\"/><polygon points=\"21,80 35,100 21,120 7,100\" fill=\"#D22730\"/><polygon points=\"21,140 35,160 21,180 7,160\" fill=\"#D22730\"/></svg>", "fact": "แถบลายผ้าทอสีแดงบนพื้นขาวทางซ้ายเป็นลวดลายพื้นเมืองโบราณของเบลารุส สื่อถึงวัฒนธรรมและความสามัคคี"}, {"id": "be", "name": "เบลเยียม", "diff": "medium", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FAE042"}, {"name": "สีแดง", "hex": "#ED2939"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#000000\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FAE042\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#ED2939\"/></svg>", "fact": "สีดำ เหลือง และแดง มาจากตราประจำตระกูลโบราณที่เป็นรูปสิงโตสีทองบนโล่สีดำที่มีเล็บและลิ้นสีแดง"}, {"id": "ba", "name": "บอสเนียและเฮอร์เซโกวีนา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002395"}, {"name": "สีเหลือง", "hex": "#FECB00"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#002395\"/><polygon points=\"75,0 235,0 235,200\" fill=\"#FECB00\"/><circle cx=\"70\" cy=\"30\" r=\"8\" fill=\"#FFFFFF\"/><circle cx=\"105\" cy=\"70\" r=\"8\" fill=\"#FFFFFF\"/><circle cx=\"140\" cy=\"110\" r=\"8\" fill=\"#FFFFFF\"/><circle cx=\"175\" cy=\"150\" r=\"8\" fill=\"#FFFFFF\"/></svg>", "fact": "สามเหลี่ยมสีเหลืองตรงกลางแทนรูปทรงของประเทศบนแผนที่ และแถวดาวสีขาวเรียงเฉียงแทนชาวยุโรปที่อยู่ร่วมกันอย่างสงบ"}, {"id": "bg", "name": "บัลแกเรีย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#00966E"}, {"name": "สีแดง", "hex": "#D62612"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#00966E\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#D62612\"/></svg>", "fact": "สีขาวด้านบนแทนสันติภาพและความรักชาติ แถบสีเขียวตรงกลางแทนป่าไม้และทุ่งนาที่อุดมสมบูรณ์ของบัลแกเรีย"}, {"id": "hr", "name": "โครเอเชีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#171796"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FF0000\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#171796\"/><rect x=\"128\" y=\"68\" width=\"44\" height=\"58\" rx=\"6\" fill=\"#FF0000\" stroke=\"#171796\" stroke-width=\"3\"/><rect x=\"128\" y=\"68\" width=\"22\" height=\"29\" fill=\"#FFFFFF\"/></svg>", "fact": "ตรงกลางธงมีโล่ลายตารางหมากรุกสีแดงสลับขาว ซึ่งเป็นสัญลักษณ์โด่งดังที่แฟนฟุตบอลโครเอเชียมักใส่เชียร์ทีมชาติ"}, {"id": "cz", "name": "เช็กเกีย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#D7141A"}, {"name": "สีน้ำเงิน", "hex": "#11457E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#FFFFFF\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#D7141A\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#11457E\"/></svg>", "fact": "เดิมทีธงมีแค่สีขาวกับสีแดง แต่เหมือนกับธงโปแลนด์มากเกินไป เช็กเกียจึงเพิ่มสามเหลี่ยมสีน้ำเงินทางซ้ายเพื่อให้จำง่ายไม่ซ้ำใคร"}, {"id": "dk", "name": "เดนมาร์ก", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#C8102E"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#C8102E\"/><rect x=\"82\" width=\"38\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"81\" width=\"300\" height=\"38\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงชาติเดนมาร์กมีชื่อว่าแดนเนอบรอก และเป็นธงชาติที่เก่าแก่ที่สุดในโลกที่ยังใช้อยู่จนถึงทุกวันนี้ โดยมีอายุกว่า 800 ปีแล้ว"}, {"id": "ee", "name": "เอสโตเนีย", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#0072CE"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#0072CE\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#000000\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/></svg>", "fact": "สีธงเอสโตเนียเหมือนภาพถ่ายธรรมชาติในฤดูหนาวเลย! สีฟ้าคือท้องฟ้า สีดำคือทิวต้นสนในป่า และสีขาวคือหิมะบนพื้น"}, {"id": "fi", "name": "ฟินแลนด์", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#002F6C"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"82\" width=\"38\" height=\"200\" fill=\"#002F6C\"/><rect y=\"81\" width=\"300\" height=\"38\" fill=\"#002F6C\"/></svg>", "fact": "ฟินแลนด์มีทะเลสาบเกือบสองแสนแห่ง สีน้ำเงินบนธงจึงแทนท้องฟ้าและทะเลสาบใส ส่วนสีขาวแทนหิมะขาวโพลนในฤดูหนาว"}, {"id": "fr", "name": "ฝรั่งเศส", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0055A4"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#EF4135"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#0055A4\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#EF4135\"/></svg>", "fact": "ธงสามสีแนวตั้งของฝรั่งเศสเป็นต้นแบบให้ธงอีกหลายประเทศทั่วโลก โดยมีคำขวัญว่า เสรีภาพ เสมอภาค ภราดรภาพ"}, {"id": "de", "name": "เยอรมนี", "diff": "medium", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#DD0000"}, {"name": "สีเหลือง", "hex": "#FFCE00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#000000\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#DD0000\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#FFCE00\"/></svg>", "fact": "สีดำ แดง และเหลืองทองมาจากสีเครื่องแบบของทหารอาสาในอดีต ที่ต้องการรวมชาติเยอรมนีให้เป็นปึกแผ่น"}, {"id": "gr", "name": "กรีซ", "diff": "easy", "colors": [{"name": "สีน้ำเงิน", "hex": "#0D5EAF"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#0D5EAF\"/><rect y=\"22.2\" width=\"300\" height=\"22.2\" fill=\"#FFFFFF\"/><rect y=\"66.6\" width=\"300\" height=\"22.2\" fill=\"#FFFFFF\"/><rect y=\"111.1\" width=\"300\" height=\"22.2\" fill=\"#FFFFFF\"/><rect y=\"155.5\" width=\"300\" height=\"22.2\" fill=\"#FFFFFF\"/><rect width=\"111\" height=\"111\" fill=\"#0D5EAF\"/><rect x=\"44\" width=\"23\" height=\"111\" fill=\"#FFFFFF\"/><rect y=\"44\" width=\"111\" height=\"23\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบสีน้ำเงินและสีขาวทั้ง 9 แถบสื่อถึงคำขวัญกรีกโบราณ และยังดูเหมือนคลื่นทะเลเมดิเตอร์เรเนียนที่ล้อมรอบประเทศ"}, {"id": "hu", "name": "ฮังการี", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CD2A3E"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#436F4D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#CD2A3E\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#436F4D\"/></svg>", "fact": "ธงฮังการีใช้สีเหมือนอิตาลีแต่เรียงเป็นแนวนอน สีแดงหมายถึงพลัง สีขาวหมายถึงความซื่อสัตย์ และสีเขียวหมายถึงความหวัง"}, {"id": "is", "name": "ไอซ์แลนด์", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#02529C"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#DC1E35"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#02529C\"/><rect x=\"82\" width=\"38\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"81\" width=\"300\" height=\"38\" fill=\"#FFFFFF\"/><rect x=\"91\" width=\"20\" height=\"200\" fill=\"#DC1E35\"/><rect y=\"90\" width=\"300\" height=\"20\" fill=\"#DC1E35\"/></svg>", "fact": "สีน้ำเงินแทนมหาสมุทรแอตแลนติก สีขาวแทนธารน้ำแข็งที่ปกคลุมเกาะ และสีแดงตรงกลางแทนภูเขาไฟที่ยังคุกรุ่นในไอซ์แลนด์"}, {"id": "ie", "name": "ไอร์แลนด์", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#169B62"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีส้ม", "hex": "#FF883E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#169B62\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#FF883E\"/></svg>", "fact": "ธงไอร์แลนด์มีสีขาวอยู่ตรงกลางเพื่อเป็นสะพานเชื่อมสันติภาพ ระหว่างผู้คนสองกลุ่มที่แทนด้วยสีเขียวและสีส้ม"}, {"id": "it", "name": "อิตาลี", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#009246"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE2B37"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#009246\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#CE2B37\"/></svg>", "fact": "หลายคนจำสีธงอิตาลีง่ายๆ จากพิซซ่าหน้ามาร์เกริต้า! สีเขียวคือใบโหระพา สีขาวคือชีส และสีแดงคือซอสมะเขือเทศ"}, {"id": "lv", "name": "ลัตเวีย", "diff": "easy", "colors": [{"name": "สีแดงเข้ม", "hex": "#9E3039"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"80\" fill=\"#9E3039\"/><rect y=\"80\" width=\"300\" height=\"40\" fill=\"#FFFFFF\"/><rect y=\"120\" width=\"300\" height=\"80\" fill=\"#9E3039\"/></svg>", "fact": "ธงลัตเวียใช้สีแดงเข้มพิเศษไม่เหมือนใคร ตัดกับแถบสีขาวแคบๆ ตรงกลาง โดยมีประวัติยาวนานมาตั้งแต่ยุคกลาง"}, {"id": "li", "name": "ลิกเตนสไตน์", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002B7F"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FFD83D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#002B7F\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#CE1126\"/><path d=\"M30 56 Q48 35 66 56 L62 66 L34 66 Z\" fill=\"#FFD83D\"/></svg>", "fact": "เคยมีเรื่องฮาในโอลิมปิกปี 1936 ที่ธงลิกเตนสไตน์ไปซ้ำกับธงเฮติเป๊ะเลย! ภายหลังลิกเตนสไตน์จึงเพิ่มรูปมงกุฎสีทองไว้ที่มุมบนซ้าย"}, {"id": "lt", "name": "ลิทัวเนีย", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FDB913"}, {"name": "สีเขียว", "hex": "#006A44"}, {"name": "สีแดง", "hex": "#C1272D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#FDB913\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#006A44\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#C1272D\"/></svg>", "fact": "สีเหลืองหมายถึงแสงอาทิตย์และทุ่งข้าวสาลี สีเขียวหมายถึงผืนป่าอันกว้างใหญ่ และสีแดงหมายถึงความกล้าหาญ"}, {"id": "lu", "name": "ลักเซมเบิร์ก", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#EA141D"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีฟ้า", "hex": "#51ADDA"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#EA141D\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#51ADDA\"/></svg>", "fact": "ธงลักเซมเบิร์กคล้ายธงเนเธอร์แลนด์มาก แต่ใช้สีฟ้าอ่อนสดใสที่แถบล่างแทนสีน้ำเงินเข้ม"}, {"id": "mt", "name": "มอลตา", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CF142B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"150\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"150\" width=\"150\" height=\"200\" fill=\"#CF142B\"/><rect x=\"24\" y=\"22\" width=\"32\" height=\"12\" fill=\"#B0B7C0\"/><rect x=\"34\" y=\"12\" width=\"12\" height=\"32\" fill=\"#B0B7C0\"/></svg>", "fact": "มุมบนซ้ายของธงมอลตามีรูปเหรียญกล้าหาญที่ชาวเกาะมอลตาได้รับมอบจากความเสียสละในช่วงสงครามโลกครั้งที่ 2"}, {"id": "md", "name": "มอลโดวา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0046AE"}, {"name": "สีเหลือง", "hex": "#FFD200"}, {"name": "สีแดง", "hex": "#CC092F"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#0046AE\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FFD200\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#CC092F\"/><polygon points=\"150,70 172,115 150,130 128,115\" fill=\"#7A4900\"/></svg>", "fact": "ตรงกลางแถบสีเหลืองมีรูปนกอินทรีคาบไม้กางเขนและกิ่งมะกอก ซึ่งเป็นตราแผ่นดินของมอลโดวา"}, {"id": "mc", "name": "โมนาโก", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#CE1126\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงโมนาโกมีสีแดงและขาวเหมือนอินโดนีเซียเลย แต่ขนาดสัดส่วนของผืนธงโมนาโกจะสั้นและป้อมกว่าเล็กน้อย"}, {"id": "me", "name": "มอนเตเนโกร", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#C40308"}, {"name": "สีเหลือง", "hex": "#D4AF37"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#D4AF37\"/><rect x=\"12\" y=\"12\" width=\"276\" height=\"176\" fill=\"#C40308\"/><circle cx=\"150\" cy=\"100\" r=\"36\" fill=\"#D4AF37\"/></svg>", "fact": "ขอบสีทองล้อมรอบพื้นสีแดงสด พร้อมรูปนกอินทรีสองหัวสีทองตรงกลาง แสดงถึงความสง่างามของประเทศบนภูเขาดำ"}, {"id": "nl", "name": "เนเธอร์แลนด์", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#AE1C28"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#21468B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#AE1C28\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#21468B\"/></svg>", "fact": "เนเธอร์แลนด์เป็นชาติแรกๆ ที่ใช้ธงสามสีแนวนอน เดิมแถบบนเคยเป็นสีส้ม แต่เปลี่ยนเป็นสีแดงเพื่อให้มองเห็นชัดในทะเล"}, {"id": "mk", "name": "มาซิโดเนียเหนือ", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#D20000"}, {"name": "สีเหลือง", "hex": "#FFE600"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#D20000\"/><polygon points=\"0,0 40,0 150,100 0,30\" fill=\"#FFE600\"/><polygon points=\"300,0 260,0 150,100 300,30\" fill=\"#FFE600\"/><polygon points=\"0,200 40,200 150,100 0,170\" fill=\"#FFE600\"/><polygon points=\"300,200 260,200 150,100 300,170\" fill=\"#FFE600\"/><rect x=\"140\" width=\"20\" height=\"200\" fill=\"#FFE600\"/><rect y=\"90\" width=\"300\" height=\"20\" fill=\"#FFE600\"/><circle cx=\"150\" cy=\"100\" r=\"32\" fill=\"#FFE600\" stroke=\"#D20000\" stroke-width=\"5\"/></svg>", "fact": "ดวงอาทิตย์สีเหลืองที่แผ่รังสี 8 ทิศทางบนพื้นสีแดง เรียกว่าดวงอาทิตย์แห่งเสรีภาพ ส่องสว่างไปทั่วทุกมุมของธง"}, {"id": "no", "name": "นอร์เวย์", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#BA0C2F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#00205B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#BA0C2F\"/><rect x=\"82\" width=\"38\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"81\" width=\"300\" height=\"38\" fill=\"#FFFFFF\"/><rect x=\"91\" width=\"20\" height=\"200\" fill=\"#00205B\"/><rect y=\"90\" width=\"300\" height=\"20\" fill=\"#00205B\"/></svg>", "fact": "กางเขนนอร์ดิกสีน้ำเงินขอบขาวบนพื้นแดงสื่อถึงความสัมพันธ์ทางประวัติศาสตร์กับประเทศเพื่อนบ้านในกลุ่มสแกนดิเนเวีย"}, {"id": "pl", "name": "โปแลนด์", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#DC143C"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#FFFFFF\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#DC143C\"/></svg>", "fact": "สีขาวด้านบนแทนปีกนกอินทรีขาวที่เป็นสัญลักษณ์ประจำชาติ และแทนความสงบสุข ส่วนสีแดงด้านล่างหมายถึงความกล้าหาญ"}, {"id": "pt", "name": "โปรตุเกส", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#006600"}, {"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีเหลือง", "hex": "#FFFF00"}, {"name": "สีน้ำเงิน", "hex": "#003399"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"120\" height=\"200\" fill=\"#006600\"/><rect x=\"120\" width=\"180\" height=\"200\" fill=\"#FF0000\"/><circle cx=\"120\" cy=\"100\" r=\"38\" fill=\"#FFFF00\"/><rect x=\"104\" y=\"80\" width=\"32\" height=\"40\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#FF0000\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"100\" r=\"7\" fill=\"#003399\"/></svg>", "fact": "วงกลมสีเหลืองตรงรอยต่อระหว่างสีเขียวกับแดงคือเครื่องมือเดินเรือโบราณ เพื่อรำลึกถึงยุคนักเดินเรือโปรตุเกส"}, {"id": "ro", "name": "โรมาเนีย", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002B7F"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#002B7F\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FCD116\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#CE1126\"/></svg>", "fact": "สีน้ำเงินแทนท้องฟ้าและเสรีภาพ สีเหลืองแทนทุ่งข้าวสาลีและทองคำ และสีแดงแทนความกล้าหาญของชาวโรมาเนีย"}, {"id": "ru", "name": "รัสเซีย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#0039A6"}, {"name": "สีแดง", "hex": "#D52B1E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#0039A6\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#D52B1E\"/></svg>", "fact": "ธงรัสเซียออกแบบขึ้นเพื่อใช้ติดบนเรือเดินสมุทรเมื่อกว่า 300 ปีก่อน สีขาวหมายถึงความซื่อสัตย์ สีน้ำเงินคือความมั่นคง และสีแดงคือความกล้าหาญ"}, {"id": "sm", "name": "ซานมารีโน", "diff": "easy", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีฟ้า", "hex": "#5EB6E4"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#FFFFFF\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#5EB6E4\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"#D4AF37\" stroke=\"#2E6B3E\" stroke-width=\"5\"/></svg>", "fact": "ซานมารีโนเป็นสาธารณรัฐที่เก่าแก่ที่สุดในโลก สีขาวแทนหิมะบนยอดเขาติตาโน และสีฟ้าแทนท้องฟ้าเหนือประเทศ"}, {"id": "rs", "name": "เซอร์เบีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#C6363C"}, {"name": "สีน้ำเงิน", "hex": "#0C4076"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#C6363C\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#0C4076\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"65\" width=\"42\" height=\"58\" rx=\"8\" fill=\"#C6363C\" stroke=\"#D4AF37\" stroke-width=\"4\"/></svg>", "fact": "ธงเซอร์เบียเรียงสีแดง น้ำเงิน ขาว และมีตราแผ่นดินรูปนกอินทรีสองหัวสีขาวสวมมงกุฎอยู่ทางด้านซ้ายเล็กน้อย"}, {"id": "sk", "name": "สโลวาเกีย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#0B4EA2"}, {"name": "สีแดง", "hex": "#EE1C25"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#0B4EA2\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#EE1C25\"/><rect x=\"65\" y=\"60\" width=\"44\" height=\"64\" rx=\"10\" fill=\"#EE1C25\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><rect x=\"83\" y=\"74\" width=\"8\" height=\"32\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"84\" width=\"24\" height=\"6\" fill=\"#FFFFFF\"/></svg>", "fact": "โล่สีแดงทางด้านซ้ายมีรูปกางเขนสองชั้นสีขาวตั้งอยู่บนยอดเขาสีน้ำเงิน 3 ลูก ซึ่งเป็นสัญลักษณ์ของภูเขาทัตรา"}, {"id": "si", "name": "สโลวีเนีย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#005DA4"}, {"name": "สีแดง", "hex": "#ED1C24"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#005DA4\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#ED1C24\"/><polygon points=\"62,48 96,48 96,86 79,102 62,86\" fill=\"#005DA4\" stroke=\"#ED1C24\" stroke-width=\"3\"/><polygon points=\"68,84 79,68 90,84\" fill=\"#FFFFFF\"/></svg>", "fact": "ตราเล็กๆ มุมบนซ้ายวาดรูปยอดเขาทริกลาฟที่สูงที่สุดในสโลวีเนีย พร้อมดาวสีเหลือง 3 ดวงและคลื่นทะเล"}, {"id": "es", "name": "สเปน", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#AA151B"}, {"name": "สีเหลือง", "hex": "#F1BF00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#AA151B\"/><rect y=\"50\" width=\"300\" height=\"100\" fill=\"#F1BF00\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#AA151B\"/><rect x=\"66\" y=\"75\" width=\"34\" height=\"46\" rx=\"6\" fill=\"#AA151B\" stroke=\"#D4AF37\" stroke-width=\"4\"/></svg>", "fact": "แถบสีเหลืองตรงกลางกว้างเป็นสองเท่าของแถบสีแดง เพื่อให้มองเห็นสีเหลืองสดใสได้ชัดเจนเวลาเดินเรือในอดีต"}, {"id": "se", "name": "สวีเดน", "diff": "easy", "colors": [{"name": "สีน้ำเงิน", "hex": "#006AA7"}, {"name": "สีเหลือง", "hex": "#FECC02"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#006AA7\"/><rect x=\"82\" width=\"38\" height=\"200\" fill=\"#FECC02\"/><rect y=\"81\" width=\"300\" height=\"38\" fill=\"#FECC02\"/></svg>", "fact": "กางเขนสีเหลืองบนพื้นสีน้ำเงินได้รับแรงบันดาลใจมาจากตราประจำราชวงศ์โบราณและแสงแดดสีทองท่ามกลางท้องฟ้าเมืองหนาว"}, {"id": "ch", "name": "สวิตเซอร์แลนด์", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FF0000\"/><rect x=\"130\" y=\"40\" width=\"40\" height=\"120\" fill=\"#FFFFFF\"/><rect x=\"90\" y=\"80\" width=\"120\" height=\"40\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงสวิตเซอร์แลนด์เป็นหนึ่งในไม่กี่ประเทศของโลกที่มีรูปทรงจัตุรัส! เครื่องหมายบวกสีขาวสื่อถึงความเป็นกลางและสันติภาพ"}, {"id": "ua", "name": "ยูเครน", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#0057B7"}, {"name": "สีเหลือง", "hex": "#FFD700"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#0057B7\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#FFD700\"/></svg>", "fact": "สีฟ้าด้านบนเหมือนท้องฟ้าสดใส และสีเหลืองด้านล่างเหมือนทุ่งข้าวสาลีสีทองกว้างใหญ่ เพราะยูเครนเป็นแหล่งปลูกข้าวสาลีสำคัญของโลก"}, {"id": "gb", "name": "สหราชอาณาจักร", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#012169"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#C8102E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#012169\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"200\" stroke=\"#FFFFFF\" stroke-width=\"34\"/><line x1=\"300\" y1=\"0\" x2=\"0\" y2=\"200\" stroke=\"#FFFFFF\" stroke-width=\"34\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"200\" stroke=\"#C8102E\" stroke-width=\"14\"/><line x1=\"300\" y1=\"0\" x2=\"0\" y2=\"200\" stroke=\"#C8102E\" stroke-width=\"14\"/><rect x=\"122\" width=\"56\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"72\" width=\"300\" height=\"56\" fill=\"#FFFFFF\"/><rect x=\"132\" width=\"36\" height=\"200\" fill=\"#C8102E\"/><rect y=\"82\" width=\"300\" height=\"36\" fill=\"#C8102E\"/></svg>", "fact": "ธงยูเนียนแจ็กเกิดจากการนำธงกางเขนของอังกฤษ สกอตแลนด์ และไอร์แลนด์เหนือมารวมซ้อนกันในผืนเดียว"}, {"id": "va", "name": "นครรัฐวาติกัน", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FFE000"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเทา", "hex": "#A0A5B1"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"150\" height=\"200\" fill=\"#FFE000\"/><rect x=\"150\" width=\"150\" height=\"200\" fill=\"#FFFFFF\"/><circle cx=\"225\" cy=\"100\" r=\"24\" fill=\"none\" stroke=\"#A0A5B1\" stroke-width=\"6\"/><line x1=\"205\" y1=\"80\" x2=\"245\" y2=\"120\" stroke=\"#D4AF37\" stroke-width=\"6\"/><line x1=\"245\" y1=\"80\" x2=\"205\" y2=\"120\" stroke=\"#A0A5B1\" stroke-width=\"6\"/></svg>", "fact": "วาติกันเป็นประเทศที่เล็กที่สุดในโลก! ธงเป็นรูปสี่เหลี่ยมจัตุรัสสีเหลืองขาว และมีรูปกุญแจทองกับกุญแจเงินไขว้กัน"}, {"id": "dz", "name": "แอลจีเรีย", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#006633"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#D21034"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"150\" height=\"200\" fill=\"#006633\"/><rect x=\"150\" width=\"150\" height=\"200\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"44\" fill=\"#D21034\"/><circle cx=\"160\" cy=\"100\" r=\"36\" fill=\"#FFFFFF\"/><path d=\"M126 65 A36 36 0 0 0 126 135 A44 44 0 0 1 126 65 Z\" fill=\"#D21034\"/><polygon points=\"168,86 171.9,96.1 182,96.9 173.3,102.5 176.4,112.3 168,106.3 159.6,112.3 162.7,102.5 154,96.9 164.1,96.1\" fill=\"#D21034\"/></svg>", "fact": "สีเขียวหมายถึงธรรมชาติและความหวัง สีขาวหมายถึงความบริสุทธิ์ และมีพระจันทร์เสี้ยวกับดาวสีแดงอยู่ตรงรอยต่อพอดี"}, {"id": "ao", "name": "แองโกลา", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CC092F"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FFCB00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#CC092F\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#000000\"/><circle cx=\"150\" cy=\"100\" r=\"34\" fill=\"none\" stroke=\"#FFCB00\" stroke-width=\"8\" stroke-dasharray=\"12 6\"/></svg>", "fact": "ตรงกลางธงมีรูปฟันเฟืองสีเหลืองแทนคนงานอุตสาหกรรม ไขว้กับมีดพร้าแทนชาวนา และดาว 5 แฉก"}, {"id": "bj", "name": "เบนิน", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#008751"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีแดง", "hex": "#E8112D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"110\" width=\"190\" height=\"100\" fill=\"#FCD116\"/><rect x=\"110\" y=\"100\" width=\"190\" height=\"100\" fill=\"#E8112D\"/><rect width=\"110\" height=\"200\" fill=\"#008751\"/></svg>", "fact": "เบนินใช้ชุดสีแพนแอฟริกันยอดนิยม คือเขียวแทนความหวัง เหลืองแทนความมั่งคั่ง และแดงแทนความกล้าหาญ"}, {"id": "bw", "name": "บอตสวานา", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#6DA9D2"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#6DA9D2\"/><rect y=\"72\" width=\"300\" height=\"56\" fill=\"#FFFFFF\"/><rect y=\"82\" width=\"300\" height=\"36\" fill=\"#000000\"/></svg>", "fact": "สีฟ้าสดใสหมายถึงน้ำและสายฝนที่มีค่ามากในทะเลทราย ส่วนแถบสีดำขอบขาวตรงกลางหมายถึงความสามัคคีของคนทุกสีผิว"}, {"id": "bf", "name": "บูร์กินาฟาโซ", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#EF2B2D"}, {"name": "สีเขียว", "hex": "#009E49"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#EF2B2D\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#009E49\"/><polygon points=\"150,74 157.3,92.7 176,94.3 159.9,104.7 165.6,122.9 150,111.7 134.4,122.9 140.1,104.7 124,94.3 142.7,92.7\" fill=\"#FCD116\"/></svg>", "fact": "ดาวสีเหลืองตรงกลางเป็นเหมือนแสงสว่างนำทางให้ประเทศ ส่วนสีแดงและเขียวแทนความกล้าหาญและความอุดมสมบูรณ์"}, {"id": "bi", "name": "บุรุนดี", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเขียว", "hex": "#1EB53A"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#1EB53A\"/><polygon points=\"20,0 280,0 150,100\" fill=\"#CE1126\"/><polygon points=\"20,200 280,200 150,100\" fill=\"#CE1126\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"200\" stroke=\"#FFFFFF\" stroke-width=\"22\"/><line x1=\"300\" y1=\"0\" x2=\"0\" y2=\"200\" stroke=\"#FFFFFF\" stroke-width=\"22\"/><circle cx=\"150\" cy=\"100\" r=\"38\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"82\" r=\"7\" fill=\"#CE1126\"/><circle cx=\"134\" cy=\"110\" r=\"7\" fill=\"#CE1126\"/><circle cx=\"166\" cy=\"110\" r=\"7\" fill=\"#CE1126\"/></svg>", "fact": "ดาวสีแดงขอบเขียว 3 ดวงตรงกลางวงกลมสีขาว แทนคำขวัญ 3 คำของชาติ คือ เอกภาพ การทำงาน และความก้าวหน้า"}, {"id": "cv", "name": "กาบูเวร์ดี", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#003893"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CF2027"}, {"name": "สีเหลือง", "hex": "#F7D116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#003893\"/><rect y=\"100\" width=\"300\" height=\"36\" fill=\"#FFFFFF\"/><rect y=\"110\" width=\"300\" height=\"16\" fill=\"#CF2027\"/><circle cx=\"110\" cy=\"118\" r=\"36\" fill=\"none\" stroke=\"#F7D116\" stroke-width=\"6\" stroke-dasharray=\"5 11\"/></svg>", "fact": "ดาวสีเหลือง 10 ดวงที่เรียงเป็นวงกลมแทนเกาะหลักทั้ง 10 เกาะของประเทศกลางมหาสมุทรแอตแลนติก"}, {"id": "cm", "name": "แคเมอรูน", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#007A5E"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#007A5E\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#CE1126\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#FCD116\"/><polygon points=\"150,76 156.7,93.3 174,94.7 159.1,104.3 164.4,121.1 150,110.8 135.6,121.1 140.9,104.3 126,94.7 143.3,93.3\" fill=\"#FCD116\"/></svg>", "fact": "สีเขียวแทนป่าไม้ทางใต้ สีเหลืองแทนทุ่งหญ้าสะวันนาและแสงแดดทางเหนือ และดาวสีเหลืองตรงกลางแทนความเป็นหนึ่งเดียว"}, {"id": "cf", "name": "สาธารณรัฐแอฟริกากลาง", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#003082"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#289728"}, {"name": "สีเหลือง", "hex": "#FFCE00"}, {"name": "สีแดง", "hex": "#D21034"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#003082\"/><rect y=\"50\" width=\"300\" height=\"50\" fill=\"#FFFFFF\"/><rect y=\"100\" width=\"300\" height=\"50\" fill=\"#289728\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#FFCE00\"/><rect x=\"125\" width=\"50\" height=\"200\" fill=\"#D21034\"/><polygon points=\"42,11 45.9,21.1 56,21.9 47.3,27.5 50.4,37.3 42,31.3 33.6,37.3 36.7,27.5 28,21.9 38.1,21.1\" fill=\"#FFCE00\"/></svg>", "fact": "เป็นธงที่มีสีสันเยอะมากถึง 5 สี! แถบแนวตั้งสีแดงตรงกลางพาดทับ 4 แถบแนวนอนเพื่อสื่อถึงมิตรภาพของคนทุกกลุ่ม"}, {"id": "td", "name": "ชาด", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002664"}, {"name": "สีเหลือง", "hex": "#FECB00"}, {"name": "สีแดง", "hex": "#C60C30"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#002664\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FECB00\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#C60C30\"/></svg>", "fact": "ธงชาดมีสีเหมือนธงโรมาเนียเลย! สีน้ำเงินแทนท้องฟ้าและทะเลสาบชาด สีเหลืองแทนแสงแดดและทะเลทราย และสีแดงแทนความก้าวหน้า"}, {"id": "km", "name": "คอโมโรส", "diff": "hard", "colors": [{"name": "สีเหลือง", "hex": "#FFC61E"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีน้ำเงิน", "hex": "#3D58DB"}, {"name": "สีเขียว", "hex": "#3A75C4"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#FFC61E\"/><rect y=\"50\" width=\"300\" height=\"50\" fill=\"#FFFFFF\"/><rect y=\"100\" width=\"300\" height=\"50\" fill=\"#CE1126\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#3D58DB\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#3A75C4\"/><circle cx=\"48\" cy=\"100\" r=\"24\" fill=\"#FFFFFF\"/><circle cx=\"56\" cy=\"100\" r=\"20\" fill=\"#3A75C4\"/></svg>", "fact": "แถบแนวนอน 4 สีแทนเกาะทั้ง 4 เกาะของคอโมโรส พร้อมพระจันทร์เสี้ยวและดาว 4 ดวงในสามเหลี่ยมสีเขียวทางซ้าย"}, {"id": "cg", "name": "สาธารณรัฐคองโก", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#009543"}, {"name": "สีเหลือง", "hex": "#FBDE4A"}, {"name": "สีแดง", "hex": "#DC241F"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 200,0 0,200\" fill=\"#009543\"/><polygon points=\"200,0 300,0 100,200 0,200\" fill=\"#FBDE4A\"/><polygon points=\"300,0 300,200 100,200\" fill=\"#DC241F\"/></svg>", "fact": "แถบสีเหลืองพาดเฉียงแบ่งระหว่างสามเหลี่ยมสีเขียวและสีแดง เป็นดีไซน์แถบเฉียงที่ดูทันสมัยและจำง่ายมาก"}, {"id": "cd", "name": "สาธารณรัฐประชาธิปไตยคองโก", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#007FFF"}, {"name": "สีเหลือง", "hex": "#F7D618"}, {"name": "สีแดง", "hex": "#CE1021"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#007FFF\"/><polygon points=\"0,165 260,0 300,0 300,35 40,200 0,200\" fill=\"#F7D618\"/><polygon points=\"0,176 276,0 300,0 300,24 24,200 0,200\" fill=\"#CE1021\"/><polygon points=\"46,20 52.2,35.8 68,37.2 54.4,46.0 59.2,61.4 46,51.9 32.8,61.4 37.6,46.0 24,37.2 39.8,35.8\" fill=\"#F7D618\"/></svg>", "fact": "พื้นสีฟ้าหมายถึงสันติภาพ แถบเฉียงสีแดงขอบเหลืองแทนความมุ่งมั่นสู่อนาคตที่รุ่งเรือง และดาวสีเหลืองที่มุมบนซ้าย"}, {"id": "ci", "name": "โกตดิวัวร์", "diff": "medium", "colors": [{"name": "สีส้ม", "hex": "#F77F00"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#009E60"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#F77F00\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#009E60\"/></svg>", "fact": "ธงโกตดิวัวร์สลับด้านสีส้มกับสีเขียวจากธงไอร์แลนด์! สีส้มแทนแผ่นดินทางเหนือ สีเขียวแทนป่าทางใต้ และสีขาวแทนสันติภาพ"}, {"id": "dj", "name": "จิบูตี", "diff": "hard", "colors": [{"name": "สีฟ้า", "hex": "#6AB2E7"}, {"name": "สีเขียว", "hex": "#12AD2B"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#D7141A"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"100.5\" fill=\"#6AB2E7\"/><rect y=\"100.0\" width=\"300\" height=\"100.5\" fill=\"#12AD2B\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#FFFFFF\"/><circle cx=\"48\" cy=\"100\" r=\"15\" fill=\"#D7141A\"/></svg>", "fact": "สีฟ้าแทนท้องฟ้าและทะเล สีเขียวแทนแผ่นดินที่อุดมสมบูรณ์ และสามเหลี่ยมสีขาวทางซ้ายมีดาวแดงแห่งเอกภาพ"}, {"id": "eg", "name": "อียิปต์", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีทอง", "hex": "#C09300"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#CE1126\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#000000\"/><polygon points=\"150,74 166,95 160,124 140,124 134,95\" fill=\"#C09300\"/></svg>", "fact": "นกอินทรีสีทองตรงกลางธงเรียกว่า อินทรีแห่งศอลาฮุดดีน เป็นสัญลักษณ์แห่งพลังและความภาคภูมิใจของชาวอียิปต์"}, {"id": "gq", "name": "อิเควทอเรียลกินี", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#3E9A00"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#E32118"}, {"name": "สีฟ้า", "hex": "#0073CE"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#3E9A00\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#E32118\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#0073CE\"/></svg>", "fact": "ตรงกลางแถบสีขาวมีรูปต้นฝ้ายไหมขนาดใหญ่ที่ชาวบ้านใช้เป็นจุดนัดพบและเจรจาอย่างสันติในอดีต"}, {"id": "er", "name": "เอริเทรีย", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#EA0437"}, {"name": "สีเขียว", "hex": "#12AD2B"}, {"name": "สีฟ้า", "hex": "#4189DD"}, {"name": "สีเหลือง", "hex": "#FFC726"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#12AD2B\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#4189DD\"/><polygon points=\"0,0 300,100 0,200\" fill=\"#EA0437\"/><circle cx=\"72\" cy=\"100\" r=\"24\" fill=\"none\" stroke=\"#FFC726\" stroke-width=\"5\"/></svg>", "fact": "สามเหลี่ยมสีแดงขนาดใหญ่พาดยาวไปถึงขอบขวา มีช่อมะกอกสีเหลืองอยู่ด้านซ้ายเพื่อสื่อถึงสันติภาพ"}, {"id": "sz", "name": "เอสวาตีนี", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#3E5EB9"}, {"name": "สีเหลือง", "hex": "#FFD900"}, {"name": "สีแดง", "hex": "#B10C0C"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#3E5EB9\"/><rect y=\"36\" width=\"300\" height=\"128\" fill=\"#FFD900\"/><rect y=\"48\" width=\"300\" height=\"104\" fill=\"#B10C0C\"/><ellipse cx=\"150\" cy=\"100\" rx=\"44\" ry=\"24\" fill=\"#FFFFFF\" stroke=\"#000000\" stroke-width=\"4\"/></svg>", "fact": "ตรงกลางธงมีรูปโล่ลายขาวดำของนักรบดั้งเดิม พร้อมหอกและพู่ขนนก สื่อถึงการปกป้องแผ่นดินอย่างสงบสุข"}, {"id": "et", "name": "เอธิโอเปีย", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#078930"}, {"name": "สีเหลือง", "hex": "#FCDD09"}, {"name": "สีแดง", "hex": "#DA121A"}, {"name": "สีน้ำเงิน", "hex": "#0F47AF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#078930\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FCDD09\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#DA121A\"/><circle cx=\"150\" cy=\"100\" r=\"32\" fill=\"#0F47AF\"/><circle cx=\"150\" cy=\"100\" r=\"18\" fill=\"none\" stroke=\"#FCDD09\" stroke-width=\"3\"/></svg>", "fact": "เอธิโอเปียเป็นต้นแบบของสีเขียว เหลือง แดง ให้หลายประเทศในแอฟริกา ตรงกลางมีวงกลมสีน้ำเงินและดาวสีเหลืองแห่งความหวัง"}, {"id": "ga", "name": "กาบอง", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#009E60"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีน้ำเงิน", "hex": "#3A75C4"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#009E60\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FCD116\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#3A75C4\"/></svg>", "fact": "สีเขียวแทนป่าฝนอันอุดมสมบูรณ์ สีเหลืองแทนเส้นศูนย์สูตรและแสงอาทิตย์ และสีน้ำเงินแทนมหาสมุทรแอตแลนติก"}, {"id": "gm", "name": "แกมเบีย", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีน้ำเงิน", "hex": "#0C1C8C"}, {"name": "สีเขียว", "hex": "#3A7728"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66\" fill=\"#CE1126\"/><rect y=\"66\" width=\"300\" height=\"12\" fill=\"#FFFFFF\"/><rect y=\"78\" width=\"300\" height=\"44\" fill=\"#0C1C8C\"/><rect y=\"122\" width=\"300\" height=\"12\" fill=\"#FFFFFF\"/><rect y=\"134\" width=\"300\" height=\"66\" fill=\"#3A7728\"/></svg>", "fact": "แถบสีน้ำเงินขอบขาวตรงกลางหมายถึงแม่น้ำแกมเบียที่ไหลผ่านกลางประเทศ ระหว่างแสงอาทิตย์สีแดงด้านบนและป่าสีเขียวด้านล่าง"}, {"id": "gh", "name": "กานา", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CF0921"}, {"name": "สีเหลือง", "hex": "#FCD20F"}, {"name": "สีเขียว", "hex": "#006B3D"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#CF0921\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FCD20F\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#006B3D\"/><polygon points=\"150,74 157.3,92.7 176,94.3 159.9,104.7 165.6,122.9 150,111.7 134.4,122.9 140.1,104.7 124,94.3 142.7,92.7\" fill=\"#000000\"/></svg>", "fact": "กานาเป็นประเทศแรกในแอฟริกาที่ใช้สีแดง เหลือง เขียว และมีดาวสีดำตรงกลาง ซึ่งเรียกว่าดาวดำแห่งแอฟริกา"}, {"id": "gn", "name": "กินี", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีเขียว", "hex": "#009460"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#CE1126\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FCD116\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#009460\"/></svg>", "fact": "แถบแนวตั้งสีแดง เหลือง เขียว สื่อถึงคำขวัญประจำชาติ 3 คำ คือ แรงงาน ความยุติธรรม และความเป็นน้ำหนึ่งใจเดียวกัน"}, {"id": "gw", "name": "กินี-บิสเซา", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีเขียว", "hex": "#009E49"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"100\" width=\"200\" height=\"100\" fill=\"#FCD116\"/><rect x=\"100\" y=\"100\" width=\"200\" height=\"100\" fill=\"#009E49\"/><rect width=\"100\" height=\"200\" fill=\"#CE1126\"/><polygon points=\"50,78 56.2,93.8 72,95.2 58.4,104.0 63.2,119.4 50,109.9 36.8,119.4 41.6,104.0 28,95.2 43.8,93.8\" fill=\"#000000\"/></svg>", "fact": "แถบสีแดงด้านซ้ายมีดาวสีดำ 5 แฉก เรียกว่าดาวดำแห่งแอฟริกา คู่กับแถบสีเหลืองและเขียวทางขวา"}, {"id": "ke", "name": "เคนยา", "diff": "hard", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#BB0000"}, {"name": "สีเขียว", "hex": "#006600"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"60\" fill=\"#000000\"/><rect y=\"60\" width=\"300\" height=\"10\" fill=\"#FFFFFF\"/><rect y=\"70\" width=\"300\" height=\"60\" fill=\"#BB0000\"/><rect y=\"130\" width=\"300\" height=\"10\" fill=\"#FFFFFF\"/><rect y=\"140\" width=\"300\" height=\"60\" fill=\"#006600\"/><ellipse cx=\"150\" cy=\"100\" rx=\"22\" ry=\"44\" fill=\"#BB0000\" stroke=\"#000000\" stroke-width=\"3\"/><ellipse cx=\"150\" cy=\"100\" rx=\"7\" ry=\"40\" fill=\"#000000\"/></svg>", "fact": "ตรงกลางธงเคนยามีรูปโล่และหอกไขว้ของชาวมาไซ เพื่อสื่อถึงการปกป้องเสรีภาพ ส่วนสีเขียวแทนผืนป่าและสัตว์ป่าอันอุดมสมบูรณ์"}, {"id": "ls", "name": "เลโซโท", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#00209F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#009543"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"60\" fill=\"#00209F\"/><rect y=\"60\" width=\"300\" height=\"80\" fill=\"#FFFFFF\"/><rect y=\"140\" width=\"300\" height=\"60\" fill=\"#009543\"/><polygon points=\"150,74 176,122 124,122\" fill=\"#000000\"/></svg>", "fact": "ตรงกลางแถบสีขาวมีรูปหมวกสานทรงกรวยแบบดั้งเดิมของชาวบาโซโท ซึ่งเป็นสัญลักษณ์แห่งสันติภาพ"}, {"id": "lr", "name": "ไลบีเรีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#BF0A30"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#002868"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"0\" width=\"300\" height=\"18\" fill=\"#BF0A30\"/><rect y=\"36\" width=\"300\" height=\"18\" fill=\"#BF0A30\"/><rect y=\"72\" width=\"300\" height=\"18\" fill=\"#BF0A30\"/><rect y=\"108\" width=\"300\" height=\"18\" fill=\"#BF0A30\"/><rect y=\"144\" width=\"300\" height=\"18\" fill=\"#BF0A30\"/><rect y=\"180\" width=\"300\" height=\"20\" fill=\"#BF0A30\"/><rect width=\"105\" height=\"90\" fill=\"#002868\"/><polygon points=\"52,23 58.2,38.8 74,40.2 60.4,49.0 65.2,64.4 52,54.9 38.8,64.4 43.6,49.0 30,40.2 45.8,38.8\" fill=\"#FFFFFF\"/></svg>", "fact": "ธงไลบีเรียมีแถบแดงสลับขาว 11 แถบ และสี่เหลี่ยมสีน้ำเงินมุมบนซ้ายที่มีดาวสีขาวดวงเดียว แทนเสรีภาพในทวีปแอฟริกา"}, {"id": "ly", "name": "ลิเบีย", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#E70013"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเขียว", "hex": "#239E46"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"50\" fill=\"#E70013\"/><rect y=\"50\" width=\"300\" height=\"100\" fill=\"#000000\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#239E46\"/><circle cx=\"145\" cy=\"100\" r=\"24\" fill=\"#FFFFFF\"/><circle cx=\"152\" cy=\"100\" r=\"20\" fill=\"#000000\"/><polygon points=\"172,90 174.8,97.2 182,97.8 175.8,101.8 178.0,108.8 172,104.5 166.0,108.8 168.2,101.8 162,97.8 169.2,97.2\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบสีดำตรงกลางกว้างเป็นสองเท่าของแถบแดงและเขียว มีพระจันทร์เสี้ยวและดาวสีขาวส่องสว่างอยู่ตรงกลาง"}, {"id": "mg", "name": "มาดากัสการ์", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#FC3D32"}, {"name": "สีเขียว", "hex": "#007E3A"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"100\" width=\"200\" height=\"100\" fill=\"#FC3D32\"/><rect x=\"100\" y=\"100\" width=\"200\" height=\"100\" fill=\"#007E3A\"/><rect width=\"100\" height=\"200\" fill=\"#FFFFFF\"/></svg>", "fact": "มาดากัสการ์เป็นเกาะใหญ่ที่มีสัตว์น่ารักอย่างตัวลีเมอร์ สีแดงและขาวเป็นสีราชวงศ์โบราณ ส่วนสีเขียวแทนต้นไม้บนเกาะ"}, {"id": "mw", "name": "มาลาวี", "diff": "medium", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเขียว", "hex": "#339E35"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#000000\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#CE1126\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#339E35\"/><path d=\"M110 66.7 A40 40 0 0 1 190 66.7 Z\" fill=\"#CE1126\"/></svg>", "fact": "บนแถบสีดำด้านบนมีรูปดวงอาทิตย์สีแดงกำลังขึ้นจากขอบฟ้า สื่อถึงรุ่งอรุณแห่งความหวังและเสรีภาพของแอฟริกา"}, {"id": "ml", "name": "มาลี", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#14B53A"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#14B53A\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FCD116\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#CE1126\"/></svg>", "fact": "สีเขียวแทนธรรมชาติและการเกษตร สีเหลืองแทนแร่ทองคำและทรัพย์สินในแผ่นดิน และสีแดงแทนความกล้าหาญ"}, {"id": "mr", "name": "มอริเตเนีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D01C1F"}, {"name": "สีเขียว", "hex": "#00A95C"}, {"name": "สีเหลือง", "hex": "#FFD700"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#00A95C\"/><rect width=\"300\" height=\"34\" fill=\"#D01C1F\"/><rect y=\"166\" width=\"300\" height=\"34\" fill=\"#D01C1F\"/><circle cx=\"150\" cy=\"96\" r=\"38\" fill=\"#FFD700\"/><circle cx=\"150\" cy=\"84\" r=\"34\" fill=\"#00A95C\"/><polygon points=\"150,60 153.9,70.1 164,70.9 155.3,76.5 158.4,86.3 150,80.3 141.6,86.3 144.7,76.5 136,70.9 146.1,70.1\" fill=\"#FFD700\"/></svg>", "fact": "พระจันทร์เสี้ยวหงายและดาวสีเหลืองทองอยู่บนพื้นสีเขียว ล้อมด้วยแถบสีแดงด้านบนและด้านล่าง"}, {"id": "mu", "name": "มอริเชียส", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#EA2839"}, {"name": "สีน้ำเงิน", "hex": "#1A206D"}, {"name": "สีเหลือง", "hex": "#FFD500"}, {"name": "สีเขียว", "hex": "#00A551"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"50.5\" fill=\"#EA2839\"/><rect y=\"50.0\" width=\"300\" height=\"50.5\" fill=\"#1A206D\"/><rect y=\"100.0\" width=\"300\" height=\"50.5\" fill=\"#FFD500\"/><rect y=\"150.0\" width=\"300\" height=\"50.5\" fill=\"#00A551\"/></svg>", "fact": "ธงมอริเชียสมี 4 แถบสีสดใสเหมือนสายรุ้ง! สีน้ำเงินแทนมหาสมุทรอินเดีย สีเหลืองแทนแสงแดด และสีเขียวแทนต้นไม้เขียวขจี"}, {"id": "ma", "name": "โมร็อกโก", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#C1272D"}, {"name": "สีเขียว", "hex": "#006233"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#C1272D\"/><polygon points=\"150,52 162,90 202,90 170,113 182,150 150,127 118,150 130,113 98,90 138,90\" fill=\"none\" stroke=\"#006233\" stroke-width=\"8\"/></svg>", "fact": "บนพื้นสีแดงเข้มมีรูปดาว 5 แฉกเส้นสีเขียวตรงกลาง ซึ่งเรียกว่าตราประทับของกษัตริย์โซโลมอน"}, {"id": "mz", "name": "โมซัมบิก", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#009A44"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCE100"}, {"name": "สีแดง", "hex": "#D21034"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"62\" fill=\"#009A44\"/><rect y=\"62\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"70\" width=\"300\" height=\"60\" fill=\"#000000\"/><rect y=\"130\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"138\" width=\"300\" height=\"62\" fill=\"#FCE100\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#D21034\"/><polygon points=\"46,76 52.7,93.3 70,94.7 55.1,104.3 60.4,121.1 46,110.8 31.6,121.1 36.9,104.3 22,94.7 39.3,93.3\" fill=\"#FCE100\"/></svg>", "fact": "ธงโมซัมบิกมีรูปหนังสือเปิดอยู่ในสามเหลี่ยมสีแดงทางซ้าย เพื่อย้ำความสำคัญของการศึกษาและเรียนรู้"}, {"id": "na", "name": "นามิเบีย", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#003580"}, {"name": "สีแดง", "hex": "#D21034"}, {"name": "สีเขียว", "hex": "#009543"}, {"name": "สีเหลือง", "hex": "#FFCE00"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 250,0 0,165\" fill=\"#003580\"/><polygon points=\"300,35 300,200 50,200\" fill=\"#009543\"/><polygon points=\"0,165 250,0 300,0 300,35 50,200 0,200\" fill=\"#FFFFFF\"/><polygon points=\"0,178 268,0 300,0 300,22 32,200 0,200\" fill=\"#D21034\"/><circle cx=\"52\" cy=\"48\" r=\"22\" fill=\"#FFCE00\"/></svg>", "fact": "ดวงอาทิตย์สีเหลือง 12 แฉกมุมบนซ้ายสื่อถึงพลังงานชีวิต และสีน้ำเงินแทนท้องฟ้าและมหาสมุทรแอตแลนติก"}, {"id": "ne", "name": "ไนเจอร์", "diff": "medium", "colors": [{"name": "สีส้ม", "hex": "#E05206"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#0DB02B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#E05206\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#0DB02B\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"#E05206\"/></svg>", "fact": "สีส้มด้านบนแทนทะเลทรายซาฮารา สีเขียวด้านล่างแทนทุ่งหญ้า และวงกลมสีส้มตรงกลางแทนดวงอาทิตย์"}, {"id": "ng", "name": "ไนจีเรีย", "diff": "easy", "colors": [{"name": "สีเขียว", "hex": "#008751"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#008751\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#008751\"/></svg>", "fact": "ออกแบบโดยนักศึกษาอายุ 23 ปี! สีเขียว 2 แถบแทนความอุดมสมบูรณ์ของผืนดิน และสีขาวตรงกลางแทนสันติภาพ"}, {"id": "rw", "name": "รวันดา", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#00A1DE"}, {"name": "สีเหลือง", "hex": "#FAD201"}, {"name": "สีเขียว", "hex": "#20603D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#00A1DE\"/><rect y=\"100\" width=\"300\" height=\"50\" fill=\"#FAD201\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#20603D\"/><circle cx=\"240\" cy=\"45\" r=\"22\" fill=\"#FAD201\"/></svg>", "fact": "ดวงอาทิตย์สีเหลืองที่มุมบนขวาแทนแสงสว่างแห่งความรู้และความสามัคคี ท่ามกลางท้องฟ้าสีสดใส"}, {"id": "st", "name": "เซาตูเมและปรินซีปี", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#12AD2B"}, {"name": "สีเหลือง", "hex": "#FFCE00"}, {"name": "สีแดง", "hex": "#D21034"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"56\" fill=\"#12AD2B\"/><rect y=\"56\" width=\"300\" height=\"88\" fill=\"#FFCE00\"/><rect y=\"144\" width=\"300\" height=\"56\" fill=\"#12AD2B\"/><polygon points=\"0,0 115,100 0,200\" fill=\"#D21034\"/><polygon points=\"155,86 158.9,96.1 169,96.9 160.3,102.5 163.4,112.3 155,106.3 146.6,112.3 149.7,102.5 141,96.9 151.1,96.1\" fill=\"#000000\"/><polygon points=\"225,86 228.9,96.1 239,96.9 230.3,102.5 233.4,112.3 225,106.3 216.6,112.3 219.7,102.5 211,96.9 221.1,96.1\" fill=\"#000000\"/></svg>", "fact": "ดาวสีดำ 2 ดวงตรงกลางแถบสีเหลืองแทนเกาะใหญ่ทั้ง 2 เกาะของประเทศ คือเกาะเซาตูเมและเกาะปรินซีปี"}, {"id": "sn", "name": "เซเนกัล", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#00853F"}, {"name": "สีเหลือง", "hex": "#FDEF42"}, {"name": "สีแดง", "hex": "#E31B23"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#00853F\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FDEF42\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#E31B23\"/><polygon points=\"150,76 156.7,93.3 174,94.7 159.1,104.3 164.4,121.1 150,110.8 135.6,121.1 140.9,104.3 126,94.7 143.3,93.3\" fill=\"#00853F\"/></svg>", "fact": "ธงเซเนกัลคล้ายธงมาลีมาก แต่มีดาวสีเขียว 5 แฉกอยู่ตรงกลางแถบสีเหลือง เป็นสัญลักษณ์แห่งความหวังและอิสรภาพ"}, {"id": "sc", "name": "เซเชลส์", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#003F87"}, {"name": "สีเหลือง", "hex": "#FCD856"}, {"name": "สีแดง", "hex": "#D62828"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเขียว", "hex": "#007A3D"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,200 0,0 100,0\" fill=\"#003F87\"/><polygon points=\"0,200 100,0 200,0\" fill=\"#FCD856\"/><polygon points=\"0,200 200,0 300,0 300,66\" fill=\"#D62828\"/><polygon points=\"0,200 300,66 300,133\" fill=\"#FFFFFF\"/><polygon points=\"0,200 300,133 300,200\" fill=\"#007A3D\"/></svg>", "fact": "ธงเซเชลส์มีลำแสง 5 สีพุ่งออกมาจากมุมล่างซ้ายเหมือนสายรุ้ง! สื่อถึงประเทศหมู่เกาะที่ก้าวไปข้างหน้าอย่างสดใส"}, {"id": "sl", "name": "เซียร์ราลีโอน", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#1EB53A"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีฟ้า", "hex": "#0072C6"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#1EB53A\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#0072C6\"/></svg>", "fact": "สีเขียวแทนภูเขาและป่าไม้ สีขาวแทนความยุติธรรมและสันติภาพ และสีฟ้าแทนท่าเรือธรรมชาติอันสวยงามของเมืองหลวง"}, {"id": "so", "name": "โซมาเลีย", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#4189DD"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#4189DD\"/><polygon points=\"150,56 162.3,87.7 194,90.3 166.7,107.9 176.4,138.7 150,119.8 123.6,138.7 133.3,107.9 106,90.3 137.7,87.7\" fill=\"#FFFFFF\"/></svg>", "fact": "พื้นสีฟ้าสดใสและดาวสีขาว 5 แฉกตรงกลาง โดยแฉกทั้ง 5 แทนภูมิภาคที่ชาวโซมาลีอาศัยอยู่"}, {"id": "za", "name": "แอฟริกาใต้", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#E03C31"}, {"name": "สีน้ำเงิน", "hex": "#001489"}, {"name": "สีเขียว", "hex": "#007749"}, {"name": "สีเหลือง", "hex": "#FFB81C"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#E03C31\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#001489\"/><polygon points=\"0,0 130,80 300,80 300,120 130,120 0,200\" fill=\"#FFFFFF\"/><polygon points=\"0,14 125,88 300,88 300,112 125,112 0,186\" fill=\"#007749\"/><polygon points=\"0,30 95,100 0,170\" fill=\"#FFB81C\"/><polygon points=\"0,46 72,100 0,154\" fill=\"#000000\"/></svg>", "fact": "ธงนี้เป็นเหมือนตัว Y แนวนอน มีสีสันสดใสถึง 6 สี สื่อถึงการรวมผู้คนหลากหลายวัฒนธรรมให้เดินไปข้างหน้าด้วยกัน"}, {"id": "ss", "name": "ซูดานใต้", "diff": "hard", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#DA121A"}, {"name": "สีเขียว", "hex": "#078930"}, {"name": "สีฟ้า", "hex": "#0F47AF"}, {"name": "สีเหลือง", "hex": "#FCDD09"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"60\" fill=\"#000000\"/><rect y=\"60\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"68\" width=\"300\" height=\"64\" fill=\"#DA121A\"/><rect y=\"132\" width=\"300\" height=\"8\" fill=\"#FFFFFF\"/><rect y=\"140\" width=\"300\" height=\"60\" fill=\"#078930\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#0F47AF\"/><polygon points=\"46,76 52.7,93.3 70,94.7 55.1,104.3 60.4,121.1 46,110.8 31.6,121.1 36.9,104.3 22,94.7 39.3,93.3\" fill=\"#FCDD09\"/></svg>", "fact": "ซูดานใต้เป็นประเทศที่เกิดใหม่ที่สุดในโลก! ดาวสีเหลืองในสามเหลี่ยมสีฟ้าเป็นดาวนำทางแห่งความหวัง"}, {"id": "sd", "name": "ซูดาน", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#D21034"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเขียว", "hex": "#007229"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#D21034\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFFFFF\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#000000\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#007229\"/></svg>", "fact": "สามเหลี่ยมสีเขียวทางด้านซ้ายแทนความอุดมสมบูรณ์และการเกษตร ส่วนแถบสีแดง ขาว ดำ เป็นสีพันธมิตรอาหรับ"}, {"id": "tz", "name": "แทนซาเนีย", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#1EB53A"}, {"name": "สีฟ้า", "hex": "#00A3DD"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 300,0 0,200\" fill=\"#1EB53A\"/><polygon points=\"300,0 300,200 0,200\" fill=\"#00A3DD\"/><polygon points=\"0,165 260,0 300,0 300,35 40,200 0,200\" fill=\"#FCD116\"/><polygon points=\"0,178 276,0 300,0 300,22 24,200 0,200\" fill=\"#000000\"/></svg>", "fact": "แถบสีดำขอบเหลืองพาดเฉียงแบ่งระหว่างแผ่นดินสีเขียวและมหาสมุทรสีฟ้า สวยงามและจดจำได้ง่ายมาก"}, {"id": "tg", "name": "โตโก", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#006A4E"}, {"name": "สีเหลือง", "hex": "#FFCE00"}, {"name": "สีแดง", "hex": "#D21034"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"40\" fill=\"#006A4E\"/><rect y=\"40\" width=\"300\" height=\"40\" fill=\"#FFCE00\"/><rect y=\"80\" width=\"300\" height=\"40\" fill=\"#006A4E\"/><rect y=\"120\" width=\"300\" height=\"40\" fill=\"#FFCE00\"/><rect y=\"160\" width=\"300\" height=\"40\" fill=\"#006A4E\"/><rect width=\"120\" height=\"120\" fill=\"#D21034\"/><polygon points=\"60,30 68.4,51.6 90,53.4 71.4,65.4 78.0,86.4 60,73.5 42.0,86.4 48.6,65.4 30,53.4 51.6,51.6\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบแนวนอน 5 แถบสีเขียวสลับเหลืองแทนภูมิภาคทั้ง 5 ของประเทศ และมีดาวสีขาวในสี่เหลี่ยมสีแดงมุมบนซ้าย"}, {"id": "tn", "name": "ตูนิเซีย", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#E70013"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#E70013\"/><circle cx=\"150\" cy=\"100\" r=\"46\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"32\" fill=\"#E70013\"/><circle cx=\"159\" cy=\"100\" r=\"26\" fill=\"#FFFFFF\"/><polygon points=\"165,87 168.6,96.4 178,97.1 169.9,102.3 172.8,111.4 165,105.8 157.2,111.4 160.1,102.3 152,97.1 161.4,96.4\" fill=\"#E70013\"/></svg>", "fact": "ตรงกลางพื้นสีแดงมีวงกลมสีขาวที่บรรจุพระจันทร์เสี้ยวและดาวสีแดง เป็นสัญลักษณ์เก่าแก่ของตูนิเซียมากว่า 190 ปี"}, {"id": "ug", "name": "ยูกันดา", "diff": "medium", "colors": [{"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCDC04"}, {"name": "สีแดง", "hex": "#D90000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"33.3\" fill=\"#000000\"/><rect y=\"33.3\" width=\"300\" height=\"33.3\" fill=\"#FCDC04\"/><rect y=\"66.6\" width=\"300\" height=\"33.3\" fill=\"#D90000\"/><rect y=\"100\" width=\"300\" height=\"33.3\" fill=\"#000000\"/><rect y=\"133.3\" width=\"300\" height=\"33.3\" fill=\"#FCDC04\"/><rect y=\"166.6\" width=\"300\" height=\"33.4\" fill=\"#D90000\"/><circle cx=\"150\" cy=\"100\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"14\" fill=\"#D90000\"/></svg>", "fact": "ตรงกลางธงมีรูปนกกระเรียนหงอนเทา ซึ่งเป็นนกประจำชาติที่สง่างามและยืนยกขาข้างหนึ่งเหมือนกำลังก้าวเดินไปข้างหน้า"}, {"id": "zm", "name": "แซมเบีย", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#198A00"}, {"name": "สีแดง", "hex": "#DE2010"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีส้ม", "hex": "#EF7D00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#198A00\"/><rect x=\"200\" y=\"90\" width=\"30\" height=\"100\" fill=\"#DE2010\"/><rect x=\"230\" y=\"90\" width=\"30\" height=\"100\" fill=\"#000000\"/><rect x=\"260\" y=\"90\" width=\"30\" height=\"100\" fill=\"#EF7D00\"/><path d=\"M210 55 Q245 35 280 55 L245 70 Z\" fill=\"#EF7D00\"/></svg>", "fact": "พื้นสีเขียวกว้างใหญ่แทนทรัพยากรธรรมชาติ มีนกอินทรีสีส้มบินอยู่เหนือแถบ 3 สีที่มุมขวาล่าง"}, {"id": "zw", "name": "ซิมบับเว", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#006400"}, {"name": "สีเหลือง", "hex": "#FFD200"}, {"name": "สีแดง", "hex": "#D40000"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"28.5\" fill=\"#006400\"/><rect y=\"28.5\" width=\"300\" height=\"28.5\" fill=\"#FFD200\"/><rect y=\"57\" width=\"300\" height=\"28.5\" fill=\"#D40000\"/><rect y=\"85.5\" width=\"300\" height=\"29\" fill=\"#000000\"/><rect y=\"114.5\" width=\"300\" height=\"28.5\" fill=\"#D40000\"/><rect y=\"143\" width=\"300\" height=\"28.5\" fill=\"#FFD200\"/><rect y=\"171.5\" width=\"300\" height=\"28.5\" fill=\"#006400\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#FFFFFF\" stroke=\"#000000\" stroke-width=\"6\"/><polygon points=\"48,76 54.7,93.3 72,94.7 57.1,104.3 62.4,121.1 48,110.8 33.6,121.1 38.9,104.3 24,94.7 41.3,93.3\" fill=\"#D40000\"/></svg>", "fact": "ในสามเหลี่ยมสีขาวทางซ้ายมีรูปนกซิมบับเวสีเหลืองแกะสลักหินโบราณตั้งอยู่หน้าดาวแดง 5 แฉก"}, {"id": "ag", "name": "แอนทีกาและบาร์บูดา", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีฟ้า", "hex": "#0072C6"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#CE1126\"/><polygon points=\"0,0 300,0 150,200\" fill=\"#000000\"/><polygon points=\"75,100 225,100 150,200\" fill=\"#FFFFFF\"/><polygon points=\"48,64 252,64 210,120 90,120\" fill=\"#0072C6\"/><path d=\"M110 64 A40 40 0 0 1 190 64 Z\" fill=\"#FCD116\"/></svg>", "fact": "รูปตัว V สีแดงสองข้างเหมือนคำว่า Victory (ชัยชนะ) ตรงกลางมีดวงอาทิตย์สีทองกำลังขึ้นเหนือทะเลสีฟ้าและหาดทรายสีขาว"}, {"id": "bs", "name": "บาฮามาส", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#00778B"}, {"name": "สีเหลือง", "hex": "#FFC72C"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#00778B\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#FFC72C\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#00778B\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#000000\"/></svg>", "fact": "สีฟ้าสดใสแทนน้ำทะเลใสแจ๋วรอบเกาะบาฮามาส แถบสีเหลืองตรงกลางแทนหาดทรายสีทอง และสามเหลี่ยมสีดำแทนความเข้มแข็งของผู้คน"}, {"id": "bb", "name": "บาร์เบโดส", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#00267F"}, {"name": "สีเหลือง", "hex": "#FFC726"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#00267F\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FFC726\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#00267F\"/><path d=\"M150 60 L150 140 M125 90 L125 70 L150 95 L175 70 L175 90\" stroke=\"#000000\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "fact": "ตรงกลางแถบสีเหลืองมีรูปหัวสามง่ามของเทพเจ้าแห่งท้องทะเล (ตรีศูล) ไม่มีด้ามจับ สื่อถึงการเริ่มต้นใหม่ที่สดใส"}, {"id": "bz", "name": "เบลีซ", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#171696"}, {"name": "สีแดง", "hex": "#D90F19"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"24\" fill=\"#D90F19\"/><rect y=\"24\" width=\"300\" height=\"152\" fill=\"#171696\"/><rect y=\"176\" width=\"300\" height=\"24\" fill=\"#D90F19\"/><circle cx=\"150\" cy=\"100\" r=\"44\" fill=\"#FFFFFF\"/><circle cx=\"150\" cy=\"100\" r=\"34\" fill=\"none\" stroke=\"#1E7B34\" stroke-width=\"6\"/></svg>", "fact": "ธงเบลีซมีภาพตราแผ่นดินตรงกลางที่ละเอียดมาก มีรูปคนตัดไม้และต้นมะฮอกกานีอยู่ภายในวงกลมสีขาว"}, {"id": "ca", "name": "แคนาดา", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#FF0000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FF0000\"/><rect x=\"75\" width=\"150\" height=\"200\" fill=\"#FFFFFF\"/><path d=\"M150 42 L159 68 L178 63 L169 87 L189 96 L181 105 L186 123 L162 119 L164 134 L154 132 L154 158 L146 158 L146 132 L136 134 L138 119 L114 123 L119 105 L111 96 L131 87 L122 63 L141 68 Z\" fill=\"#FF0000\"/></svg>", "fact": "ใบเมเปิลสีแดง 11 แฉกตรงกลางเป็นสัญลักษณ์ธรรมชาติของแคนาดา เพราะต้นเมเปิลขึ้นอยู่ทั่วประเทศและเปลี่ยนสีสวยในฤดูใบไม้ร่วง"}, {"id": "cr", "name": "คอสตาริกา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002B7F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"33\" fill=\"#002B7F\"/><rect y=\"33\" width=\"300\" height=\"33\" fill=\"#FFFFFF\"/><rect y=\"66\" width=\"300\" height=\"68\" fill=\"#CE1126\"/><rect y=\"134\" width=\"300\" height=\"33\" fill=\"#FFFFFF\"/><rect y=\"167\" width=\"300\" height=\"33\" fill=\"#002B7F\"/></svg>", "fact": "สีสันและแถบเรียงตัวเหมือนธงไทยเลย! ต่างกันตรงที่คอสตาริกาจะเอาสีแดงไว้ตรงกลางกว้างๆ และสีน้ำเงินอยู่ด้านนอกแทน"}, {"id": "cu", "name": "คิวบา", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002A8F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CF142B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"40\" fill=\"#002A8F\"/><rect y=\"40\" width=\"300\" height=\"40\" fill=\"#FFFFFF\"/><rect y=\"80\" width=\"300\" height=\"40\" fill=\"#002A8F\"/><rect y=\"120\" width=\"300\" height=\"40\" fill=\"#FFFFFF\"/><rect y=\"160\" width=\"300\" height=\"40\" fill=\"#002A8F\"/><polygon points=\"0,0 135,100 0,200\" fill=\"#CF142B\"/><polygon points=\"46,78 52.2,93.8 68,95.2 54.4,104.0 59.2,119.4 46,109.9 32.8,119.4 37.6,104.0 24,95.2 39.8,93.8\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบสีน้ำเงิน 3 แถบแทนแคว้นดั้งเดิมของเกาะคิวบา ส่วนสามเหลี่ยมสีแดงมีดาวสีขาวแห่งอิสรภาพส่องสว่างอยู่"}, {"id": "dm", "name": "โดมินีกา", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#006B3F"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีแดง", "hex": "#D41C30"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#006B3F\"/><rect x=\"132\" width=\"36\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"82\" width=\"300\" height=\"36\" fill=\"#FFFFFF\"/><rect x=\"138\" width=\"24\" height=\"200\" fill=\"#000000\"/><rect y=\"88\" width=\"300\" height=\"24\" fill=\"#000000\"/><rect x=\"144\" width=\"12\" height=\"200\" fill=\"#FCD116\"/><rect y=\"94\" width=\"300\" height=\"12\" fill=\"#FCD116\"/><circle cx=\"150\" cy=\"100\" r=\"34\" fill=\"#D41C30\"/><ellipse cx=\"150\" cy=\"100\" rx=\"12\" ry=\"20\" fill=\"#7A3E9D\"/></svg>", "fact": "ธงโดมินีกาเป็นหนึ่งในสองธงชาติในโลกที่มีสีม่วง! เพราะตรงกลางวงกลมสีแดงมีรูปนกแก้วซิสเซอรูที่มีขนหน้าอกสีม่วง"}, {"id": "do", "name": "สาธารณรัฐโดมินิกัน", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002D62"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"150\" height=\"100\" fill=\"#002D62\"/><rect x=\"150\" width=\"150\" height=\"100\" fill=\"#CE1126\"/><rect y=\"100\" width=\"150\" height=\"100\" fill=\"#CE1126\"/><rect x=\"150\" y=\"100\" width=\"150\" height=\"100\" fill=\"#002D62\"/><rect x=\"132\" width=\"36\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"82\" width=\"300\" height=\"36\" fill=\"#FFFFFF\"/></svg>", "fact": "กางเขนสีขาวแบ่งธงออกเป็นสี่ช่องสลับสีน้ำเงินและแดงอย่างสวยงามและสมดุล"}, {"id": "sv", "name": "เอลซัลวาดอร์", "diff": "easy", "colors": [{"name": "สีน้ำเงิน", "hex": "#0F47AF"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#0F47AF\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#0F47AF\"/><polygon points=\"150,76 170,114 130,114\" fill=\"#FCD116\" stroke=\"#1E7B34\" stroke-width=\"3\"/></svg>", "fact": "แถบสีน้ำเงิน 2 แถบแทนมหาสมุทรแปซิฟิกและทะเลแคริบเบียนที่โอบล้อมประเทศในอเมริกากลาง"}, {"id": "gd", "name": "เกรเนดา", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีเขียว", "hex": "#007A5E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#CE1126\"/><polygon points=\"24,24 276,24 150,100\" fill=\"#FCD116\"/><polygon points=\"24,176 276,176 150,100\" fill=\"#FCD116\"/><polygon points=\"24,24 24,176 150,100\" fill=\"#007A5E\"/><polygon points=\"276,24 276,176 150,100\" fill=\"#007A5E\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"#CE1126\"/><polygon points=\"150,86 153.9,96.1 164,96.9 155.3,102.5 158.4,112.3 150,106.3 141.6,112.3 144.7,102.5 136,96.9 146.1,96.1\" fill=\"#FCD116\"/></svg>", "fact": "เกรเนดาได้ฉายาว่าเกาะแห่งเครื่องเทศ บนสามเหลี่ยมสีเขียวด้านซ้ายจึงมีรูปผลจันทน์เทศสีเหลืองแดงอยู่ด้วย"}, {"id": "gt", "name": "กัวเตมาลา", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#4997D0"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#4997D0\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#4997D0\"/><circle cx=\"150\" cy=\"100\" r=\"22\" fill=\"none\" stroke=\"#3E9A00\" stroke-width=\"5\"/></svg>", "fact": "แถบสีฟ้าสองข้างแทนมหาสมุทรสองฝั่ง และตรงกลางมีรูปนกเควตซัลแสนสวยที่เป็นนกประจำชาติของกัวเตมาลา"}, {"id": "ht", "name": "เฮติ", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#00209F"}, {"name": "สีแดง", "hex": "#D21034"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#00209F\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#D21034\"/><rect x=\"115\" y=\"72\" width=\"70\" height=\"56\" fill=\"#FFFFFF\"/><polygon points=\"150,80 165,115 135,115\" fill=\"#1E7B34\"/></svg>", "fact": "แถบสีน้ำเงินบนแดงล่างมีกรอบสีขาวตรงกลางซึ่งวาดรูปต้นปาล์มและธงชาติอยู่ภายใน"}, {"id": "hn", "name": "ฮอนดูรัส", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#00BCE4"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#00BCE4\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#00BCE4\"/><polygon points=\"150,92 152.2,97.8 158,98.2 153.0,101.4 154.8,107.0 150,103.6 145.2,107.0 147.0,101.4 142,98.2 147.8,97.8\" fill=\"#00BCE4\"/><polygon points=\"122,78 124.2,83.8 130,84.2 125.0,87.4 126.8,93.0 122,89.6 117.2,93.0 119.0,87.4 114,84.2 119.8,83.8\" fill=\"#00BCE4\"/><polygon points=\"178,78 180.2,83.8 186,84.2 181.0,87.4 182.8,93.0 178,89.6 173.2,93.0 175.0,87.4 170,84.2 175.8,83.8\" fill=\"#00BCE4\"/><polygon points=\"122,106 124.2,111.8 130,112.2 125.0,115.4 126.8,121.0 122,117.6 117.2,121.0 119.0,115.4 114,112.2 119.8,111.8\" fill=\"#00BCE4\"/><polygon points=\"178,106 180.2,111.8 186,112.2 181.0,115.4 182.8,121.0 178,117.6 173.2,121.0 175.0,115.4 170,112.2 175.8,111.8\" fill=\"#00BCE4\"/></svg>", "fact": "ดาวสีฟ้า 5 ดวงตรงกลางแทนความหวังที่จะเห็นประเทศเพื่อนบ้านทั้ง 5 ในอเมริกากลางรักใคร่สามัคคีกัน"}, {"id": "jm", "name": "จาเมกา", "diff": "medium", "colors": [{"name": "สีเขียว", "hex": "#009B3A"}, {"name": "สีเหลือง", "hex": "#FED100"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#009B3A\"/><polygon points=\"0,0 150,100 0,200\" fill=\"#000000\"/><polygon points=\"300,0 150,100 300,200\" fill=\"#000000\"/><line x1=\"0\" y1=\"0\" x2=\"300\" y2=\"200\" stroke=\"#FED100\" stroke-width=\"26\"/><line x1=\"300\" y1=\"0\" x2=\"0\" y2=\"200\" stroke=\"#FED100\" stroke-width=\"26\"/></svg>", "fact": "ธงจาเมกาเป็นธงชาติเดียวในโลกที่ไม่มีสีแดง ขาว หรือน้ำเงินเลย! แต่ใช้กากบาทสีเหลืองคู่กับสีเขียวและดำ"}, {"id": "mx", "name": "เม็กซิโก", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#006847"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีน้ำตาล", "hex": "#8B5A2B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"100\" height=\"200\" fill=\"#006847\"/><rect x=\"100\" width=\"100\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200\" width=\"100\" height=\"200\" fill=\"#CE1126\"/><circle cx=\"150\" cy=\"100\" r=\"26\" fill=\"#8B5A2B\"/><path d=\"M135 95 Q150 80 165 95 L155 115 L145 115 Z\" fill=\"#5D3A1A\"/></svg>", "fact": "ตรงกลางธงเม็กซิโกมีรูปนกอินทรีสีน้ำตาลคาบงูเกาะบนต้นกระบองเพชร ซึ่งเป็นตำนานการสร้างเมืองหลวงเก่า"}, {"id": "ni", "name": "นิการากัว", "diff": "easy", "colors": [{"name": "สีน้ำเงิน", "hex": "#0067C6"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#0067C6\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#0067C6\"/><polygon points=\"150,76 172,116 128,116\" fill=\"none\" stroke=\"#FCD116\" stroke-width=\"4\"/></svg>", "fact": "ตรงกลางแถบสีขาวมีตราสามเหลี่ยมที่มีรูปภูเขาไฟ 5 ลูกและสายรุ้ง ซึ่งสายรุ้งนี้มีสีม่วงอยู่ด้วย"}, {"id": "pa", "name": "ปานามา", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#072357"}, {"name": "สีแดง", "hex": "#DA121A"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"150\" height=\"100\" fill=\"#FFFFFF\"/><rect x=\"150\" width=\"150\" height=\"100\" fill=\"#DA121A\"/><rect y=\"100\" width=\"150\" height=\"100\" fill=\"#072357\"/><rect x=\"150\" y=\"100\" width=\"150\" height=\"100\" fill=\"#FFFFFF\"/><polygon points=\"75,28 81.2,43.8 97,45.2 83.4,54.0 88.2,69.4 75,59.9 61.8,69.4 66.6,54.0 53,45.2 68.8,43.8\" fill=\"#072357\"/><polygon points=\"225,128 231.2,143.8 247,145.2 233.4,154.0 238.2,169.4 225,159.9 211.8,169.4 216.6,154.0 203,145.2 218.8,143.8\" fill=\"#DA121A\"/></svg>", "fact": "แบ่งเป็น 4 ช่องสลับสีขาว น้ำเงิน แดง มีดาวสีน้ำเงินและดาวสีแดงอย่างละดวง สื่อถึงความซื่อสัตย์และกฎหมาย"}, {"id": "kn", "name": "เซนต์คิตส์และเนวิส", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#009E49"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 260,0 0,175\" fill=\"#009E49\"/><polygon points=\"300,25 300,200 40,200\" fill=\"#CE1126\"/><polygon points=\"0,175 260,0 300,0 300,25 40,200 0,200\" fill=\"#FCD116\"/><polygon points=\"0,186 278,0 300,0 300,14 22,200 0,200\" fill=\"#000000\"/><polygon points=\"95,121 98.9,131.1 109,131.9 100.3,137.5 103.4,147.3 95,141.3 86.6,147.3 89.7,137.5 81,131.9 91.1,131.1\" fill=\"#FFFFFF\"/><polygon points=\"205,51 208.9,61.1 219,61.9 210.3,67.5 213.4,77.3 205,71.3 196.6,77.3 199.7,67.5 191,61.9 201.1,61.1\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบสีดำพาดเฉียงมีดาวสีขาว 2 ดวงแทนเกาะเซนต์คิตส์และเกาะเนวิส และยังสื่อถึงความหวังและอิสรภาพ"}, {"id": "lc", "name": "เซนต์ลูเชีย", "diff": "hard", "colors": [{"name": "สีฟ้า", "hex": "#66CCFF"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#66CCFF\"/><polygon points=\"95,175 205,175 150,28\" fill=\"#FFFFFF\"/><polygon points=\"105,175 195,175 150,48\" fill=\"#000000\"/><polygon points=\"95,175 205,175 150,105\" fill=\"#FCD116\"/></svg>", "fact": "สามเหลี่ยมคู่ตรงกลางวาดเลียนแบบยอดเขาแฝดชื่อพิตงส์ที่พุ่งสูงขึ้นจากทะเลสีฟ้าแคริบเบียน"}, {"id": "vc", "name": "เซนต์วินเซนต์และเกรนาดีนส์", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0072C6"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีเขียว", "hex": "#009E60"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"75\" height=\"200\" fill=\"#0072C6\"/><rect x=\"75\" width=\"150\" height=\"200\" fill=\"#FCD116\"/><rect x=\"225\" width=\"75\" height=\"200\" fill=\"#009E60\"/><polygon points=\"122,72 135,96 122,120 109,96\" fill=\"#009E60\"/><polygon points=\"178,72 191,96 178,120 165,96\" fill=\"#009E60\"/><polygon points=\"150,106 163,130 150,154 137,130\" fill=\"#009E60\"/></svg>", "fact": "เพชรสีเขียว 3 เม็ดตรงกลางเรียงเป็นรูปตัว V (หมายถึง St. Vincent) และสื่อถึงฉายาอัญมณีแห่งทะเลแคริบเบียน"}, {"id": "tt", "name": "ตรินิแดดและโตเบโก", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#CE1126\"/><polygon points=\"0,0 55,0 300,200 245,200\" fill=\"#FFFFFF\"/><polygon points=\"12,0 43,0 288,200 257,200\" fill=\"#000000\"/></svg>", "fact": "แถบสีดำขอบขาวพาดเฉียงบนพื้นสีแดง สื่อถึงพลังของไฟ ดิน และน้ำ ที่หลอมรวมผู้คนบนเกาะให้เป็นหนึ่งเดียว"}, {"id": "us", "name": "สหรัฐอเมริกา", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#B22234"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#3C3B6E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"0\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"31\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"62\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"93\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"124\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"155\" width=\"300\" height=\"16\" fill=\"#B22234\"/><rect y=\"185\" width=\"300\" height=\"15\" fill=\"#B22234\"/><rect width=\"125\" height=\"109\" fill=\"#3C3B6E\"/><circle cx=\"30\" cy=\"25\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"62\" cy=\"25\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"94\" cy=\"25\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"46\" cy=\"54\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"78\" cy=\"54\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"30\" cy=\"83\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"62\" cy=\"83\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"94\" cy=\"83\" r=\"5\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบแดงสลับขาว 13 แถบแทนอาณานิคมแรกเริ่ม 13 แห่ง ส่วนดาวสีขาว 50 ดวงบนพื้นสีน้ำเงินแทนรัฐทั้ง 50 รัฐในปัจจุบัน"}, {"id": "ar", "name": "อาร์เจนตินา", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#74ACDF"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีเหลือง", "hex": "#F6B40E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#74ACDF\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#74ACDF\"/><circle cx=\"150\" cy=\"100\" r=\"22\" fill=\"#F6B40E\" stroke=\"#85340A\" stroke-width=\"2\"/></svg>", "fact": "ตรงกลางแถบสีขาวมีดวงอาทิตย์สีเหลืองทองที่มีใบหน้ายิ้มน้อยๆ เรียกว่าดวงอาทิตย์แห่งเดือนพฤษภาคม"}, {"id": "bo", "name": "โบลิเวีย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D52B1E"}, {"name": "สีเหลือง", "hex": "#F9E300"}, {"name": "สีเขียว", "hex": "#007934"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect y=\"0.0\" width=\"300\" height=\"67.2\" fill=\"#D52B1E\"/><rect y=\"66.7\" width=\"300\" height=\"67.2\" fill=\"#F9E300\"/><rect y=\"133.3\" width=\"300\" height=\"67.2\" fill=\"#007934\"/></svg>", "fact": "สีแดงแทนความกล้าหาญ สีเหลืองแทนแร่ธาตุอันล้ำค่า และสีเขียวแทนความอุดมสมบูรณ์ของป่าไม้และเกษตรกรรม"}, {"id": "br", "name": "บราซิล", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#009C3B"}, {"name": "สีเหลือง", "hex": "#FFDF00"}, {"name": "สีน้ำเงิน", "hex": "#002776"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#009C3B\"/><polygon points=\"150,25 275,100 150,175 25,100\" fill=\"#FFDF00\"/><circle cx=\"150\" cy=\"100\" r=\"46\" fill=\"#002776\"/><path d=\"M105 95 Q150 78 195 105\" stroke=\"#FFFFFF\" stroke-width=\"8\" fill=\"none\"/></svg>", "fact": "พื้นสีเขียวแทนป่าแอมะซอนขนาดใหญ่ ข้าวหลามตัดสีเหลืองแทนทองคำ และลูกโลกสีน้ำเงินวาดเลียนแบบท้องฟ้าที่มีดาวของบราซิล"}, {"id": "cl", "name": "ชิลี", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0039A6"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#D52B1E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#FFFFFF\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#D52B1E\"/><rect width=\"100\" height=\"100\" fill=\"#0039A6\"/><polygon points=\"50,26 56.7,43.3 74,44.7 59.1,54.3 64.4,71.1 50,60.8 35.6,71.1 40.9,54.3 26,44.7 43.3,43.3\" fill=\"#FFFFFF\"/></svg>", "fact": "สีน้ำเงินแทนท้องฟ้าและมหาสมุทรแปซิฟิก สีขาวแทนหิมะบนเทือกเขาแอนดีส และมีดาวดวงเดียวที่มุมบนซ้ายคอยนำทาง"}, {"id": "co", "name": "โคลอมเบีย", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีน้ำเงิน", "hex": "#003893"}, {"name": "สีแดง", "hex": "#CE1126"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#FCD116\"/><rect y=\"100\" width=\"300\" height=\"50\" fill=\"#003893\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#CE1126\"/></svg>", "fact": "แถบสีเหลืองด้านบนกว้างเป็นสองเท่าของสีอื่นเลย! สีเหลืองแทนทองคำของแผ่นดิน และสีน้ำเงินแทนมหาสมุทรทั้งสองฝั่ง"}, {"id": "ec", "name": "เอกวาดอร์", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FFD100"}, {"name": "สีน้ำเงิน", "hex": "#0072CE"}, {"name": "สีแดง", "hex": "#EF3340"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#FFD100\"/><rect y=\"100\" width=\"300\" height=\"50\" fill=\"#0072CE\"/><rect y=\"150\" width=\"300\" height=\"50\" fill=\"#EF3340\"/><circle cx=\"150\" cy=\"100\" r=\"24\" fill=\"#6DA9D2\" stroke=\"#D4AF37\" stroke-width=\"4\"/></svg>", "fact": "ใช้แถบสีเหมือนโคลอมเบีย แต่ตรงกลางมีตราแผ่นดินรูปนกแร้งแอนเดียนกางปีกอยู่เหนือภูเขาไฟชิมโบราโซ"}, {"id": "gy", "name": "กายอานา", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#009E49"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีดำ", "hex": "#000000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#009E49\"/><polygon points=\"0,0 300,100 0,200\" fill=\"#FFFFFF\"/><polygon points=\"0,12 272,100 0,188\" fill=\"#FCD116\"/><polygon points=\"0,0 150,100 0,200\" fill=\"#000000\"/><polygon points=\"0,16 128,100 0,184\" fill=\"#CE1126\"/></svg>", "fact": "ธงนี้มีชื่อเล่นว่าหัวลูกศรสีทอง! ลักษณะเป็นสามเหลี่ยมซ้อนกันพุ่งไปทางขวา สื่อถึงการมุ่งสู่อนาคต"}, {"id": "py", "name": "ปารากวัย", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#D52B1E"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#0038A8"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#D52B1E\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#FFFFFF\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#0038A8\"/><circle cx=\"150\" cy=\"100\" r=\"20\" fill=\"none\" stroke=\"#1E7B34\" stroke-width=\"4\"/></svg>", "fact": "ธงปารากวัยพิเศษตรงที่ด้านหน้าและด้านหลังของผืนธงมีรูปตราแผ่นดินตรงกลางไม่เหมือนกัน!"}, {"id": "pe", "name": "เปรู", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#D91023"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect x=\"0.0\" width=\"100.5\" height=\"200\" fill=\"#D91023\"/><rect x=\"100.0\" width=\"100.5\" height=\"200\" fill=\"#FFFFFF\"/><rect x=\"200.0\" width=\"100.5\" height=\"200\" fill=\"#D91023\"/></svg>", "fact": "เล่ากันว่าสีแดงและขาวได้แรงบันดาลใจมาจากนกฟลามิงโกปีกสีแดงอกสีขาวที่บินผ่านท้องฟ้าในวันที่เริ่มประกาศเอกราช"}, {"id": "sr", "name": "ซูรินาม", "diff": "hard", "colors": [{"name": "สีเขียว", "hex": "#377E3F"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#B40A2D"}, {"name": "สีเหลือง", "hex": "#ECC81D"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"40\" fill=\"#377E3F\"/><rect y=\"40\" width=\"300\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"60\" width=\"300\" height=\"80\" fill=\"#B40A2D\"/><rect y=\"140\" width=\"300\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"160\" width=\"300\" height=\"40\" fill=\"#377E3F\"/><polygon points=\"150,74 157.3,92.7 176,94.3 159.9,104.7 165.6,122.9 150,111.7 134.4,122.9 140.1,104.7 124,94.3 142.7,92.7\" fill=\"#ECC81D\"/></svg>", "fact": "ดาวสีเหลืองตรงกลางแถบสีแดงแทนอนาคตอันสดใสของซูรินาม และสีเขียวด้านบนล่างแทนป่าไม้เขตร้อน"}, {"id": "uy", "name": "อุรุกวัย", "diff": "medium", "colors": [{"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีน้ำเงิน", "hex": "#0038A8"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"22\" width=\"300\" height=\"22\" fill=\"#0038A8\"/><rect y=\"66\" width=\"300\" height=\"22\" fill=\"#0038A8\"/><rect y=\"110\" width=\"300\" height=\"22\" fill=\"#0038A8\"/><rect y=\"154\" width=\"300\" height=\"22\" fill=\"#0038A8\"/><rect width=\"110\" height=\"110\" fill=\"#FFFFFF\"/><circle cx=\"55\" cy=\"55\" r=\"26\" fill=\"#FCD116\" stroke=\"#85340A\" stroke-width=\"2\"/></svg>", "fact": "แถบขาวสลับน้ำเงินทั้ง 9 แถบแทนจังหวัดแรกเริ่มทั้ง 9 แห่ง และมีดวงอาทิตย์สีทองมุมบนซ้าย"}, {"id": "ve", "name": "เวเนซุเอลา", "diff": "medium", "colors": [{"name": "สีเหลือง", "hex": "#FCE300"}, {"name": "สีน้ำเงิน", "hex": "#00247D"}, {"name": "สีแดง", "hex": "#CF142B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"66.7\" fill=\"#FCE300\"/><rect y=\"66.7\" width=\"300\" height=\"66.7\" fill=\"#00247D\"/><rect y=\"133.4\" width=\"300\" height=\"66.6\" fill=\"#CF142B\"/><path d=\"M105 112 Q150 78 195 112\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-dasharray=\"4 10\" fill=\"none\"/></svg>", "fact": "ดาวสีขาว 8 ดวงเรียงเป็นรูปโค้งตรงกลางแถบสีน้ำเงิน แทนจังหวัดที่ร่วมกันประกาศอิสรภาพ"}, {"id": "au", "name": "ออสเตรเลีย", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#00008B"}, {"name": "สีขาว", "hex": "#FFFFFF"}, {"name": "สีแดง", "hex": "#FF0000"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#00008B\"/><rect width=\"135\" height=\"95\" fill=\"#012169\"/><rect x=\"56\" width=\"22\" height=\"95\" fill=\"#FFFFFF\"/><rect y=\"36\" width=\"135\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"61\" width=\"12\" height=\"95\" fill=\"#FF0000\"/><rect y=\"41\" width=\"135\" height=\"12\" fill=\"#FF0000\"/><polygon points=\"67,125 72.6,139.4 87,140.6 74.6,148.6 79.0,162.6 67,154.0 55.0,162.6 59.4,148.6 47,140.6 61.4,139.4\" fill=\"#FFFFFF\"/><circle cx=\"220\" cy=\"50\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"190\" cy=\"90\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"250\" cy=\"85\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"220\" cy=\"145\" r=\"7\" fill=\"#FFFFFF\"/></svg>", "fact": "ทางขวาของธงมีกลุ่มดาวกางเขนใต้ที่มองเห็นได้ชัดจากซีกโลกใต้ และดาวดวงใหญ่ 7 แฉกแทนรัฐและดินแดนของออสเตรเลีย"}, {"id": "fj", "name": "ฟิจิ", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#68BFE5"}, {"name": "สีน้ำเงิน", "hex": "#012169"}, {"name": "สีแดง", "hex": "#C8102E"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#68BFE5\"/><rect width=\"135\" height=\"95\" fill=\"#012169\"/><rect x=\"56\" width=\"22\" height=\"95\" fill=\"#FFFFFF\"/><rect y=\"36\" width=\"135\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"61\" width=\"12\" height=\"95\" fill=\"#C8102E\"/><rect y=\"41\" width=\"135\" height=\"12\" fill=\"#C8102E\"/><rect x=\"200\" y=\"65\" width=\"46\" height=\"62\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#C8102E\" stroke-width=\"5\"/></svg>", "fact": "พื้นสีฟ้าสว่างเหมือนน้ำทะเลมหาสมุทรแปซิฟิก ส่วนโล่ทางขวามีรูปผลโกโก้ อ้อย ต้นมะพร้าว และนกพิราบขาว"}, {"id": "ki", "name": "คิริบาส", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีน้ำเงิน", "hex": "#003F87"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"110\" fill=\"#CE1126\"/><path d=\"M100 110 A50 50 0 0 1 200 110 Z\" fill=\"#FCD116\"/><rect y=\"110\" width=\"300\" height=\"30\" fill=\"#FFFFFF\"/><rect y=\"140\" width=\"300\" height=\"30\" fill=\"#003F87\"/><rect y=\"170\" width=\"300\" height=\"30\" fill=\"#FFFFFF\"/></svg>", "fact": "ด้านบนมีนกโจรสลัดสีทองบินเหนือดวงอาทิตย์ที่กำลังขึ้น ส่วนด้านล่างมีแถบคลื่นสีน้ำเงินสลับขาวเหมือนมหาสมุทร"}, {"id": "mh", "name": "หมู่เกาะมาร์แชลล์", "diff": "hard", "colors": [{"name": "สีน้ำเงิน", "hex": "#003893"}, {"name": "สีส้ม", "hex": "#DD7500"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#003893\"/><polygon points=\"0,192 300,20 300,60 0,200\" fill=\"#DD7500\"/><polygon points=\"0,196 300,60 300,100 0,200\" fill=\"#FFFFFF\"/><circle cx=\"62\" cy=\"58\" r=\"24\" fill=\"#FFFFFF\"/></svg>", "fact": "แถบสีส้มและสีขาวพุ่งเฉียงขึ้นข้างบนแทนแนวเกาะสองสาย และดวงอาทิตย์ 24 แฉกมุมบนซ้ายแทนเขตการปกครองของประเทศ"}, {"id": "fm", "name": "ไมโครนีเซีย", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#75B2DD"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#75B2DD\"/><polygon points=\"150,31 153.9,41.1 164,41.9 155.3,47.5 158.4,57.3 150,51.3 141.6,57.3 144.7,47.5 136,41.9 146.1,41.1\" fill=\"#FFFFFF\"/><polygon points=\"150,141 153.9,151.1 164,151.9 155.3,157.5 158.4,167.3 150,161.3 141.6,167.3 144.7,157.5 136,151.9 146.1,151.1\" fill=\"#FFFFFF\"/><polygon points=\"95,86 98.9,96.1 109,96.9 100.3,102.5 103.4,112.3 95,106.3 86.6,112.3 89.7,102.5 81,96.9 91.1,96.1\" fill=\"#FFFFFF\"/><polygon points=\"205,86 208.9,96.1 219,96.9 210.3,102.5 213.4,112.3 205,106.3 196.6,112.3 199.7,102.5 191,96.9 201.1,96.1\" fill=\"#FFFFFF\"/></svg>", "fact": "พื้นสีฟ้าแทนมหาสมุทรแปซิฟิกอันกว้างใหญ่ และดาวสีขาว 4 ดวงแทนหมู่เกาะหลักทั้ง 4 แห่งที่รวมกันเป็นประเทศ"}, {"id": "nr", "name": "นาอูรู", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#002B7F"}, {"name": "สีเหลือง", "hex": "#FFC61E"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#002B7F\"/><rect y=\"92\" width=\"300\" height=\"16\" fill=\"#FFC61E\"/><polygon points=\"78,122 84.7,139.3 102,140.7 87.1,150.3 92.4,167.1 78,156.8 63.6,167.1 68.9,150.3 54,140.7 71.3,139.3\" fill=\"#FFFFFF\"/></svg>", "fact": "เส้นสีเหลืองตรงกลางแทนเส้นศูนย์สูตร และดาวสีขาว 12 แฉกด้านล่างซ้ายบอกตำแหน่งของเกาะนาอูรูที่อยู่ใต้เส้นศูนย์สูตรลงมานิดเดียว"}, {"id": "nz", "name": "นิวซีแลนด์", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#00247D"}, {"name": "สีแดง", "hex": "#CC142B"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#00247D\"/><rect width=\"135\" height=\"95\" fill=\"#012169\"/><rect x=\"56\" width=\"22\" height=\"95\" fill=\"#FFFFFF\"/><rect y=\"36\" width=\"135\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"61\" width=\"12\" height=\"95\" fill=\"#CC142B\"/><rect y=\"41\" width=\"135\" height=\"12\" fill=\"#CC142B\"/><circle cx=\"225\" cy=\"48\" r=\"8\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"88\" r=\"8\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"84\" r=\"8\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"148\" r=\"8\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"2\"/></svg>", "fact": "คล้ายธงออสเตรเลียมาก แต่ฝั่งขวาของนิวซีแลนด์มีดาว 4 ดวงสีแดงขอบขาวในกลุ่มดาวกางเขนใต้"}, {"id": "pw", "name": "ปาเลา", "diff": "easy", "colors": [{"name": "สีฟ้า", "hex": "#4AADD6"}, {"name": "สีเหลือง", "hex": "#FFDE00"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#4AADD6\"/><circle cx=\"130\" cy=\"100\" r=\"56\" fill=\"#FFDE00\"/></svg>", "fact": "คล้ายธงญี่ปุ่นกับบังกลาเทศเลย! แต่วงกลมสีเหลืองบนพื้นสีฟ้าของปาเลาหมายถึงพระจันทร์เต็มดวงเหนือมหาสมุทรสีฟ้า"}, {"id": "pg", "name": "ปาปัวนิวกินี", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FCD116"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 300,0 300,200\" fill=\"#CE1126\"/><polygon points=\"0,0 300,200 0,200\" fill=\"#000000\"/><path d=\"M195 65 Q225 40 245 70 L215 95 Z\" fill=\"#FCD116\"/><circle cx=\"60\" cy=\"120\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"85\" cy=\"140\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"55\" cy=\"160\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"80\" cy=\"175\" r=\"6\" fill=\"#FFFFFF\"/></svg>", "fact": "ด้านบนขวาเป็นรูปนกปักษาสวรรค์สีเหลืองกำลังบิน ส่วนด้านล่างซ้ายเป็นกลุ่มดาวกางเขนใต้สีขาวบนพื้นสีดำ"}, {"id": "ws", "name": "ซามัว", "diff": "medium", "colors": [{"name": "สีแดง", "hex": "#CE1126"}, {"name": "สีน้ำเงิน", "hex": "#002B7F"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#CE1126\"/><rect width=\"140\" height=\"100\" fill=\"#002B7F\"/><circle cx=\"70\" cy=\"24\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"48\" cy=\"48\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"92\" cy=\"48\" r=\"6\" fill=\"#FFFFFF\"/><circle cx=\"70\" cy=\"78\" r=\"6\" fill=\"#FFFFFF\"/></svg>", "fact": "พื้นสีแดงสดใสแทนความกล้าหาญ และมุมบนซ้ายสีน้ำเงินมีดาวสีขาวของกลุ่มดาวกางเขนใต้"}, {"id": "sb", "name": "หมู่เกาะโซโลมอน", "diff": "medium", "colors": [{"name": "สีน้ำเงิน", "hex": "#0051BA"}, {"name": "สีเขียว", "hex": "#215B33"}, {"name": "สีเหลือง", "hex": "#FCD116"}], "svg": "<svg viewBox=\"0 0 300 200\"><polygon points=\"0,0 300,0 0,200\" fill=\"#0051BA\"/><polygon points=\"300,0 300,200 0,200\" fill=\"#215B33\"/><line x1=\"0\" y1=\"200\" x2=\"300\" y2=\"0\" stroke=\"#FCD116\" stroke-width=\"20\"/><circle cx=\"38\" cy=\"36\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"74\" cy=\"36\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"56\" cy=\"56\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"38\" cy=\"76\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"74\" cy=\"76\" r=\"7\" fill=\"#FFFFFF\"/></svg>", "fact": "ดาวสีขาว 5 ดวงที่มุมบนซ้ายแทนกลุ่มเกาะหลักทั้ง 5 แห่ง คั่นด้วยแถบแสงแดดสีเหลืองพาดเฉียง"}, {"id": "to", "name": "ตองกา", "diff": "easy", "colors": [{"name": "สีแดง", "hex": "#C10000"}, {"name": "สีขาว", "hex": "#FFFFFF"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#C10000\"/><rect width=\"125\" height=\"100\" fill=\"#FFFFFF\"/><rect x=\"52\" y=\"20\" width=\"21\" height=\"60\" fill=\"#C10000\"/><rect x=\"32\" y=\"40\" width=\"60\" height=\"21\" fill=\"#C10000\"/></svg>", "fact": "เดิมธงตองกาเคยคล้ายธงกาชาดมาก จึงย้ายกางเขนสีแดงไปไว้ที่สี่เหลี่ยมสีขาวมุมบนซ้ายบนพื้นสีแดงแทน"}, {"id": "tv", "name": "ตูวาลู", "diff": "medium", "colors": [{"name": "สีฟ้า", "hex": "#009CDE"}, {"name": "สีเหลือง", "hex": "#FEDD00"}, {"name": "สีแดง", "hex": "#CF142B"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#009CDE\"/><rect width=\"135\" height=\"95\" fill=\"#012169\"/><rect x=\"56\" width=\"22\" height=\"95\" fill=\"#FFFFFF\"/><rect y=\"36\" width=\"135\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"61\" width=\"12\" height=\"95\" fill=\"#CF142B\"/><rect y=\"41\" width=\"135\" height=\"12\" fill=\"#CF142B\"/><circle cx=\"170\" cy=\"145\" r=\"7\" fill=\"#FEDD00\"/><circle cx=\"200\" cy=\"120\" r=\"7\" fill=\"#FEDD00\"/><circle cx=\"225\" cy=\"150\" r=\"7\" fill=\"#FEDD00\"/><circle cx=\"245\" cy=\"95\" r=\"7\" fill=\"#FEDD00\"/><circle cx=\"270\" cy=\"50\" r=\"7\" fill=\"#FEDD00\"/></svg>", "fact": "ดาวสีเหลือง 9 ดวงทางขวาจัดวางตำแหน่งเลียนแบบแผนที่จริงของเกาะปะการังทั้ง 9 เกาะในประเทศตูวาลู"}, {"id": "vu", "name": "วานูอาตู", "diff": "hard", "colors": [{"name": "สีแดง", "hex": "#D21034"}, {"name": "สีเขียว", "hex": "#009543"}, {"name": "สีดำ", "hex": "#000000"}, {"name": "สีเหลือง", "hex": "#FDCE12"}], "svg": "<svg viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"100\" fill=\"#D21034\"/><rect y=\"100\" width=\"300\" height=\"100\" fill=\"#009543\"/><polygon points=\"0,0 135,84 300,84 300,116 135,116 0,200\" fill=\"#000000\"/><polygon points=\"0,16 128,92 300,92 300,108 128,108 0,184\" fill=\"#FDCE12\"/><circle cx=\"48\" cy=\"100\" r=\"18\" fill=\"none\" stroke=\"#FDCE12\" stroke-width=\"5\"/></svg>", "fact": "รูปตัว Y สีเหลืองขอบดำวางนอนตามแนวเกาะของวานูอาตู และทางซ้ายมีรูปเขี้ยวหมูป่าสีเหลืองที่เป็นสัญลักษณ์แห่งความมั่งคั่ง"}];
+
+    // ==========================================
+    // 2. สถานะของเกมและข้อมูลบันทึก
+    // ==========================================
+    const STORAGE_KEY = 'flag_color_hunter_v1';
+    const TIMED_SECONDS = { easy: 90, medium: 60, hard: 45 };
+
+    const state = {
+      mode: 'relaxed',        // 'relaxed' | 'timed'
+      diff: 'easy',           // 'easy' | 'medium' | 'hard'
+      soundOn: true,
+      stats: { highScore: 0, rounds: 0 },
+      currentFlag: null,
+      slotScores: [],         // คะแนนแต่ละช่องสี (null ถ้ายังไม่ถ่าย)
+      slotCapturedHex: [],    // สีที่ถ่ายได้ล่าสุดของแต่ละช่อง
+      activeSlotIdx: 0,
+      pendingCapture: null,   // { hex, score } รอผู้ใช้กดเก็บหรือถ่ายใหม่
+      timerId: null,
+      timeLeft: 0,
+      stream: null,
+      isUsingUploadedImage: false
+    };
+
+    // ==========================================
+    // 3. ระบบเสียงสังเคราะห์เบาๆ (Web Audio API)
+    // ==========================================
+    let audioCtx = null;
+    function playTone(freq, duration = 0.1, type = 'sine', delay = 0) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) { /* ข้ามหากเบราว์เซอร์ไม่รองรับ */ }
+    }
+
+    function playPop() { playTone(520, 0.08, 'triangle'); }
+    function playSnap() { playTone(880, 0.06, 'square'); playTone(660, 0.08, 'triangle', 0.05); }
+    function playWin() {
+      playTone(523, 0.12, 'triangle', 0);
+      playTone(659, 0.12, 'triangle', 0.11);
+      playTone(784, 0.15, 'triangle', 0.22);
+      playTone(1046, 0.28, 'triangle', 0.34);
+    }
+
+    // ==========================================
+    // 4. การอ่าน/เขียน localStorage อย่างปลอดภัย
+    // ==========================================
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.highScore === 'number') state.stats.highScore = parsed.highScore;
+          if (typeof parsed.rounds === 'number') state.stats.rounds = parsed.rounds;
+        }
+      } catch (e) { /* ป้องกัน error ในโหมดส่วนตัวหรือ iframe */ }
+      updateStatsUI();
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
+      } catch (e) { /* ข้ามถ้าเขียนไม่ได้ */ }
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statHighScore').textContent = state.stats.highScore + '%';
+      document.getElementById('statRounds').textContent = state.stats.rounds + ' รอบ';
+    }
+
+    // ==========================================
+    // 5. การแปลงสี RGB -> CIELAB และคำนวณ Delta E
+    // ==========================================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      return {
+        r: parseInt(clean.substring(0, 2), 16),
+        g: parseInt(clean.substring(2, 4), 16),
+        b: parseInt(clean.substring(4, 6), 16)
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      return '#' + toHex(r) + toHex(g) + toHex(b);
+    }
+
+    // แปลง RGB (0-255) เป็น CIELAB (D65)
+    function rgbToLab(r, g, b) {
+      let sr = r / 255;
+      let sg = g / 255;
+      let sb = b / 255;
+
+      sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+      sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+      sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+      let x = (sr * 0.4124 + sg * 0.3576 + sb * 0.1805) / 0.95047;
+      let y = (sr * 0.2126 + sg * 0.7152 + sb * 0.0722) / 1.00000;
+      let z = (sr * 0.0193 + sg * 0.1192 + sb * 0.9505) / 1.08883;
+
+      const f = (t) => (t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116));
+      x = f(x); y = f(y); z = f(z);
+
+      return {
+        L: (116 * y) - 16,
+        a: 500 * (x - y),
+        b: 200 * (y - z)
+      };
+    }
+
+    // คำนวณเปอร์เซ็นต์ความใกล้เคียง (ระดับปานกลาง ใจดีกับความต่างของแสง)
+    function calcColorMatchPercent(rgb1, rgb2) {
+      const lab1 = rgbToLab(rgb1.r, rgb1.g, rgb1.b);
+      const lab2 = rgbToLab(rgb2.r, rgb2.g, rgb2.b);
+
+      // ลดน้ำหนักความต่างของความสว่าง (L) เล็กน้อยเพื่อให้เหมาะกับแสงธรรมชาติจากกล้องมือถือ
+      const dL = (lab1.L - lab2.L) * 0.65;
+      const da = lab1.a - lab2.a;
+      const db = lab1.b - lab2.b;
+      const deltaE = Math.sqrt(dL * dL + da * da + db * db);
+
+      // เส้นโค้งคะแนน: deltaE ~ 15-20 ได้ประมาณ 75-83%, deltaE ~ 0 ได้ 100%
+      const score = 100 * Math.exp(-Math.pow(deltaE / 48, 1.45));
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    // ==========================================
+    // 6. การสลับหน้าจอและกล่องข้อความ
+    // ==========================================
+    const screens = {
+      home: document.getElementById('screenHome'),
+      hunt: document.getElementById('screenHunt'),
+      camera: document.getElementById('screenCamera'),
+      result: document.getElementById('screenResult'),
+      reveal: document.getElementById('screenReveal')
+    };
+
+    function showScreen(name) {
+      Object.keys(screens).forEach((k) => {
+        screens[k].classList.toggle('active', k === name);
+      });
+      if (name !== 'camera') {
+        stopCameraStream();
+      }
+    }
+
+    let modalOkHandler = null;
+    function openModal(title, message, showCancel = false, okText = 'เข้าใจแล้ว', onOk = null) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btnCancel = document.getElementById('modalBtnCancel');
+      const btnOk = document.getElementById('modalBtnOk');
+      btnCancel.classList.toggle('hidden', !showCancel);
+      btnOk.textContent = okText;
+      modalOkHandler = onOk;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      modalOkHandler = null;
+    }
+
+    document.getElementById('modalBtnCancel').addEventListener('click', () => {
+      playPop();
+      closeModal();
+    });
+
+    document.getElementById('modalBtnOk').addEventListener('click', () => {
+      playPop();
+      const fn = modalOkHandler;
+      closeModal();
+      if (fn) fn();
+    });
+
+    // ==========================================
+    // 7. หน้าแรก: เลือกโหมดและระดับความยาก
+    // ==========================================
+    function refreshDifficultyHints() {
+      const hints = document.querySelectorAll('.diff-time-hint');
+      const diffs = ['easy', 'medium', 'hard'];
+      hints.forEach((el, idx) => {
+        el.textContent = state.mode === 'timed' ? `จับเวลา ${TIMED_SECONDS[diffs[idx]]} วิ` : 'ไม่จับเวลา';
+      });
+    }
+
+    document.querySelectorAll('#modeChoices .choice-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playPop();
+        document.querySelectorAll('#modeChoices .choice-card').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.mode = btn.dataset.mode;
+        refreshDifficultyHints();
+      });
+    });
+
+    document.querySelectorAll('#diffChoices .choice-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playPop();
+        document.querySelectorAll('#diffChoices .choice-card').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.diff = btn.dataset.diff;
+      });
+    });
+
+    document.getElementById('btnSoundToggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundOn);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundOn);
+      if (state.soundOn) playPop();
+    });
+
+    document.getElementById('btnHelp').addEventListener('click', () => {
+      playPop();
+      openModal(
+        'วิธีเล่นนักล่าสีธง',
+        '1. เลือกโหมดและความยาก แล้วกดเริ่มเกม\n2. ระบบจะสุ่มธงปริศนา 1 ประเทศ\n3. แตะช่องสีของธง แล้วออกไปหาสิ่งของรอบตัวที่สีตรงกันมาถ่ายรูป\n4. ถ่ายครบทุกสีแล้วมาดูคะแนนรวมพร้อมเฉลยชื่อประเทศกัน!'
+      );
+    });
+
+    // ==========================================
+    // 8. เริ่มรอบเกมและกระดานล่าสี
+    // ==========================================
+    function startRound() {
+      playPop();
+      const pool = FLAGS.filter((f) => f.diff === state.diff);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+
+      state.currentFlag = picked;
+      state.slotScores = new Array(picked.colors.length).fill(null);
+      state.slotCapturedHex = new Array(picked.colors.length).fill(null);
+
+      // แสดงธง (ซ่อนชื่อประเทศไว้)
+      document.getElementById('huntFlagBox').innerHTML = picked.svg;
+      renderColorSlots();
+      showScreen('hunt');
+
+      // จัดการตัวจับเวลา
+      clearTimer();
+      const timerEl = document.getElementById('hudTimer');
+      if (state.mode === 'timed') {
+        state.timeLeft = TIMED_SECONDS[state.diff];
+        timerEl.classList.remove('hidden', 'warning');
+        document.getElementById('timerText').textContent = state.timeLeft + ' วิ';
+        state.timerId = setInterval(() => {
+          state.timeLeft--;
+          document.getElementById('timerText').textContent = state.timeLeft + ' วิ';
+          if (state.timeLeft <= 10) {
+            timerEl.classList.add('warning');
+          }
+          if (state.timeLeft <= 0) {
+            clearTimer();
+            finishRound(true);
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+    }
+
+    function clearTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function renderColorSlots() {
+      const container = document.getElementById('colorSlots');
+      container.innerHTML = '';
+      const colors = state.currentFlag.colors;
+      let doneCount = 0;
+
+      colors.forEach((c, idx) => {
+        const score = state.slotScores[idx];
+        const isDone = score !== null;
+        if (isDone) doneCount++;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-slot' + (isDone ? ' done' : '');
+
+        // เครื่องหมายถูก SVG เมื่อถ่ายแล้ว
+        const checkSvg = isDone
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${isLightColor(c.hex) ? '#22223B' : '#FFFFFF'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${isLightColor(c.hex) ? '#22223B' : '#FFFFFF'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+
+        btn.innerHTML = `
+          <div class="swatch-circle" style="background:${c.hex};">${checkSvg}</div>
+          <div class="slot-info">
+            <span class="slot-name">${c.name}</span>
+            <span class="slot-score">${isDone ? score + '% (แตะถ่ายซ้ำ)' : 'แตะเพื่อถ่าย'}</span>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          playPop();
+          openCameraForSlot(idx);
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('hudProgress').textContent = `${doneCount} / ${colors.length} สี`;
+      const btnFinish = document.getElementById('btnFinishEarly');
+      if (doneCount === colors.length) {
+        btnFinish.classList.remove('hidden');
+      } else {
+        btnFinish.classList.add('hidden');
+      }
+    }
+
+    function isLightColor(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      return (r * 0.299 + g * 0.587 + b * 0.114) > 175;
+    }
+
+    document.getElementById('btnStartGame').addEventListener('click', startRound);
+
+    document.getElementById('btnQuitRound').addEventListener('click', () => {
+      playPop();
+      openModal('ออกจากรอบนี้?', 'ถ้าออกตอนนี้ คะแนนในรอบนี้จะยังไม่ถูกบันทึกนะ', true, 'ออกเลย', () => {
+        clearTimer();
+        stopCameraStream();
+        showScreen('home');
+      });
+    });
+
+    document.getElementById('btnFinishEarly').addEventListener('click', () => {
+      playPop();
+      finishRound(false);
+    });
+
+    // ==========================================
+    // 9. การทำงานของกล้องและการวัดสีตรงกลางจอ
+    // ==========================================
+    function openCameraForSlot(idx) {
+      state.activeSlotIdx = idx;
+      const target = state.currentFlag.colors[idx];
+      document.getElementById('camTargetDot').style.background = target.hex;
+      document.getElementById('camTargetName').textContent = 'กำลังหา ' + target.name;
+
+      state.isUsingUploadedImage = false;
+      document.getElementById('uploadedPreview').classList.add('hidden');
+      document.getElementById('cameraVideo').classList.remove('hidden');
+      document.getElementById('cameraFallback').classList.add('hidden');
+      document.getElementById('reticleOverlay').classList.remove('hidden');
+      document.getElementById('btnSnap').disabled = false;
+
+      showScreen('camera');
+      startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      const video = document.getElementById('cameraVideo');
+      const fallback = document.getElementById('cameraFallback');
+      const reticle = document.getElementById('reticleOverlay');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCameraFallback('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการเปิดกล้องโดยตรง แต่คุณยังเลือกรูปจากเครื่องมาวัดสีได้นะ!');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        state.stream = stream;
+        video.srcObject = stream;
+        video.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        reticle.classList.remove('hidden');
+        document.getElementById('btnSnap').disabled = false;
+      } catch (err) {
+        showCameraFallback('ยังไม่ได้อนุญาตให้เปิดกล้อง (หรือเปิดผ่านลิงก์ที่ไม่ใช่ https) กดปุ่ม "เลือกรูปจากเครื่อง" ด้านล่างเพื่อเล่นต่อได้เลย!');
+      }
+    }
+
+    function showCameraFallback(msg) {
+      document.getElementById('cameraVideo').classList.add('hidden');
+      document.getElementById('reticleOverlay').classList.add('hidden');
+      document.getElementById('cameraFallback').classList.remove('hidden');
+      document.getElementById('cameraErrorMsg').textContent = msg;
+      document.getElementById('btnSnap').disabled = true;
+    }
+
+    function stopCameraStream() {
+      if (state.stream) {
+        state.stream.getTracks().forEach((t) => t.stop());
+        state.stream = null;
+      }
+      const video = document.getElementById('cameraVideo');
+      if (video) video.srcObject = null;
+    }
+
+    document.getElementById('btnRetryCamera').addEventListener('click', () => {
+      playPop();
+      startCameraStream();
+    });
+
+    document.getElementById('btnBackToHunt').addEventListener('click', () => {
+      playPop();
+      showScreen('hunt');
+    });
+
+    // รองรับการอัปโหลดรูปจากเครื่องแทนกล้อง
+    document.getElementById('fileUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('uploadedPreview');
+        img.onload = () => {
+          stopCameraStream();
+          state.isUsingUploadedImage = true;
+          document.getElementById('cameraVideo').classList.add('hidden');
+          document.getElementById('cameraFallback').classList.add('hidden');
+          img.classList.remove('hidden');
+          document.getElementById('reticleOverlay').classList.remove('hidden');
+          document.getElementById('btnSnap').disabled = false;
+          // วัดสีทันทีเมื่อเลือกรูปเพื่อให้เด็กใช้งานง่าย
+          captureColorFromSource(img, img.naturalWidth, img.naturalHeight);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    // กดปุ่มถ่ายรูปเพื่อเฉลี่ยสีในกรอบกลางจอ (40x40 px)
+    document.getElementById('btnSnap').addEventListener('click', () => {
+      if (state.isUsingUploadedImage) {
+        const img = document.getElementById('uploadedPreview');
+        if (img.naturalWidth > 0) {
+          captureColorFromSource(img, img.naturalWidth, img.naturalHeight);
+        }
+        return;
+      }
+
+      const video = document.getElementById('cameraVideo');
+      if (!video.videoWidth || !video.videoHeight) {
+        openModal('กล้องยังไม่พร้อม', 'รอสักครู่ให้ภาพกล้องขึ้นก่อน หรือกด "เลือกรูปจากเครื่อง" แทนได้เลย');
+        return;
+      }
+      captureColorFromSource(video, video.videoWidth, video.videoHeight);
+    });
+
+    function captureColorFromSource(sourceEl, srcW, srcH) {
+      playSnap();
+      const canvas = document.getElementById('samplerCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const sampleSize = 40;
+      canvas.width = sampleSize;
+      canvas.height = sampleSize;
+
+      // ตัดเฉพาะบริเวณ 40x40 px ตรงกลางภาพ
+      const cropSize = Math.min(srcW, srcH) * 0.14;
+      const sx = Math.max(0, (srcW - cropSize) / 2);
+      const sy = Math.max(0, (srcH - cropSize) / 2);
+
+      ctx.drawImage(sourceEl, sx, sy, cropSize, cropSize, 0, 0, sampleSize, sampleSize);
+      const data = ctx.getImageData(0, 0, sampleSize, sampleSize).data;
+
+      let sumR = 0, sumG = 0, sumB = 0;
+      const totalPixels = sampleSize * sampleSize;
+      for (let i = 0; i < data.length; i += 4) {
+        sumR += data[i];
+        sumG += data[i + 1];
+        sumB += data[i + 2];
+      }
+
+      const avgRgb = {
+        r: Math.round(sumR / totalPixels),
+        g: Math.round(sumG / totalPixels),
+        b: Math.round(sumB / totalPixels)
+      };
+
+      const targetColor = state.currentFlag.colors[state.activeSlotIdx];
+      const targetRgb = hexToRgb(targetColor.hex);
+      const score = calcColorMatchPercent(avgRgb, targetRgb);
+      const capturedHex = rgbToHex(avgRgb.r, avgRgb.g, avgRgb.b);
+
+      state.pendingCapture = { hex: capturedHex, score };
+      showCaptureResult(targetColor.hex, capturedHex, score);
+    }
+
+    // ==========================================
+    // 10. แสดงผลลัพธ์หลังถ่าย + แอนิเมชันนับเลข
+    // ==========================================
+    function showCaptureResult(targetHex, capturedHex, score) {
+      document.getElementById('resTargetSwatch').style.background = targetHex;
+      document.getElementById('resCapturedSwatch').style.background = capturedHex;
+
+      const encourageEl = document.getElementById('resEncourage');
+      if (score >= 90) {
+        encourageEl.textContent = 'เก่งมาก!';
+        encourageEl.style.color = '#2E8B57';
+      } else if (score >= 70) {
+        encourageEl.textContent = 'เกือบเป๊ะแล้ว!';
+        encourageEl.style.color = '#2B6CB0';
+      } else {
+        encourageEl.textContent = 'ลองหาสีที่ใกล้กว่านี้อีกนิดนะ';
+        encourageEl.style.color = '#D94848';
+      }
+
+      showScreen('result');
+
+      // แอนิเมชันตัวเลขเปอร์เซ็นต์นับขึ้น
+      const scoreEl = document.getElementById('resScoreAnim');
+      let current = 0;
+      const step = Math.max(1, Math.ceil(score / 22));
+      scoreEl.textContent = '0%';
+      const animTimer = setInterval(() => {
+        current += step;
+        if (current >= score) {
+          current = score;
+          clearInterval(animTimer);
+        }
+        scoreEl.textContent = current + '%';
+      }, 22);
+    }
+
+    document.getElementById('btnResultKeep').addEventListener('click', () => {
+      playPop();
+      const idx = state.activeSlotIdx;
+      state.slotScores[idx] = state.pendingCapture.score;
+      state.slotCapturedHex[idx] = state.pendingCapture.hex;
+      renderColorSlots();
+
+      // ถ้าถ่ายครบทุกสีแล้ว ให้เฉลยทันที
+      const allDone = state.slotScores.every((s) => s !== null);
+      if (allDone) {
+        finishRound(false);
+      } else {
+        showScreen('hunt');
+      }
+    });
+
+    document.getElementById('btnResultRetry').addEventListener('click', () => {
+      playPop();
+      openCameraForSlot(state.activeSlotIdx);
+    });
+
+    // ==========================================
+    // 11. เฉลยชื่อประเทศและการ์ดความรู้
+    // ==========================================
+    function finishRound(timedOut) {
+      clearTimer();
+      stopCameraStream();
+      playWin();
+
+      const flag = state.currentFlag;
+      const capturedScores = state.slotScores.filter((s) => s !== null);
+
+      // คิดคะแนนเฉลี่ยเฉพาะสีที่ถ่ายทัน (ถ้าไม่มีเลยได้ 0)
+      const avgScore = capturedScores.length > 0
+        ? Math.round(capturedScores.reduce((a, b) => a + b, 0) / capturedScores.length)
+        : 0;
+
+      // บันทึกสถิติ
+      state.stats.rounds += 1;
+      if (avgScore > state.stats.highScore) {
+        state.stats.highScore = avgScore;
+      }
+      saveStats();
+
+      document.getElementById('revealReasonBadge').textContent = timedOut ? 'หมดเวลาแล้ว!' : 'ภารกิจสำเร็จ!';
+      document.getElementById('revealTotalScore').textContent = avgScore + '%';
+      document.getElementById('revealSubText').textContent = timedOut
+        ? `คิดคะแนนจาก ${capturedScores.length} สีที่ถ่ายทันจากทั้งหมด ${flag.colors.length} สี`
+        : 'คะแนนเฉลี่ยรวมทั้งธง';
+
+      document.getElementById('revealFlagBox').innerHTML = flag.svg;
+      document.getElementById('revealCountryName').textContent = 'ประเทศ' + flag.name;
+      document.getElementById('revealFact').textContent = flag.fact;
+
+      // สรุปรายสี
+      const listEl = document.getElementById('revealSummaryList');
+      listEl.innerHTML = '';
+      flag.colors.forEach((c, idx) => {
+        const sc = state.slotScores[idx];
+        const capHex = state.slotCapturedHex[idx];
+        const row = document.createElement('div');
+        row.className = 'summary-item';
+        row.innerHTML = `
+          <div class="summary-swatches">
+            <span class="mini-dot" style="background:${c.hex};" title="สีธง"></span>
+            ${capHex ? `<span class="mini-dot" style="background:${capHex};" title="สีที่ถ่าย"></span>` : ''}
+            <span>${c.name}</span>
+          </div>
+          <span>${sc !== null ? sc + '%' : 'ถ่ายไม่ทัน'}</span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      showScreen('reveal');
+    }
+
+    document.getElementById('btnPlayAgain').addEventListener('click', startRound);
+    document.getElementById('btnGoHome').addEventListener('click', () => {
+      playPop();
+      showScreen('home');
+    });
+
+    // เริ่มต้นโหลดสถิติ
+    loadStats();
+  </script>
+</body>
+</html>
