@@ -1085,9 +1085,12 @@
           <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
           <line x1="4" y1="22" x2="4" y2="15"/>
         </svg>
-        <span>ล่าสีธง</span>
+        <span id="uiBrandTitle">ล่าสีธง</span>
       </div>
       <div style="display:flex; gap:8px;">
+        <button id="btnLangToggle" class="icon-btn" type="button" aria-label="Switch Language" style="width:auto; padding:0 12px; border-radius:999px; font-weight:700; font-size:0.88rem; font-family:inherit;">
+          <span id="langBadgeText">TH / EN</span>
+        </button>
         <button id="btnSoundToggle" class="icon-btn" type="button" aria-label="เปิดหรือปิดเสียง">
           <svg id="iconSoundOn" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -1113,9 +1116,9 @@
     <!-- หน้าจอ 1: หน้าแรก -->
     <section id="screenHome" class="screen active">
       <div class="card card-yellow" style="text-align:center;">
-        <h1 class="title-big">ตามล่าสีธงชาติรอบตัว!</h1>
+        <h1 class="title-big" id="uiHomeTitle">ตามล่าสีธงชาติรอบตัว!</h1>
         <p class="subtitle" style="margin-top:6px;">
-          สุ่มธงปริศนาจากครบ 195 ประเทศทั่วโลก แล้วออกไปหาสีรอบตัวมาถ่ายรูปเก็บคะแนนกัน!
+          <span id="uiHomeSub">สุ่มธงปริศนาจากครบ 195 ประเทศทั่วโลก แล้วออกไปหาสีรอบตัวมาถ่ายรูปเก็บคะแนนกัน!</span>
         </p>
       </div>
 
@@ -1133,7 +1136,7 @@
             </svg>
           </div>
           <div>
-            <div class="stat-label">คะแนนสูงสุด</div>
+            <div class="stat-label" id="uiStatHighLabel">คะแนนสูงสุด</div>
             <div class="stat-value" id="statHighScore">0%</div>
           </div>
         </div>
@@ -1144,7 +1147,7 @@
             </svg>
           </div>
           <div>
-            <div class="stat-label">เล่นไปแล้ว</div>
+            <div class="stat-label" id="uiStatRoundsLabel">เล่นไปแล้ว</div>
             <div class="stat-value" id="statRounds">0 รอบ</div>
           </div>
         </div>
@@ -1157,20 +1160,20 @@
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
             <circle cx="12" cy="13" r="4"/>
           </svg>
-          <span>เลือกโหมดธงภาพถ่าย</span>
+          <span id="uiChooseMode">เลือกโหมดธงภาพถ่าย</span>
         </div>
         <div class="choice-grid choice-grid-2" id="modeChoices">
           <button type="button" class="choice-card selected" data-mode="normal">
-            <span class="choice-title">โหมดทั่วไป</span>
-            <span class="choice-desc">บอกชื่อประเทศ<br>ให้นึกสีแล้วถ่ายแปะ</span>
+            <span class="choice-title" id="uiModeNormalTitle">โหมดทั่วไป</span>
+            <span class="choice-desc" id="uiModeNormalDesc">บอกชื่อประเทศ<br>ให้นึกสีแล้วถ่ายแปะ</span>
           </button>
           <button type="button" class="choice-card" data-mode="pro">
-            <span class="choice-title">โหมดปราบเซียน</span>
-            <span class="choice-desc">ซ่อนชื่อและสี<br>ถ่ายเสร็จแล้วทายประเทศ</span>
+            <span class="choice-title" id="uiModeProTitle">โหมดปราบเซียน</span>
+            <span class="choice-desc" id="uiModeProDesc">ซ่อนชื่อและสี<br>ถ่ายเสร็จแล้วทายประเทศ</span>
           </button>
         </div>
         <p class="subtitle" style="margin-top:12px; font-size:0.86rem;">
-          สุ่มเจอได้ครบทุกธงทั้ง 195 ประเทศทั่วโลก!
+          <span id="uiAll195Note">สุ่มเจอได้ครบทุกธงทั้ง 195 ประเทศทั่วโลก!</span>
         </p>
       </div>
 
@@ -1178,7 +1181,7 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"/>
         </svg>
-        <span>เริ่มล่าสีธงเลย!</span>
+        <span id="uiStartBtn">เริ่มล่าสีธงเลย!</span>
       </button>
 
       <button id="btnOpenPassport" class="btn btn-blue" type="button">
@@ -1197,7 +1200,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
-          <span>ออก</span>
+          <span id="uiCollageExit">ออก</span>
         </button>
         <div id="hudTimer" class="hud-pill hud-timer hidden">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1280,7 +1283,7 @@
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
           </svg>
-          <span>ถ่ายแล้วภาพจะแปะลงบนธงทันที ไม่เปลืองความจำเครื่อง!</span>
+          <span id="uiCollageTip">ถ่ายแล้วภาพจะแปะลงบนธงทันที ไม่เปลืองความจำเครื่อง!</span>
         </div>
 
         <div class="collage-controls">
@@ -1319,7 +1322,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
-          <span>กลับ</span>
+          <span id="uiPassportBack">กลับ</span>
         </button>
         <div class="target-chip">
           <span class="target-dot" id="camTargetDot"></span>
@@ -1421,17 +1424,17 @@
     <!-- หน้าจอ 4.5: มินิควิซทายชื่อประเทศก่อนเฉลย -->
     <section id="screenQuiz" class="screen">
       <div class="card card-yellow" style="text-align:center;">
-        <span class="mystery-badge">มินิควิซรับโบนัส +5%</span>
-        <h2 style="font-size:1.35rem; margin-top:8px;">ทายสิ! นี่คือธงประเทศอะไร?</h2>
+        <span class="mystery-badge" id="uiQuizBadge">มินิควิซรับโบนัส +5%</span>
+        <h2 id="uiQuizTitle" style="font-size:1.35rem; margin-top:8px;">ทายสิ! นี่คือธงประเทศอะไร?</h2>
         <div class="flag-frame" id="quizFlagBox" style="margin:12px auto 6px;"></div>
-        <p class="subtitle">เลือกคำตอบที่คิดว่าเป็นประเทศของธงนี้</p>
+        <p class="subtitle" id="uiQuizSub">เลือกคำตอบที่คิดว่าเป็นประเทศของธงนี้</p>
 
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback"></div>
       </div>
 
       <button id="btnQuizContinue" class="btn btn-green hidden" type="button">
-        <span>ดูคะแนนรวมและเกร็ดความรู้!</span>
+        <span id="uiQuizContinue">ดูคะแนนรวมและเกร็ดความรู้!</span>
       </button>
     </section>
 
@@ -1468,7 +1471,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
-          <span>กลับสมุดสะสม</span>
+          <span id="uiDetailBack">กลับสมุดสะสม</span>
         </button>
         <div class="hud-pill" style="background:var(--green);" id="detailScorePill">
           <span>สูงสุด 0%</span>
@@ -1490,11 +1493,11 @@
 
         <div class="detail-meta-grid">
           <div class="detail-meta-box">
-            <div class="detail-meta-label">ภูมิภาค / ทวีป</div>
+            <div class="detail-meta-label" id="uiDetailRegionLbl">ภูมิภาค / ทวีป</div>
             <div class="detail-meta-val" id="detailRegion">-</div>
           </div>
           <div class="detail-meta-box">
-            <div class="detail-meta-label">เมืองหลวง</div>
+            <div class="detail-meta-label" id="uiDetailCapitalLbl">เมืองหลวง</div>
             <div class="detail-meta-val" id="detailCapital">-</div>
           </div>
         </div>
@@ -1506,7 +1509,7 @@
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
-          <span>ประวัติความเป็นมาของธงและประเทศ</span>
+          <span id="uiDetailHistTitle">ประวัติความเป็นมาของธงและประเทศ</span>
         </div>
         <p class="detail-section-text" id="detailHistory"></p>
       </div>
@@ -1518,7 +1521,7 @@
             <path d="M12 16v-4"/>
             <path d="M12 8h.01"/>
           </svg>
-          <span>ความหมายของสีและสัญลักษณ์</span>
+          <span id="uiDetailMeanTitle">ความหมายของสีและสัญลักษณ์</span>
         </div>
         <p class="detail-section-text" id="detailMeaning"></p>
       </div>
@@ -1528,7 +1531,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22223B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
-          <span>เกร็ดสนุกน่ารู้ประจำประเทศ</span>
+          <span id="uiDetailFunTitle">เกร็ดสนุกน่ารู้ประจำประเทศ</span>
         </div>
         <p class="detail-section-text" id="detailFun"></p>
       </div>
@@ -1553,7 +1556,7 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span>บันทึกรูปธงของฉัน</span>
+          <span id="uiSavePngBtn">บันทึกรูปธงของฉัน</span>
         </button>
       </div>
 
@@ -1564,13 +1567,13 @@
             <path d="M10 22h4"/>
             <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
           </svg>
-          <span>เกร็ดน่ารู้เกี่ยวกับธงนี้</span>
+          <span id="uiFactTitle">เกร็ดน่ารู้เกี่ยวกับธงนี้</span>
         </div>
         <p class="knowledge-body" id="revealFact"></p>
       </div>
 
       <div class="card">
-        <div class="section-label">สรุปคะแนนแต่ละสี</div>
+        <div class="section-label" id="uiSummaryTitle">สรุปคะแนนแต่ละสี</div>
         <div class="summary-list" id="revealSummaryList"></div>
       </div>
 
@@ -1579,7 +1582,7 @@
           <polyline points="23 4 23 10 17 10"/>
           <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
         </svg>
-        <span>เล่นรอบใหม่</span>
+        <span id="uiPlayAgain">เล่นรอบใหม่</span>
       </button>
       <button id="btnGoHome" class="btn btn-white" type="button">กลับหน้าแรก</button>
     </section>
@@ -1616,6 +1619,7 @@
       mode: 'normal',         // 'normal' | 'pro'
       diff: 'easy',           // 'easy' | 'medium' | 'hard'
       soundOn: true,
+      lang: 'th',
       stats: { highScore: 0, rounds: 0, collection: {} },
       passportFilter: 'all',
       currentFlag: null,
@@ -1680,6 +1684,7 @@
           const parsed = JSON.parse(raw);
           if (typeof parsed.highScore === 'number') state.stats.highScore = parsed.highScore;
           if (typeof parsed.rounds === 'number') state.stats.rounds = parsed.rounds;
+          if (parsed.lang === 'en' || parsed.lang === 'th') state.lang = parsed.lang;
           if (parsed.collection && typeof parsed.collection === 'object') state.stats.collection = parsed.collection;
         }
       } catch (e) { /* ป้องกัน error ในโหมดส่วนตัวหรือ iframe */ }
@@ -1688,7 +1693,7 @@
 
     function saveStats() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state.stats, lang: state.lang }));
       } catch (e) {
         // กรณีพื้นที่เต็ม ให้ลองบันทึกเฉพาะสถิติหลักโดยตัดรูปเก่าสุดออก
         try {
@@ -1708,9 +1713,9 @@
 
     function updateStatsUI() {
       document.getElementById('statHighScore').textContent = state.stats.highScore + '%';
-      document.getElementById('statRounds').textContent = state.stats.rounds + ' รอบ';
+      document.getElementById('statRounds').textContent = state.stats.rounds + t().roundsUnit;
       const colCount = Object.keys(state.stats.collection || {}).length;
-      document.getElementById('btnPassportLabel').textContent = `สมุดสะสมธงชาติ (${colCount} / ${FLAGS.length})`;
+      document.getElementById('btnPassportLabel').textContent = t().passportBtn(colCount, FLAGS.length);
     }
 
     // ==========================================
@@ -1844,10 +1849,7 @@
 
     document.getElementById('btnHelp').addEventListener('click', () => {
       playPop();
-      openModal(
-        'วิธีเล่นล่าสีธง',
-        '1. เลือกโหมดทั่วไป (บอกชื่อประเทศ) หรือโหมดปราบเซียน (ซ่อนชื่อและสี)\n2. ระบบจะสุ่มธงจากทั้งหมด 195 ประเทศทั่วโลก\n3. เล็งกล้องหาวัตถุสีตรงกับธงแล้วกดถ่าย ภาพจริงจะแปะลงบนธงทันที!\n4. ถ่ายครบแล้วกดติ๊กถูกเพื่อดูคะแนน เฉลย และบันทึกรูปธงเก็บไว้ได้เลย'
-      );
+openModal(t().helpTitle, t().helpBody, false, t().okBtn);
     });
 
     // ==========================================
@@ -2198,7 +2200,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'quiz-btn';
-        btn.textContent = 'ประเทศ' + choice.name;
+        btn.textContent = getCountryName(choice);
         btn.addEventListener('click', () => {
           if (answered) return;
           answered = true;
@@ -2215,12 +2217,12 @@
           if (isRight) {
             state.quizBonus = 5;
             playWin();
-            fb.textContent = 'เก่งมาก! ทายถูก ได้โบนัส +5%';
+            fb.textContent = t().quizRight;
             fb.style.color = '#2E8B57';
           } else {
             btn.classList.add('wrong');
             playPop();
-            fb.textContent = 'เกือบถูกแล้ว! คำตอบคือ ประเทศ' + flag.name;
+            fb.textContent = t().quizWrong(getCountryName(flag));
             fb.style.color = '#D94848';
           }
           document.getElementById('btnQuizContinue').classList.remove('hidden');
@@ -2267,16 +2269,16 @@
       saveCollageSnapshotToCollection(flag, avgScore);
       saveStats();
 
-      document.getElementById('revealReasonBadge').textContent = timedOut ? 'หมดเวลาแล้ว!' : 'ภารกิจสำเร็จ!';
+      document.getElementById('revealReasonBadge').textContent = t().revealDone;
       document.getElementById('revealTotalScore').textContent = avgScore + '%';
-      const bonusNote = state.quizBonus > 0 ? ' (รวมโบนัสทายชื่อถูก +5% แล้ว!)' : '';
+      const bonusNote = state.quizBonus > 0 ? t().revealBonus : '';
       document.getElementById('revealSubText').textContent = (timedOut
         ? `คิดคะแนนจาก ${capturedScores.length} สีที่ถ่ายทันจากทั้งหมด ${flag.colors.length} สี`
-        : 'คะแนนเฉลี่ยรวมทั้งธง') + bonusNote;
+        : t().revealSub) + bonusNote;
 
       document.getElementById('revealFlagBox').innerHTML = buildCollageSvg(flag, state.slotPhotos, -1, true);
-      document.getElementById('revealCountryName').textContent = 'ประเทศ' + flag.name;
-      document.getElementById('revealFact').textContent = flag.fact;
+      document.getElementById('revealCountryName').textContent = getCountryName(flag);
+      document.getElementById('revealFact').textContent = getCountryFact(flag);
       document.getElementById('btnSaveCollageFlag').classList.remove('hidden');
       const flagToggleEl = document.getElementById('revealFlagToggle');
       flagToggleEl.classList.remove('hidden');
@@ -2295,9 +2297,9 @@
           <div class="summary-swatches">
             <span class="mini-dot" style="background:${c.hex};" title="สีธง"></span>
             ${capHex ? `<span class="mini-dot" style="background:${capHex};" title="สีที่ถ่าย"></span>` : ''}
-            <span>${c.name}</span>
+            <span>${getColorName(c.name)}</span>
           </div>
-          <span>${sc !== null ? sc + '%' : 'ถ่ายไม่ทัน'}</span>
+          <span>${sc !== null ? sc + '%' : t().notCaptured}</span>
         `;
         listEl.appendChild(row);
       });
@@ -2348,7 +2350,7 @@
         return;
       }
       wrap.classList.remove('hidden');
-      title.textContent = `คลังรูปที่เคยถ่าย (${activeDetailGallery.length} รูป)`;
+      title.textContent = t().galleryTitle(activeDetailGallery.length);
       strip.innerHTML = '';
       activeDetailGallery.forEach((item, idx) => {
         const btn = document.createElement('button');
@@ -2388,13 +2390,22 @@
         flagBox.innerHTML = flag.svg;
       }
       renderDetailGalleryStrip();
-      document.getElementById('detailCountryName').textContent = 'ประเทศ' + flag.name;
-      document.getElementById('detailScorePill').textContent = 'สูงสุด ' + entry.bestScore + '%';
-      document.getElementById('detailRegion').textContent = d.r || '-';
-      document.getElementById('detailCapital').textContent = d.c || '-';
-      document.getElementById('detailHistory').textContent = d.h || flag.fact;
-      document.getElementById('detailMeaning').textContent = d.m || '-';
-      document.getElementById('detailFun').textContent = d.f || '-';
+      document.getElementById('detailCountryName').textContent = getCountryName(flag);
+      document.getElementById('detailScorePill').textContent = t().bestPill(entry.bestScore);
+      const enD = EN_COUNTRIES[flag.id] || {};
+      if (state.lang === 'en') {
+        document.getElementById('detailRegion').textContent = enD.r || '-';
+        document.getElementById('detailCapital').textContent = enD.c || '-';
+        document.getElementById('detailHistory').textContent = enD.f || flag.fact;
+        document.getElementById('detailMeaning').textContent = 'Flag colors: ' + flag.colors.map((c) => getColorName(c.name)).join(', ') + '.';
+        document.getElementById('detailFun').textContent = enD.f || '-';
+      } else {
+        document.getElementById('detailRegion').textContent = d.r || '-';
+        document.getElementById('detailCapital').textContent = d.c || '-';
+        document.getElementById('detailHistory').textContent = d.h || flag.fact;
+        document.getElementById('detailMeaning').textContent = d.m || '-';
+        document.getElementById('detailFun').textContent = d.f || '-';
+      }
 
       let starsHtml = '';
       for (let i = 1; i <= 3; i++) {
@@ -2416,7 +2427,7 @@
     function renderPassport() {
       const col = state.stats.collection || {};
       const unlockedCount = Object.keys(col).length;
-      document.getElementById('passportCountText').textContent = `สะสมแล้ว ${unlockedCount} / ${FLAGS.length}`;
+      document.getElementById('passportCountText').textContent = t().collectedText(unlockedCount, FLAGS.length);
 
       const list = state.passportFilter === 'all'
         ? FLAGS
@@ -2442,7 +2453,7 @@
           }
           card.innerHTML = `
             <div class="passport-thumb">${flag.svg}</div>
-            <div class="passport-name">${flag.name}</div>
+            <div class="passport-name">${state.lang === 'en' && EN_COUNTRIES[flag.id] ? EN_COUNTRIES[flag.id].n : flag.name}</div>
             <div class="star-row">${starsHtml}</div>
           `;
           card.addEventListener('click', () => {
@@ -2453,7 +2464,7 @@
           card.className = 'passport-item locked';
           card.innerHTML = `
             <div class="passport-thumb">?</div>
-            <div class="passport-name">ยังไม่พบ</div>
+            <div class="passport-name">${t().lockedText}</div>
           `;
         }
         grid.appendChild(card);
@@ -2609,11 +2620,12 @@
       const d = COUNTRY_DETAILS[flag.id] || {};
       const hintBar = document.getElementById('collageHintBar');
       hintBar.classList.toggle('hidden', state.mode !== 'pro');
-      document.getElementById('collageHintText').textContent = 'คำใบ้: ' + (d.r || 'ทั่วโลก');
+      const enD = EN_COUNTRIES[flag.id] || {};
+      document.getElementById('collageHintText').textContent = t().hintPrefix + (state.lang === 'en' ? (enD.r || 'World') : (d.r || 'ทั่วโลก'));
       document.getElementById('btnCollageMoreHint').classList.remove('hidden');
       const liveEl = document.getElementById('collageLiveMatch');
       if (liveEl) {
-        liveEl.textContent = 'ส่วนที่ 1 ตอนนี้เหมือน: --%';
+        liveEl.textContent = t().liveWait(1);
         liveEl.style.background = '#FFF8D6';
       }
       renderCollageUI();
@@ -2624,7 +2636,7 @@
     function renderCollageUI() {
       const flag = state.currentFlag;
       document.getElementById('collageTargetDot').classList.add('hidden');
-      document.getElementById('collageTargetName').textContent = state.mode === 'pro' ? 'ประเทศปริศนา ???' : ('ประเทศ' + flag.name);
+      document.getElementById('collageTargetName').textContent = state.mode === 'pro' ? t().mysteryCountry : getCountryName(flag);
       document.getElementById('collageSvgOverlay').innerHTML = buildCollageSvg(
         flag, state.slotPhotos, state.activeSlotIdx, false
       );
@@ -2638,7 +2650,7 @@
         const isActive = idx === state.activeSlotIdx;
         btn.className = 'collage-pill' + (isActive ? ' active' : '') + (isDone ? ' done' : '');
         btn.innerHTML = `
-          <span>ส่วนที่ ${idx + 1}${isDone ? ' (' + state.slotScores[idx] + '%)' : ''}</span>
+          <span>${t().partWord} ${idx + 1}${isDone ? ' (' + state.slotScores[idx] + '%)' : ''}</span>
         `;
         btn.addEventListener('click', () => {
           playPop();
@@ -2765,7 +2777,7 @@
 
     document.getElementById('btnCollageQuit').addEventListener('click', () => {
       playPop();
-      openModal('ออกจากรอบนี้?', 'ถ้าออกตอนนี้ ธงภาพถ่ายรอบนี้จะยังไม่ถูกบันทึกนะ', true, 'ออกเลย', () => {
+      openModal(t().quitTitle, t().quitBody, true, t().quitOk, () => {
         stopCameraStream();
         showScreen('home');
       });
@@ -2840,7 +2852,7 @@
         const pct = calcColorMatchPercent(avgRgb, targetRgb);
         const el = document.getElementById('collageLiveMatch');
         if (el) {
-          el.textContent = `ส่วนที่ ${state.activeSlotIdx + 1} ตอนนี้เหมือน: ${pct}%`;
+          el.textContent = t().liveMatch(state.activeSlotIdx + 1, pct);
           el.style.background = pct >= 85 ? '#D4F8D9' : (pct >= 70 ? '#FFF8D6' : '#FFE3E3');
         }
       }, 250);
@@ -2858,7 +2870,10 @@
       const flag = state.currentFlag;
       if (!flag) return;
       const d = COUNTRY_DETAILS[flag.id] || {};
-      document.getElementById('collageHintText').textContent = `คำใบ้: ${d.r || '-'} • เมืองหลวง "${d.c || '-'}"`;
+      const enD = EN_COUNTRIES[flag.id] || {};
+      const reg = state.lang === 'en' ? (enD.r || '-') : (d.r || '-');
+      const cap = state.lang === 'en' ? (enD.c || '-') : (d.c || '-');
+      document.getElementById('collageHintText').textContent = `${t().hintPrefix}${reg} • ${t().capitalWord}: "${cap}"`;
       document.getElementById('btnCollageMoreHint').classList.add('hidden');
     });
 
@@ -2879,8 +2894,223 @@
       document.getElementById('detailFlagBox').innerHTML = activeDetailFlag.svg;
     });
 
+    const EN_COUNTRIES = {"af": {"n": "Afghanistan", "r": "Central / South Asia", "c": "Kabul", "f": "Black stands for past struggles, red for courage, and green for hope and prosperity, with a white national emblem in the center."}, "am": {"n": "Armenia", "r": "West Asia (Caucasus)", "c": "Yerevan", "f": "Red represents courage, blue stands for peaceful skies, and orange symbolizes the hard work and creativity of the Armenian people."}, "az": {"n": "Azerbaijan", "r": "West Asia (Caucasus)", "c": "Baku", "f": "Light blue honors Turkic heritage, red stands for progress, green for nature, and the white crescent and 8-pointed star sit at the center."}, "bh": {"n": "Bahrain", "r": "West Asia (Middle East)", "c": "Manama", "f": "The five white triangles along the red field represent the five pillars of Islam and a historic peace treaty."}, "bd": {"n": "Bangladesh", "r": "South Asia", "c": "Dhaka", "f": "The lush green field represents fertile land, while the red circle symbolizes the rising sun and sacrifice for independence."}, "bt": {"n": "Bhutan", "r": "South Asia", "c": "Thimphu", "f": "Known as the Land of the Thunder Dragon, Bhutan's flag features the white dragon Druk holding jewels of wealth and purity."}, "bn": {"n": "Brunei", "r": "Southeast Asia", "c": "Bandar Seri Begawan", "f": "Yellow represents the Sultan, black and white diagonal bands honor historic ministers, and the red crest symbolizes peace and guidance."}, "kh": {"n": "Cambodia", "r": "Southeast Asia", "c": "Phnom Penh", "f": "Cambodia is one of the few flags in the world to feature a building: the iconic white silhouette of Angkor Wat."}, "cn": {"n": "China", "r": "East Asia", "c": "Beijing", "f": "Red symbolizes good fortune in Chinese culture, while one large yellow star and four smaller stars represent unity."}, "cy": {"n": "Cyprus", "r": "West Asia (Mediterranean)", "c": "Nicosia", "f": "Cyprus is one of two countries with a map on its flag, colored copper-orange for its famous copper mines above olive branches of peace."}, "ge": {"n": "Georgia", "r": "West Asia (Caucasus)", "c": "Tbilisi", "f": "Known as the Five-Cross Flag, white stands for purity and wisdom while the five red crosses symbolize courage and justice."}, "in": {"n": "India", "r": "South Asia", "c": "New Delhi", "f": "Saffron stands for courage, white for truth and peace, green for growth, and the 24-spoke navy wheel represents constant progress."}, "id": {"n": "Indonesia", "r": "Southeast Asia", "c": "Jakarta", "f": "Called Sang Merah Putih (Red and White), red stands for human courage and white stands for a pure spirit."}, "ir": {"n": "Iran", "r": "West Asia (Middle East)", "c": "Tehran", "f": "Green stands for growth and hope, white for peace, and red for bravery, with a stylized red tulip emblem in the center."}, "iq": {"n": "Iraq", "r": "West Asia (Middle East)", "c": "Baghdad", "f": "Iraq's flag uses traditional Arab colors of red, white, and black with green Arabic calligraphy across the center."}, "il": {"n": "Israel", "r": "West Asia (Middle East)", "c": "Jerusalem", "f": "The blue stripes on white are inspired by a traditional prayer shawl, framing the six-pointed Star of David in the center."}, "jp": {"n": "Japan", "r": "East Asia", "c": "Tokyo", "f": "Called Hinomaru (Circle of the Sun), the bright red disc represents the rising sun and white stands for honesty and purity."}, "jo": {"n": "Jordan", "r": "West Asia (Middle East)", "c": "Amman", "f": "The red triangle holds a seven-pointed white star representing the seven hills on which the capital city Amman was built."}, "kz": {"n": "Kazakhstan", "r": "Central Asia", "c": "Astana", "f": "Sky blue represents endless open skies and peace, framing a golden sun and a soaring steppe eagle of freedom."}, "kw": {"n": "Kuwait", "r": "West Asia (Middle East)", "c": "Kuwait City", "f": "Green, white, red, and black come from a classic Arab poem celebrating fertile meadows, pure deeds, courage, and battles."}, "kg": {"n": "Kyrgyzstan", "r": "Central Asia", "c": "Bishkek", "f": "The 40-ray yellow sun symbolizes 40 historic tribes, and the pattern inside shows the top opening of a traditional yurt."}, "la": {"n": "Laos", "r": "Southeast Asia", "c": "Vientiane", "f": "The white circle in the center represents the full moon shining over the Mekong River and the unity of the Lao people."}, "lb": {"n": "Lebanon", "r": "West Asia (Middle East)", "c": "Beirut", "f": "The green cedar tree in the center is an ancient symbol of strength and eternity, framed by white snow and red courage."}, "my": {"n": "Malaysia", "r": "Southeast Asia", "c": "Kuala Lumpur", "f": "Called Jalur Gemilang (Stripes of Glory), its 14 red-and-white stripes and 14-pointed star represent Malaysia's states and federal territories."}, "mv": {"n": "Maldives", "r": "South Asia", "c": "Male", "f": "A bold red border of courage frames a green rectangle of coconut palms and a white crescent moon of peace."}, "mn": {"n": "Mongolia", "r": "East Asia", "c": "Ulaanbaatar", "f": "Blue stands for the eternal blue sky, red for progress, and the golden Soyombo symbol on the left features fire, sun, and moon."}, "mm": {"n": "Myanmar", "r": "Southeast Asia", "c": "Naypyidaw", "f": "Yellow stands for solidarity, green for peace and nature, red for courage, and the big white star represents unity."}, "np": {"n": "Nepal", "r": "South Asia", "c": "Kathmandu", "f": "Nepal has the only non-rectangular national flag in the world! Its double triangles represent the towering Himalayas."}, "kp": {"n": "North Korea", "r": "East Asia", "c": "Pyongyang", "f": "Blue stripes stand for peace and friendship, red for determination, and a white disc holds a five-pointed red star."}, "om": {"n": "Oman", "r": "West Asia (Middle East)", "c": "Muscat", "f": "White stands for peace, green for fertile mountains, red for history, and the emblem shows crossed swords and a khanjar dagger."}, "pk": {"n": "Pakistan", "r": "South Asia", "c": "Islamabad", "f": "The crescent stands for progress, the star for light and knowledge, and the white stripe honors minority communities."}, "ps": {"n": "Palestine", "r": "West Asia (Middle East)", "c": "East Jerusalem / Ramallah", "f": "Black, white, and green stripes paired with a red triangle follow the historic Pan-Arab flag colors."}, "ph": {"n": "Philippines", "r": "Southeast Asia", "c": "Manila", "f": "Unique in the world: in peacetime blue flies on top, while in wartime the flag is flipped with red on top!"}, "qa": {"n": "Qatar", "r": "West Asia (Middle East)", "c": "Doha", "f": "Qatar's deep maroon color comes from ancient sea-snail dye, and its nine serrated points mark its place among Gulf states."}, "sa": {"n": "Saudi Arabia", "r": "West Asia (Middle East)", "c": "Riyadh", "f": "The bright green flag displays Arabic calligraphy and a white sword of justice, and is never flown at half-mast."}, "sg": {"n": "Singapore", "r": "Southeast Asia", "c": "Singapore", "f": "Five white stars represent democracy, peace, progress, justice, and equality, beside a crescent moon of a young growing nation."}, "kr": {"n": "South Korea", "r": "East Asia", "c": "Seoul", "f": "Called Taegeukgi, the red-and-blue circle represents cosmic balance, surrounded by four black trigrams for heaven, earth, water, and fire."}, "lk": {"n": "Sri Lanka", "r": "South Asia", "c": "Sri Jayawardenepura Kotte / Colombo", "f": "A golden lion holding a sword stands on deep maroon, beside green and orange stripes representing the nation's communities."}, "sy": {"n": "Syria", "r": "West Asia (Middle East)", "c": "Damascus", "f": "Two green stars sit on the white band between red and black stripes, symbolizing Arab unity and cooperation."}, "tj": {"n": "Tajikistan", "r": "Central Asia", "c": "Dushanbe", "f": "The wide white band symbolizes cotton and mountain snow, topped with a golden crown and an arc of seven stars."}, "th": {"n": "Thailand", "r": "Southeast Asia", "c": "Bangkok", "f": "Thailand's five-stripe Trairanga flag stands for the nation (red), religion (white), and the monarchy (deep blue in the center)."}, "tl": {"n": "Timor-Leste", "r": "Southeast Asia", "c": "Dili", "f": "Overlapping yellow and black triangles hold a guiding white star on a red field, marking the first new nation of the 21st century."}, "tr": {"n": "Turkey", "r": "West Asia / Southeast Europe", "c": "Ankara", "f": "The white crescent and star on red are centuries-old symbols said to have been inspired by their reflection in calm water at night."}, "tm": {"n": "Turkmenistan", "r": "Central Asia", "c": "Ashgabat", "f": "Along the left red stripe are five intricate traditional carpet patterns representing the country's five major tribes."}, "ae": {"n": "United Arab Emirates", "r": "West Asia (Middle East)", "c": "Abu Dhabi", "f": "Designed by a 19-year-old in a national contest, green stands for fertility, white for peace, black for strength, and red for bravery."}, "uz": {"n": "Uzbekistan", "r": "Central Asia", "c": "Tashkent", "f": "Blue, white, and green bands separated by thin red lines accompany a crescent and 12 white stars for the 12 months of the year."}, "vn": {"n": "Vietnam", "r": "Southeast Asia", "c": "Hanoi", "f": "The large five-pointed yellow star on red represents five groups building the nation: farmers, workers, soldiers, scholars, and youth."}, "ye": {"n": "Yemen", "r": "West Asia (Middle East)", "c": "Sanaa", "f": "Red stands for unity and courage, white for a bright peaceful future, and black for overcoming dark times in the past."}, "al": {"n": "Albania", "r": "Southeast Europe", "c": "Tirana", "f": "A bold black double-headed eagle flies on a red field, reflecting the Albanian name Shqipëria—Land of the Eagles."}, "ad": {"n": "Andorra", "r": "Southwest Europe", "c": "Andorra la Vella", "f": "Tucked between France and Spain in the Pyrenees, Andorra's flag blends the blue, yellow, and red colors of its two neighbors."}, "at": {"n": "Austria", "r": "Central Europe", "c": "Vienna", "f": "One of the oldest flags in the world! Legend says a knight's white coat turned red in battle except under his belt."}, "by": {"n": "Belarus", "r": "Eastern Europe", "c": "Minsk", "f": "Along the left side runs a traditional red-and-white woven cloth pattern celebrating Belarusian heritage."}, "be": {"n": "Belgium", "r": "Western Europe", "c": "Brussels", "f": "Black, yellow, and red come from the ancient coat of arms of Brabant featuring a golden lion on a black shield."}, "ba": {"n": "Bosnia and Herzegovina", "r": "Southeast Europe", "c": "Sarajevo", "f": "The yellow triangle mirrors the country's shape on the map, while white stars along the diagonal represent Europe."}, "bg": {"n": "Bulgaria", "r": "Southeast Europe", "c": "Sofia", "f": "White stands for peace and love of country, green for lush forests and fields, and red for the bravery of its people."}, "hr": {"n": "Croatia", "r": "Southeast Europe", "c": "Zagreb", "f": "The famous red-and-white checkerboard shield in the center is worn proudly by Croatian sports fans around the world."}, "cz": {"n": "Czechia", "r": "Central Europe", "c": "Prague", "f": "Originally just white and red like Poland's flag, Czechia added the blue triangle on the left so it would stand out."}, "dk": {"n": "Denmark", "r": "Northern Europe", "c": "Copenhagen", "f": "Called Dannebrog, Denmark's red-and-white cross flag is the oldest continuously used national flag in the world, over 800 years old!"}, "ee": {"n": "Estonia", "r": "Northern Europe (Baltics)", "c": "Tallinn", "f": "Blue, black, and white look just like an Estonian winter landscape: blue sky, dark pine forests, and white snow."}, "fi": {"n": "Finland", "r": "Northern Europe", "c": "Helsinki", "f": "Known as the Land of a Thousand Lakes, Finland's blue cross stands for clear lakes and skies, and white for winter snow."}, "fr": {"n": "France", "r": "Western Europe", "c": "Paris", "f": "France's vertical tricolor inspired flags worldwide, standing for Liberty, Equality, and Fraternity."}, "de": {"n": "Germany", "r": "Central Europe", "c": "Berlin", "f": "Black, red, and gold came from historic volunteer uniforms with black coats, red trim, and gold buttons symbolizing unity."}, "gr": {"n": "Greece", "r": "Southeast Europe", "c": "Athens", "f": "Nine blue-and-white stripes echo the nine syllables of Greece's freedom motto and look like Mediterranean sea waves."}, "hu": {"n": "Hungary", "r": "Central Europe", "c": "Budapest", "f": "Red stands for strength, white for faithfulness, and green for hope and fertile farmlands."}, "is": {"n": "Iceland", "r": "Northern Europe", "c": "Reykjavik", "f": "Blue represents the Atlantic Ocean, white stands for glaciers and snow, and the inner red cross glows for Iceland's volcanoes."}, "ie": {"n": "Ireland", "r": "Western Europe", "c": "Dublin", "f": "White sits in the middle as a bridge of peace between two communities represented by green and orange."}, "it": {"n": "Italy", "r": "Southern Europe", "c": "Rome", "f": "Kids love remembering Italy's colors like a Margherita pizza: green basil, white mozzarella, and red tomato sauce!"}, "lv": {"n": "Latvia", "r": "Northern Europe (Baltics)", "c": "Riga", "f": "Latvia uses a unique deep carmine-red shade separated by a narrow white stripe, recorded as far back as 1279."}, "li": {"n": "Liechtenstein", "r": "Central Europe", "c": "Vaduz", "f": "At the 1936 Olympics, Liechtenstein realized its flag matched Haiti's—so it added the golden crown in the corner!"}, "lt": {"n": "Lithuania", "r": "Northern Europe (Baltics)", "c": "Vilnius", "f": "Yellow stands for the sun and wheat fields, green for forests, and red for courage and love of homeland."}, "lu": {"n": "Luxembourg", "r": "Western Europe", "c": "Luxembourg", "f": "Luxembourg uses a bright sky-blue stripe at the bottom to distinguish its flag from the darker blue of the Netherlands."}, "mt": {"n": "Malta", "r": "Southern Europe", "c": "Valletta", "f": "In the top-left corner sits the silver George Cross, awarded to the entire island for bravery during World War II."}, "md": {"n": "Moldova", "r": "Eastern Europe", "c": "Chisinau", "f": "At the center of the yellow stripe is an eagle holding a cross, scepter, and olive branch with an aurochs shield."}, "mc": {"n": "Monaco", "r": "Western Europe", "c": "Monaco", "f": "Monaco's red-and-white stripes look just like Indonesia's flag, except Monaco's flag has a shorter, squarer shape."}, "me": {"n": "Montenegro", "r": "Southeast Europe", "c": "Podgorica", "f": "A golden border frames a red field with a golden double-headed eagle, honoring the country whose name means Black Mountain."}, "nl": {"n": "Netherlands", "r": "Western Europe", "c": "Amsterdam", "f": "One of the oldest tricolors in the world! The top stripe was originally orange before switching to bright red for sea visibility."}, "mk": {"n": "North Macedonia", "r": "Southeast Europe", "c": "Skopje", "f": "A golden sun spreads eight bright rays across a red sky, called the New Sun of Liberty."}, "no": {"n": "Norway", "r": "Northern Europe", "c": "Oslo", "f": "Norway's red, white, and blue Nordic cross honors both freedom and its historic ties with Denmark and Sweden."}, "pl": {"n": "Poland", "r": "Central Europe", "c": "Warsaw", "f": "White at the top represents the white eagle emblem and peace, while red below stands for courage."}, "pt": {"n": "Portugal", "r": "Southwest Europe", "c": "Lisbon", "f": "The yellow sphere at the center is an ancient navigation tool celebrating Portugal's historic ocean explorers."}, "ro": {"n": "Romania", "r": "Southeast Europe", "c": "Bucharest", "f": "Blue stands for sky and liberty, yellow for golden wheat and justice, and red for courage and brotherhood."}, "ru": {"n": "Russia", "r": "Eastern Europe / North Asia", "c": "Moscow", "f": "Designed over 300 years ago for merchant ships, white stands for honesty, blue for loyalty, and red for courage."}, "sm": {"n": "San Marino", "r": "Southern Europe", "c": "San Marino", "f": "The world's oldest surviving republic! White stands for snow on Mount Titano and light blue for the sky."}, "rs": {"n": "Serbia", "r": "Southeast Europe", "c": "Belgrade", "f": "Red, blue, and white stripes feature a crowned white double-headed eagle shield slightly toward the left."}, "sk": {"n": "Slovakia", "r": "Central Europe", "c": "Bratislava", "f": "The red shield on the left shows a white double cross rising above three blue mountain peaks of the Tatra range."}, "si": {"n": "Slovenia", "r": "Central / Southern Europe", "c": "Ljubljana", "f": "The corner emblem pictures Mount Triglav, Slovenia's highest peak, above ocean waves and three golden six-pointed stars."}, "es": {"n": "Spain", "r": "Southwest Europe", "c": "Madrid", "f": "The middle yellow stripe is twice as wide as the red stripes so Spanish ships could be spotted easily far out at sea."}, "se": {"n": "Sweden", "r": "Northern Europe", "c": "Stockholm", "f": "Inspired by ancient royal golden crowns on blue, Sweden's flag pairs sunny yellow with Nordic sky blue."}, "ch": {"n": "Switzerland", "r": "Central Europe", "c": "Bern", "f": "Switzerland is one of the very few square national flags in the world! Its white cross inspired the Red Cross symbol."}, "ua": {"n": "Ukraine", "r": "Eastern Europe", "c": "Kyiv", "f": "Blue on top looks just like a clear summer sky over golden yellow wheat fields below."}, "gb": {"n": "United Kingdom", "r": "Western Europe", "c": "London", "f": "Called the Union Jack, this flag layers the crosses of England, Scotland, and Ireland into one design."}, "va": {"n": "Vatican City", "r": "Southern Europe", "c": "Vatican City", "f": "The smallest independent country in the world! Its square yellow-and-white flag displays crossed gold and silver keys."}, "dz": {"n": "Algeria", "r": "North Africa", "c": "Algiers", "f": "Green stands for hope and nature, white for purity, and a red crescent and star sit right on the dividing line."}, "ao": {"n": "Angola", "r": "Central / Southern Africa", "c": "Luanda", "f": "The yellow half-gear and machete in the center honor factory workers and farmers alongside a five-pointed star."}, "bj": {"n": "Benin", "r": "West Africa", "c": "Porto-Novo", "f": "Benin uses the classic Pan-African colors: green for hope, yellow for wealth, and red for ancestral courage."}, "bw": {"n": "Botswana", "r": "Southern Africa", "c": "Gaborone", "f": "Sky blue represents precious rain over the desert, while the black-and-white stripe stands for harmony like the national zebra."}, "bf": {"n": "Burkina Faso", "r": "West Africa", "c": "Ouagadougou", "f": "A bright yellow star shines at the center between red courage and green fertile farmlands."}, "bi": {"n": "Burundi", "r": "East Africa", "c": "Gitega", "f": "Three red stars outlined in green sit in the center, standing for Unity, Work, and Progress."}, "cv": {"n": "Cabo Verde", "r": "West Africa", "c": "Praia", "f": "Ten yellow stars arranged in a circle represent the ten main Atlantic islands of Cabo Verde."}, "cm": {"n": "Cameroon", "r": "Central Africa", "c": "Yaounde", "f": "Green stands for southern forests, yellow for northern savannas and sun, and the center yellow star stands for unity."}, "cf": {"n": "Central African Republic", "r": "Central Africa", "c": "Bangui", "f": "One of the most colorful flags with five colors, joined down the middle by a red vertical band of brotherhood."}, "td": {"n": "Chad", "r": "Central Africa", "c": "N'Djamena", "f": "Blue stands for the sky and Lake Chad, yellow for desert sunshine, and red for progress and unity."}, "km": {"n": "Comoros", "r": "East Africa", "c": "Moroni", "f": "Four horizontal stripes and four white stars each represent the four main islands of the Comoros."}, "cg": {"n": "Republic of the Congo", "r": "Central Africa", "c": "Brazzaville", "f": "A bright yellow diagonal band divides lush green forests from bold red courage."}, "cd": {"n": "DR Congo", "r": "Central Africa", "c": "Kinshasa", "f": "Sky blue stands for peace, crossed by a red-and-yellow diagonal band and a shining yellow star."}, "ci": {"n": "Cote d'Ivoire", "r": "West Africa", "c": "Yamoussoukro / Abidjan", "f": "Orange stands for northern savannas, white for peace, and green for coastal forests—flipping Ireland's stripe order!"}, "dj": {"n": "Djibouti", "r": "East Africa", "c": "Djibouti", "f": "Light blue stands for sky and sea, green for the earth, and a white triangle holds a red star of unity."}, "eg": {"n": "Egypt", "r": "North Africa", "c": "Cairo", "f": "At the center of red, white, and black stripes perches the golden Eagle of Saladin, a proud symbol of strength."}, "gq": {"n": "Equatorial Guinea", "r": "Central Africa", "c": "Malabo", "f": "The center white band shows a giant silk-cotton tree beneath six yellow stars for the mainland and five islands."}, "er": {"n": "Eritrea", "r": "East Africa", "c": "Asmara", "f": "A large red triangle stretches across green and blue, holding a golden olive wreath of peace on the left."}, "sz": {"n": "Eswatini", "r": "Southern Africa", "c": "Mbabane / Lobamba", "f": "A traditional black-and-white cowhide warrior shield, spears, and blue feathers sit at the center of the flag."}, "et": {"n": "Ethiopia", "r": "East Africa", "c": "Addis Ababa", "f": "Ethiopia inspired the green, yellow, and red colors across Africa, topped with a blue disc and golden star of equality."}, "ga": {"n": "Gabon", "r": "Central Africa", "c": "Libreville", "f": "Green stands for dense rainforests, yellow for the equator and sun, and blue for the Atlantic Ocean."}, "gm": {"n": "The Gambia", "r": "West Africa", "c": "Banjul", "f": "The white-bordered blue stripe in the middle represents the Gambia River flowing between red sun and green land."}, "gh": {"n": "Ghana", "r": "West Africa", "c": "Accra", "f": "Ghana was the first African nation to pair green, yellow, and red with the Black Star of African freedom."}, "gn": {"n": "Guinea", "r": "West Africa", "c": "Conakry", "f": "Red, yellow, and green vertical stripes match Guinea's motto: Work, Justice, Solidarity."}, "gw": {"n": "Guinea-Bissau", "r": "West Africa", "c": "Bissau", "f": "A red vertical band on the left holds the Black Star of Africa beside yellow sunshine and green forests."}, "ke": {"n": "Kenya", "r": "East Africa", "c": "Nairobi", "f": "A traditional Maasai shield and crossed spears stand at the center, celebrating freedom and Kenya's rich wildlife."}, "ls": {"n": "Lesotho", "r": "Southern Africa", "c": "Maseru", "f": "At the center of blue, white, and green stripes sits a traditional black Basotho conical straw hat."}, "lr": {"n": "Liberia", "r": "West Africa", "c": "Monrovia", "f": "Eleven red-and-white stripes honor the signers of independence, with a single white star shining in Africa."}, "ly": {"n": "Libya", "r": "North Africa", "c": "Tripoli", "f": "A wide black center band between red and green holds a bright white crescent moon and star."}, "mg": {"n": "Madagascar", "r": "East Africa (Island)", "c": "Antananarivo", "f": "Home to lemurs and giant baobab trees, Madagascar's flag pairs historic white and red with lush coastal green."}, "mw": {"n": "Malawi", "r": "Southeast Africa", "c": "Lilongwe", "f": "A red rising sun peeks above the horizon on the black stripe, symbolizing the dawn of freedom."}, "ml": {"n": "Mali", "r": "West Africa", "c": "Bamako", "f": "Green stands for nature, yellow for purity and gold, and red for courage."}, "mr": {"n": "Mauritania", "r": "Northwest Africa", "c": "Nouakchott", "f": "A golden crescent and star glow on green—like Sahara sands—framed by red stripes added in 2017."}, "mu": {"n": "Mauritius", "r": "East Africa (Island)", "c": "Port Louis", "f": "Four bright rainbow-like stripes: red for independence, blue for the Indian Ocean, yellow for sunshine, and green for lush land."}, "ma": {"n": "Morocco", "r": "North Africa", "c": "Rabat", "f": "On deep crimson red sits a five-pointed green star called the Seal of Solomon, representing faith, love, truth, peace, and freedom."}, "mz": {"n": "Mozambique", "r": "Southeast Africa", "c": "Maputo", "f": "Mozambique is one of the very few flags in the world to feature an open book, highlighting the value of education."}, "na": {"n": "Namibia", "r": "Southern Africa", "c": "Windhoek", "f": "A bright 12-ray golden sun shines in the top corner above a red-and-white band dividing blue skies and green land."}, "ne": {"n": "Niger", "r": "West Africa", "c": "Niamey", "f": "Orange stands for the Sahara Desert, green for fertile grasslands, and the orange circle represents the warm sun."}, "ng": {"n": "Nigeria", "r": "West Africa", "c": "Abuja", "f": "Designed by a 23-year-old student, two green stripes stand for rich forests and white stands for peace."}, "rw": {"n": "Rwanda", "r": "East Africa", "c": "Kigali", "f": "A 24-ray golden sun in the top-right corner shines for knowledge and unity over blue skies and green hills."}, "st": {"n": "Sao Tome and Principe", "r": "Central Africa (Island)", "c": "Sao Tome", "f": "Two black stars in the yellow band represent the country's two main islands near the equator."}, "sn": {"n": "Senegal", "r": "West Africa", "c": "Dakar", "f": "Green stands for forests, yellow for wealth, red for determination, and a green star shines at the center."}, "sc": {"n": "Seychelles", "r": "East Africa (Island)", "c": "Victoria", "f": "Five colorful rays burst from the bottom-left corner like a rainbow, symbolizing a dynamic island nation moving forward."}, "sl": {"n": "Sierra Leone", "r": "West Africa", "c": "Freetown", "f": "Green stands for mountains and agriculture, white for justice and peace, and light blue for Freetown's natural harbor."}, "so": {"n": "Somalia", "r": "East Africa", "c": "Mogadishu", "f": "A bright sky-blue field holds a five-pointed white star representing the five regions where Somali people live."}, "za": {"n": "South Africa", "r": "Southern Africa", "c": "Pretoria / Cape Town / Bloemfontein", "f": "Six vibrant colors merge into a sideways Y shape, symbolizing diverse people coming together as one."}, "ss": {"n": "South Sudan", "r": "East Africa", "c": "Juba", "f": "The youngest country in the world! A guiding yellow star shines inside a blue triangle of the Nile River."}, "sd": {"n": "Sudan", "r": "Northeast Africa", "c": "Khartoum", "f": "A green triangle of agriculture meets red, white, and black Pan-Arab stripes."}, "tz": {"n": "Tanzania", "r": "East Africa", "c": "Dodoma", "f": "A yellow-edged black diagonal band divides green mainland forests from the blue Indian Ocean and Zanzibar."}, "tg": {"n": "Togo", "r": "West Africa", "c": "Lome", "f": "Five green-and-yellow stripes stand for Togo's five regions, with a white star of wisdom in a red square."}, "tn": {"n": "Tunisia", "r": "North Africa", "c": "Tunis", "f": "At the center of a bright red field sits a white sun disc holding a red crescent and star."}, "ug": {"n": "Uganda", "r": "East Africa", "c": "Kampala", "f": "At the center stands a grey crowned crane raising one leg to show the nation walking forward."}, "zm": {"n": "Zambia", "r": "Southern Africa", "c": "Lusaka", "f": "On a wide green field of nature, an orange African fish eagle soars above three vertical stripes."}, "zw": {"n": "Zimbabwe", "r": "Southern Africa", "c": "Harare", "f": "Inside the white triangle sits a golden carved Zimbabwe Bird in front of a red five-pointed star."}, "ag": {"n": "Antigua and Barbuda", "r": "Central America (Caribbean)", "c": "St. John's", "f": "Red V-shapes stand for victory, framing a golden sun rising over blue Caribbean waters and white sandy beaches."}, "bs": {"n": "Bahamas", "r": "Central America (Caribbean)", "c": "Nassau", "f": "Aquamarine stripes represent crystal-clear waters around 700 islands, framing golden sand and a black triangle of strength."}, "bb": {"n": "Barbados", "r": "Central America (Caribbean)", "c": "Bridgetown", "f": "A broken black trident head sits on golden sand between deep blue seas, marking a fresh independent start."}, "bz": {"n": "Belize", "r": "Central America", "c": "Belmopan", "f": "Blue and red stripes frame a white circle showing two woodcutters beside a mahogany tree."}, "ca": {"n": "Canada", "r": "North America", "c": "Ottawa", "f": "The iconic 11-pointed red maple leaf celebrates Canada's vast forests and autumn colors."}, "cr": {"n": "Costa Rica", "r": "Central America", "c": "San Jose", "f": "Costa Rica's stripes match Thailand's color order in reverse, with wide red in the middle for warmth and hospitality."}, "cu": {"n": "Cuba", "r": "Central America (Caribbean)", "c": "Havana", "f": "Three blue stripes stand for Cuba's historic provinces, while a white star shines inside a red triangle."}, "dm": {"n": "Dominica", "r": "Central America (Caribbean)", "c": "Roseau", "f": "One of only two national flags in the world with purple! The center circle features the purple-breasted Sisserou parrot."}, "do": {"n": "Dominican Republic", "r": "Central America (Caribbean)", "c": "Santo Domingo", "f": "A white cross divides alternating blue and red quarters, with an open Bible inside the center coat of arms."}, "sv": {"n": "El Salvador", "r": "Central America", "c": "San Salvador", "f": "Two blue stripes represent the Pacific Ocean and Caribbean Sea surrounding Central America."}, "gd": {"n": "Grenada", "r": "Central America (Caribbean)", "c": "St. George's", "f": "Known as the Spice Isle, Grenada's flag even has a yellow-and-red nutmeg fruit painted on the left green triangle!"}, "gt": {"n": "Guatemala", "r": "Central America", "c": "Guatemala City", "f": "Sky-blue stripes frame white peace and the resplendent quetzal, a colorful national bird of freedom."}, "ht": {"n": "Haiti", "r": "Central America (Caribbean)", "c": "Port-au-Prince", "f": "Blue and red bands hold a white center square showing palm trees and flags."}, "hn": {"n": "Honduras", "r": "Central America", "c": "Tegucigalpa", "f": "Five turquoise-blue stars arranged in an X represent hope for unity among five Central American neighbors."}, "jm": {"n": "Jamaica", "r": "Central America (Caribbean)", "c": "Kingston", "f": "Jamaica is the only national flag in the world with NO red, white, or blue—using gold, green, and black instead!"}, "mx": {"n": "Mexico", "r": "North America", "c": "Mexico City", "f": "The center emblem shows a brown eagle perched on a cactus eating a snake, an ancient Aztec legend."}, "ni": {"n": "Nicaragua", "r": "Central America", "c": "Managua", "f": "Inside the center white stripe is a triangle with five volcanoes and a rainbow (another flag with purple!)."}, "pa": {"n": "Panama", "r": "Central America", "c": "Panama City", "f": "Four crisp quarters alternate white, blue, and red with two stars representing honesty, law, and freedom."}, "kn": {"n": "Saint Kitts and Nevis", "r": "Central America (Caribbean)", "c": "Basseterre", "f": "Two white stars on a black diagonal band represent the two volcanic islands of Saint Kitts and Nevis."}, "lc": {"n": "Saint Lucia", "r": "Central America (Caribbean)", "c": "Castries", "f": "The twin triangles in the center mirror Saint Lucia's famous Pitons mountain peaks rising from the blue sea."}, "vc": {"n": "Saint Vincent and the Grenadines", "r": "Central America (Caribbean)", "c": "Kingstown", "f": "Three green diamonds arranged in a V (for Vincent) celebrate the islands' nickname: Gems of the Antilles."}, "tt": {"n": "Trinidad and Tobago", "r": "Central America (Caribbean)", "c": "Port of Spain", "f": "A bold white-edged black diagonal stripe crosses a red field, symbolizing earth, water, and fire."}, "us": {"n": "United States", "r": "North America", "c": "Washington, D.C.", "f": "Thirteen red-and-white stripes honor the original 13 colonies, and 50 white stars represent all 50 states."}, "ar": {"n": "Argentina", "r": "South America", "c": "Buenos Aires", "f": "Between sky-blue stripes sits a smiling golden Sun of May on a white band like clouds in the sky."}, "bo": {"n": "Bolivia", "r": "South America", "c": "Sucre / La Paz", "f": "Red stands for bravery, yellow for rich minerals, and green for forests and agriculture."}, "br": {"n": "Brazil", "r": "South America", "c": "Brasilia", "f": "Green represents the Amazon rainforest, the yellow diamond stands for gold, and the blue globe maps Rio's starry night sky."}, "cl": {"n": "Chile", "r": "South America", "c": "Santiago", "f": "Blue stands for the sky and Pacific Ocean, white for snow on the Andes, red for courage, and a lone guiding star."}, "co": {"n": "Colombia", "r": "South America", "c": "Bogota", "f": "Notice how the top yellow stripe is twice as wide as the others—standing for gold, above blue oceans and red courage."}, "ec": {"n": "Ecuador", "r": "South America", "c": "Quito", "f": "Named after the equator, Ecuador's flag shares Colombia's stripes with an Andean condor crest in the center."}, "gy": {"n": "Guyana", "r": "South America", "c": "Georgetown", "f": "Nicknamed the Golden Arrowhead, its nested triangles point forward across lush green rainforests."}, "py": {"n": "Paraguay", "r": "South America", "c": "Asuncion", "f": "Unique in the world: the front and back of Paraguay's flag have two different emblems in the center!"}, "pe": {"n": "Peru", "r": "South America", "c": "Lima", "f": "Legend says red and white were inspired by red-winged, white-breasted flamingos flying overhead at independence."}, "sr": {"n": "Suriname", "r": "South America", "c": "Paramaribo", "f": "A bright yellow star shines at the center of a red band, framed by white and tropical rainforest green."}, "uy": {"n": "Uruguay", "r": "South America", "c": "Montevideo", "f": "Nine blue-and-white stripes represent the first nine provinces, beside a golden 16-ray Sun of May."}, "ve": {"n": "Venezuela", "r": "South America", "c": "Caracas", "f": "An arc of eight white stars shines across the blue stripe between yellow wealth and red bravery."}, "au": {"n": "Australia", "r": "Oceania", "c": "Canberra", "f": "On deep blue sits the Southern Cross constellation on the right and a big seven-pointed Commonwealth Star."}, "fj": {"n": "Fiji", "r": "Oceania", "c": "Suva", "f": "Bright sky blue represents the Pacific Ocean, paired with a shield showing sugarcane, coconut palms, bananas, and a dove."}, "ki": {"n": "Kiribati", "r": "Oceania", "c": "Tarawa", "f": "A golden frigatebird soars over a rising sun above blue-and-white Pacific ocean waves."}, "mh": {"n": "Marshall Islands", "r": "Oceania", "c": "Majuro", "f": "Diagonal orange and white rays represent two island chains, while a 24-point star shines in the top corner."}, "fm": {"n": "Micronesia", "r": "Oceania", "c": "Palikir", "f": "Four white stars arranged in a diamond represent the four island states across the vast Pacific blue."}, "nr": {"n": "Nauru", "r": "Oceania", "c": "Yaren", "f": "A yellow line marks the equator, and a 12-pointed white star sits just below it to show Nauru's spot on Earth."}, "nz": {"n": "New Zealand", "r": "Oceania", "c": "Wellington", "f": "Similar to Australia's flag, New Zealand's right side shows four red stars with white borders in the Southern Cross."}, "pw": {"n": "Palau", "r": "Oceania", "c": "Ngerulmud", "f": "A golden full moon glows peacefully over a bright blue Pacific sky and ocean."}, "pg": {"n": "Papua New Guinea", "r": "Oceania", "c": "Port Moresby", "f": "A golden Bird of Paradise flies across the red half, while the Southern Cross shines on the black half."}, "ws": {"n": "Samoa", "r": "Oceania", "c": "Apia", "f": "A bright red field of courage holds a blue corner with the white stars of the Southern Cross."}, "sb": {"n": "Solomon Islands", "r": "Oceania", "c": "Honiara", "f": "Five white stars in the blue corner represent the five main island groups, divided by a sunny yellow stripe."}, "to": {"n": "Tonga", "r": "Oceania", "c": "Nuku'alofa", "f": "Originally very similar to the Red Cross flag, Tonga moved its red cross into the top-left white corner on red."}, "tv": {"n": "Tuvalu", "r": "Oceania", "c": "Funafuti", "f": "Nine yellow stars on sky blue are arranged just like the real map of Tuvalu's nine coral islands!"}, "vu": {"n": "Vanuatu", "r": "Oceania", "c": "Port Vila", "f": "A yellow Y-shape follows the curve of the islands, paired with a crossed fern leaf and boar's tusk emblem."}};
+
+    const COLOR_EN = {
+      'สีแดง': 'Red', 'สีขาว': 'White', 'สีน้ำเงิน': 'Blue', 'สีฟ้า': 'Sky Blue',
+      'สีเหลือง': 'Yellow', 'สีเขียว': 'Green', 'สีดำ': 'Black', 'สีส้ม': 'Orange',
+      'สีน้ำตาล': 'Brown', 'สีทอง': 'Gold', 'สีเทา': 'Gray', 'สีแดงเลือดหมู': 'Maroon',
+      'สีแดงเข้ม': 'Crimson'
+    };
+
+    const I18N = {
+      th: {
+        brand: 'ล่าสีธง',
+        homeTitle: 'ตามล่าสีธงชาติรอบตัว!',
+        homeSub: 'สุ่มธงปริศนาจากครบ 195 ประเทศทั่วโลก แล้วออกไปหาสีรอบตัวมาถ่ายรูปเก็บคะแนนกัน!',
+        statHigh: 'คะแนนสูงสุด',
+        statRounds: 'เล่นไปแล้ว',
+        roundsUnit: ' รอบ',
+        chooseMode: 'เลือกโหมดธงภาพถ่าย',
+        modeNormalTitle: 'โหมดทั่วไป',
+        modeNormalDesc: 'บอกชื่อประเทศ<br>ให้นึกสีแล้วถ่ายแปะ',
+        modeProTitle: 'โหมดปราบเซียน',
+        modeProDesc: 'ซ่อนชื่อและสี<br>ถ่ายเสร็จแล้วทายประเทศ',
+        all195: 'สุ่มเจอได้ครบทุกธงทั้ง 195 ประเทศทั่วโลก!',
+        startBtn: 'เริ่มล่าสีธงเลย!',
+        passportBtn: (n, t) => `สมุดสะสมธงชาติ (${n} / ${t})`,
+        exitBtn: 'ออก',
+        mysteryCountry: 'ประเทศปริศนา ???',
+        countryPrefix: 'ประเทศ',
+        collageTip: 'ถ่ายแล้วภาพจะแปะลงบนธงทันที ไม่เปลืองความจำเครื่อง!',
+        moreHint: 'ใบ้เพิ่ม',
+        hintPrefix: 'คำใบ้: ',
+        capitalWord: 'เมืองหลวง',
+        partWord: 'ส่วนที่',
+        liveMatch: (idx, pct) => `ส่วนที่ ${idx} ตอนนี้เหมือน: ${pct}%`,
+        liveWait: (idx) => `ส่วนที่ ${idx} ตอนนี้เหมือน: --%`,
+        quizBadge: 'มินิควิซรับโบนัส +5%',
+        quizTitle: 'ทายสิ! นี่คือธงประเทศอะไร?',
+        quizSub: 'เลือกคำตอบที่คิดว่าเป็นประเทศของธงนี้',
+        quizRight: 'เก่งมาก! ทายถูก ได้โบนัส +5%',
+        quizWrong: (name) => `เกือบถูกแล้ว! คำตอบคือ ${name}`,
+        quizContinue: 'ดูคะแนนรวมและเกร็ดความรู้!',
+        revealDone: 'ภารกิจสำเร็จ!',
+        revealSub: 'คะแนนเฉลี่ยรวมทั้งธง',
+        revealBonus: ' (รวมโบนัสทายชื่อถูก +5% แล้ว!)',
+        tabMyFlag: 'ธงที่เราถ่าย',
+        tabOrigFlag: 'ธงต้นฉบับ',
+        savePng: 'บันทึกรูปธงของฉัน',
+        factTitle: 'เกร็ดน่ารู้เกี่ยวกับธงนี้',
+        summaryTitle: 'สรุปคะแนนแต่ละสี',
+        notCaptured: 'ไม่ได้ถ่าย',
+        playAgain: 'เล่นรอบใหม่',
+        goHome: 'กลับหน้าแรก',
+        backBtn: 'กลับ',
+        collectedText: (n, t) => `สะสมแล้ว ${n} / ${t}`,
+        tabAll: 'ทั้งหมด', tab2: '2 สี', tab3: '3 สี', tab4: '4+ สี',
+        lockedText: 'ยังไม่พบ',
+        detailBack: 'กลับสมุดสะสม',
+        bestPill: (s) => `สูงสุด ${s}%`,
+        regionLbl: 'ภูมิภาค / ทวีป',
+        capitalLbl: 'เมืองหลวง',
+        histTitle: 'ประวัติความเป็นมาของธงและประเทศ',
+        meanTitle: 'ความหมายของสีและสัญลักษณ์',
+        funTitle: 'เกร็ดสนุกน่ารู้ประจำประเทศ',
+        galleryTitle: (n) => `คลังรูปที่เคยถ่าย (${n} รูป)`,
+        helpTitle: 'วิธีเล่นล่าสีธง',
+        helpBody: '1. เลือกโหมดทั่วไป (บอกชื่อประเทศ) หรือโหมดปราบเซียน (ซ่อนชื่อและสี)\n2. ระบบจะสุ่มธงจากทั้งหมด 195 ประเทศทั่วโลก\n3. เล็งกล้องหาวัตถุสีตรงกับธงแล้วกดถ่าย ภาพจริงจะแปะลงบนธงทันที!\n4. ถ่ายครบแล้วกดติ๊กถูกเพื่อดูคะแนน เฉลย และบันทึกรูปธงเก็บไว้ได้เลย',
+        quitTitle: 'ออกจากรอบนี้?',
+        quitBody: 'ถ้าออกตอนนี้ ธงภาพถ่ายรอบนี้จะยังไม่ถูกบันทึกนะ',
+        quitCancel: 'ยกเลิก',
+        quitOk: 'ออกเลย',
+        okBtn: 'เข้าใจแล้ว'
+      },
+      en: {
+        brand: 'Flag Hunter',
+        homeTitle: 'Hunt Flag Colors Around You!',
+        homeSub: 'Get a random flag from all 195 countries and snap real objects to build your own photo flag!',
+        statHigh: 'Best Score',
+        statRounds: 'Played',
+        roundsUnit: ' rounds',
+        chooseMode: 'Choose Photo Flag Mode',
+        modeNormalTitle: 'Normal Mode',
+        modeNormalDesc: 'Shows country name<br>Remember colors & snap',
+        modeProTitle: 'Pro Mode',
+        modeProDesc: 'Hides name & colors<br>Guess country at the end',
+        all195: 'Randomly draws from all 195 countries worldwide!',
+        startBtn: 'Start Hunting!',
+        passportBtn: (n, t) => `Flag Passport (${n} / ${t})`,
+        exitBtn: 'Exit',
+        mysteryCountry: 'Mystery Country ???',
+        countryPrefix: '',
+        collageTip: 'Photos stick straight onto the flag—zero phone storage used!',
+        moreHint: 'More Hint',
+        hintPrefix: 'Hint: ',
+        capitalWord: 'Capital',
+        partWord: 'Part',
+        liveMatch: (idx, pct) => `Part ${idx} match now: ${pct}%`,
+        liveWait: (idx) => `Part ${idx} match now: --%`,
+        quizBadge: 'Mini-Quiz +5% Bonus',
+        quizTitle: 'Guess! Which country is this?',
+        quizSub: 'Pick the country that matches your photo flag',
+        quizRight: 'Awesome! Correct! +5% Bonus',
+        quizWrong: (name) => `So close! It's ${name}`,
+        quizContinue: 'See Score & Flag Facts!',
+        revealDone: 'Mission Complete!',
+        revealSub: 'Average Flag Score',
+        revealBonus: ' (+5% Quiz Bonus included!)',
+        tabMyFlag: 'My Photo Flag',
+        tabOrigFlag: 'Official Flag',
+        savePng: 'Save My Flag PNG',
+        factTitle: 'Fun Flag Fact',
+        summaryTitle: 'Color Score Breakdown',
+        notCaptured: 'Skipped',
+        playAgain: 'Play Again',
+        goHome: 'Back Home',
+        backBtn: 'Back',
+        collectedText: (n, t) => `Collected ${n} / ${t}`,
+        tabAll: 'All', tab2: '2 Colors', tab3: '3 Colors', tab4: '4+ Colors',
+        lockedText: 'Locked',
+        detailBack: 'Back to Passport',
+        bestPill: (s) => `Best ${s}%`,
+        regionLbl: 'Region / Continent',
+        capitalLbl: 'Capital',
+        histTitle: 'Flag & Country History',
+        meanTitle: 'Colors & Symbols',
+        funTitle: 'Fun Country Facts',
+        galleryTitle: (n) => `Saved Photo Gallery (${n})`,
+        helpTitle: 'How to Play Flag Hunter',
+        helpBody: '1. Choose Normal Mode (shows country name) or Pro Mode (hides name & colors).\n2. A random flag from all 195 countries is picked.\n3. Aim your camera at matching colors and snap—real photos stick onto the flag!\n4. Tap the green checkmark to see your score, flag facts, and save your PNG.',
+        quitTitle: 'Leave this round?',
+        quitBody: 'If you exit now, this round will not be saved.',
+        quitCancel: 'Cancel',
+        quitOk: 'Exit',
+        okBtn: 'Got it'
+      }
+    };
+
+    function t() { return I18N[state.lang] || I18N.th; }
+    function getCountryName(flag) {
+      if (state.lang === 'en' && EN_COUNTRIES[flag.id]) return EN_COUNTRIES[flag.id].n;
+      return t().countryPrefix + flag.name;
+    }
+    function getCountryFact(flag) {
+      if (state.lang === 'en' && EN_COUNTRIES[flag.id]) return EN_COUNTRIES[flag.id].f;
+      return flag.fact;
+    }
+    function getColorName(name) {
+      if (state.lang === 'en') return COLOR_EN[name] || name;
+      return name;
+    }
+
+    function applyLanguage() {
+      const L = t();
+      document.documentElement.lang = state.lang;
+      document.getElementById('langBadgeText').textContent = state.lang === 'th' ? 'TH | EN' : 'EN | TH';
+      document.getElementById('uiBrandTitle').textContent = L.brand;
+      document.getElementById('uiHomeTitle').textContent = L.homeTitle;
+      document.getElementById('uiHomeSub').textContent = L.homeSub;
+      document.getElementById('uiStatHighLabel').textContent = L.statHigh;
+      document.getElementById('uiStatRoundsLabel').textContent = L.statRounds;
+      document.getElementById('uiChooseMode').textContent = L.chooseMode;
+      document.getElementById('uiModeNormalTitle').textContent = L.modeNormalTitle;
+      document.getElementById('uiModeNormalDesc').innerHTML = L.modeNormalDesc;
+      document.getElementById('uiModeProTitle').textContent = L.modeProTitle;
+      document.getElementById('uiModeProDesc').innerHTML = L.modeProDesc;
+      document.getElementById('uiAll195Note').textContent = L.all195;
+      document.getElementById('uiStartBtn').textContent = L.startBtn;
+      document.getElementById('uiCollageExit').textContent = L.exitBtn;
+      document.getElementById('uiCollageTip').textContent = L.collageTip;
+      document.getElementById('btnCollageMoreHint').textContent = L.moreHint;
+      document.getElementById('uiQuizBadge').textContent = L.quizBadge;
+      document.getElementById('uiQuizTitle').textContent = L.quizTitle;
+      document.getElementById('uiQuizSub').textContent = L.quizSub;
+      document.getElementById('uiQuizContinue').textContent = L.quizContinue;
+      document.getElementById('btnShowCollageFlag').textContent = L.tabMyFlag;
+      document.getElementById('btnShowOriginalFlag').textContent = L.tabOrigFlag;
+      document.getElementById('uiSavePngBtn').textContent = L.savePng;
+      document.getElementById('uiFactTitle').textContent = L.factTitle;
+      document.getElementById('uiSummaryTitle').textContent = L.summaryTitle;
+      document.getElementById('uiPlayAgain').textContent = L.playAgain;
+      document.getElementById('btnGoHome').textContent = L.goHome;
+      document.getElementById('uiPassportBack').textContent = L.backBtn;
+      document.getElementById('uiDetailBack').textContent = L.detailBack;
+      document.getElementById('btnDetailCollage').textContent = L.tabMyFlag;
+      document.getElementById('btnDetailOriginal').textContent = L.tabOrigFlag;
+      document.getElementById('uiDetailRegionLbl').textContent = L.regionLbl;
+      document.getElementById('uiDetailCapitalLbl').textContent = L.capitalLbl;
+      document.getElementById('uiDetailHistTitle').textContent = L.histTitle;
+      document.getElementById('uiDetailMeanTitle').textContent = L.meanTitle;
+      document.getElementById('uiDetailFunTitle').textContent = L.funTitle;
+      document.getElementById('modalBtnCancel').textContent = L.quitCancel;
+
+      const tabs = document.querySelectorAll('#passportTabs .tab-pill');
+      if (tabs.length === 4) {
+        tabs[0].textContent = L.tabAll;
+        tabs[1].textContent = L.tab2;
+        tabs[2].textContent = L.tab3;
+        tabs[3].textContent = L.tab4;
+      }
+      updateStatsUI();
+      if (screens.collage.classList.contains('active') && state.currentFlag) renderCollageUI();
+      if (screens.passport.classList.contains('active')) renderPassport();
+      if (screens.detail.classList.contains('active') && activeDetailFlag) {
+        const entry = state.stats.collection[activeDetailFlag.id];
+        openCountryDetail(activeDetailFlag, entry);
+      }
+    }
+
+    document.getElementById('btnLangToggle').addEventListener('click', () => {
+      playPop();
+      state.lang = state.lang === 'th' ? 'en' : 'th';
+      saveStats();
+      applyLanguage();
+    });
+
     // เริ่มต้นโหลดสถิติ
     loadStats();
+    applyLanguage();
   </script>
 </body>
 </html>
