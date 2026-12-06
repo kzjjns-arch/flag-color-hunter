@@ -1226,6 +1226,10 @@
       </div>
 
       <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+                <div id="collageHintBar" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#EBF4FF; border:2px solid var(--ink); border-radius:12px; padding:6px 10px; font-size:0.84rem; font-weight:700;">
+          <span id="collageHintText">คำใบ้: -</span>
+          <button id="btnCollageMoreHint" type="button" class="tab-pill" style="padding:4px 10px; font-size:0.78rem; flex-shrink:0;">ใบ้เพิ่ม</button>
+        </div>
         <div class="collage-stage">
           <video id="collageVideo" autoplay playsinline muted></video>
           <div id="collageSvgOverlay" class="collage-svg-overlay"></div>
@@ -2461,11 +2465,45 @@
       });
       svgEl.insertBefore(defs, svgEl.firstChild);
 
+      function isEmblemShape(el) {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'path' || tag === 'ellipse') return true;
+        if (tag === 'circle') {
+          const r = parseFloat(el.getAttribute('r') || '0');
+          return r < 42;
+        }
+        if (tag === 'rect') {
+          const w = parseFloat(el.getAttribute('width') || '300');
+          const h = parseFloat(el.getAttribute('height') || '200');
+          return w < 70 && h < 70;
+        }
+        if (tag === 'polygon') {
+          const nums = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number).filter((n) => !isNaN(n));
+          if (nums.length >= 4) {
+            const xs = nums.filter((_, i) => i % 2 === 0);
+            const ys = nums.filter((_, i) => i % 2 === 1);
+            const spanX = Math.max(...xs) - Math.min(...xs);
+            const spanY = Math.max(...ys) - Math.min(...ys);
+            return spanX < 105 && spanY < 105;
+          }
+        }
+        return false;
+      }
+
       const shapes = svgEl.querySelectorAll('rect, circle, polygon, path, ellipse');
       shapes.forEach((el) => {
         const fill = el.getAttribute('fill');
         if (!fill || fill === 'none') return;
         const slotIdx = findClosestSlotIdx(fill, flag.colors);
+        if (!isReveal && isEmblemShape(el)) {
+          // สัญลักษณ์เล็กๆ (ดาว พระจันทร์ ตรา ใบไม้): คงสีเดิมไว้ชัดเจนเพื่อให้ดูโครงธงออกง่าย
+          el.setAttribute('fill-opacity', '0.96');
+          if (!el.getAttribute('stroke')) {
+            el.setAttribute('stroke', '#22223B');
+            el.setAttribute('stroke-width', '1');
+          }
+          return;
+        }
         if (isReveal) {
           if (photos[slotIdx]) {
             el.setAttribute('fill', `url(#cpat_${uid}_${slotIdx})`);
@@ -2495,6 +2533,15 @@
     }
 
     function openCollageMode() {
+      const flag = state.currentFlag;
+      const d = COUNTRY_DETAILS[flag.id] || {};
+      document.getElementById('collageHintText').textContent = 'คำใบ้: ' + (d.r || 'ทั่วโลก');
+      document.getElementById('btnCollageMoreHint').classList.remove('hidden');
+      const liveEl = document.getElementById('collageLiveMatch');
+      if (liveEl) {
+        liveEl.textContent = 'ส่วนที่ 1 ตอนนี้เหมือน: --%';
+        liveEl.style.background = '#FFF8D6';
+      }
       renderCollageUI();
       showScreen('collage');
       startCollageCamera();
@@ -2746,6 +2793,15 @@
         collageMeterId = null;
       }
     }
+
+    document.getElementById('btnCollageMoreHint').addEventListener('click', () => {
+      playPop();
+      const flag = state.currentFlag;
+      if (!flag) return;
+      const d = COUNTRY_DETAILS[flag.id] || {};
+      document.getElementById('collageHintText').textContent = `คำใบ้: ${d.r || '-'} • เมืองหลวง "${d.c || '-'}"`;
+      document.getElementById('btnCollageMoreHint').classList.add('hidden');
+    });
 
     // เริ่มต้นโหลดสถิติ
     loadStats();
