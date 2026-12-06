@@ -1238,6 +1238,9 @@
         </div>
 
         <input id="collageFileInput" type="file" accept="image/*" class="hidden" />
+                <div id="collageLiveMatch" style="text-align:center; font-size:0.95rem; font-weight:700; background:#FFF8D6; border:2px solid var(--ink); border-radius:999px; padding:5px 14px; align-self:center;">
+          <span>ความเหมือนตอนนี้: --%</span>
+        </div>
         <div class="collage-pills" id="collagePills"></div>
 
         <div class="tip-banner">
@@ -2006,6 +2009,7 @@
       if (video) video.srcObject = null;
       const cVideo = document.getElementById('collageVideo');
       if (cVideo) cVideo.srcObject = null;
+      stopCollageLiveMeter();
     }
 
     document.getElementById('btnRetryCamera').addEventListener('click', () => {
@@ -2169,7 +2173,9 @@
 
     function openQuizScreen() {
       const flag = state.currentFlag;
-      document.getElementById('quizFlagBox').innerHTML = flag.svg;
+      document.getElementById('quizFlagBox').innerHTML = state.mode === 'collage'
+        ? buildCollageSvg(flag, state.slotPhotos, -1, true)
+        : flag.svg;
       document.getElementById('quizFeedback').textContent = '';
       document.getElementById('btnQuizContinue').classList.add('hidden');
 
@@ -2421,23 +2427,32 @@
       return bestIdx;
     }
 
+    let collageUid = 0;
+
     // สร้าง SVG ที่นำภาพถ่ายจริงมาแปะลงในช่องสีของธง
     function buildCollageSvg(flag, photos, activeIdx, isReveal = false) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(flag.svg, 'image/svg+xml');
-      const svgEl = doc.documentElement;
+      collageUid += 1;
+      const uid = collageUid;
+      const host = document.createElement('div');
+      host.innerHTML = flag.svg;
+      const svgEl = host.querySelector('svg');
+      svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+
       const ns = 'http://www.w3.org/2000/svg';
-      const defs = doc.createElementNS(ns, 'defs');
+      const xlinkNs = 'http://www.w3.org/1999/xlink';
+      const defs = document.createElementNS(ns, 'defs');
 
       photos.forEach((dataUrl, idx) => {
         if (!dataUrl) return;
-        const pat = doc.createElementNS(ns, 'pattern');
-        pat.setAttribute('id', `cpat_${flag.id}_${idx}_${isReveal ? 'r' : 'v'}`);
+        const pat = document.createElementNS(ns, 'pattern');
+        pat.setAttribute('id', `cpat_${uid}_${idx}`);
         pat.setAttribute('patternUnits', 'userSpaceOnUse');
         pat.setAttribute('width', '300');
         pat.setAttribute('height', '200');
-        const img = doc.createElementNS(ns, 'image');
+        const img = document.createElementNS(ns, 'image');
         img.setAttribute('href', dataUrl);
+        img.setAttributeNS(xlinkNs, 'xlink:href', dataUrl);
         img.setAttribute('width', '300');
         img.setAttribute('height', '200');
         img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
@@ -2453,29 +2468,30 @@
         const slotIdx = findClosestSlotIdx(fill, flag.colors);
         if (isReveal) {
           if (photos[slotIdx]) {
-            el.setAttribute('fill', `url(#cpat_${flag.id}_${slotIdx}_r)`);
+            el.setAttribute('fill', `url(#cpat_${uid}_${slotIdx})`);
             el.setAttribute('fill-opacity', '1');
           }
         } else if (slotIdx === activeIdx) {
-          // ช่องที่กำลังเลือกถ่าย: โปร่งใสเต็มที่เพื่อให้เห็นภาพกล้องสดๆ ชัดเจน (แม้เคยถ่ายไปแล้ว)
+          // ช่องที่กำลังเลือกถ่าย: โปร่งใสเต็มที่เพื่อให้เห็นภาพกล้องสดๆ ชัดเจน
           el.setAttribute('fill', 'transparent');
           el.setAttribute('stroke', '#FFD93D');
           el.setAttribute('stroke-width', '3');
           el.setAttribute('stroke-dasharray', '7 4');
         } else if (photos[slotIdx]) {
           // ช่องที่เคยถ่ายไว้แล้ว: ทำให้จางลง (opacity 0.32) เพื่อไม่ให้บังมุมกล้องที่กำลังเล็ง
-          el.setAttribute('fill', `url(#cpat_${flag.id}_${slotIdx}_v)`);
+          el.setAttribute('fill', `url(#cpat_${uid}_${slotIdx})`);
           el.setAttribute('fill-opacity', '0.32');
           el.setAttribute('stroke', '#22223B');
           el.setAttribute('stroke-width', '1.5');
         } else {
-          // ช่องอื่นที่ยังไม่ถ่าย: จางๆ พอเห็นโครงธง
-          el.setAttribute('fill-opacity', '0.35');
+          // ช่องอื่นที่ยังไม่ถ่าย: ใช้สีเทากลางแบบจางๆ เพื่อไม่ให้ใบ้สีจริงของธง
+          el.setAttribute('fill', '#64748B');
+          el.setAttribute('fill-opacity', '0.32');
           el.setAttribute('stroke', '#22223B');
           el.setAttribute('stroke-width', '1.5');
         }
       });
-      return new XMLSerializer().serializeToString(svgEl);
+      return svgEl.outerHTML;
     }
 
     function openCollageMode() {
@@ -2486,9 +2502,8 @@
 
     function renderCollageUI() {
       const flag = state.currentFlag;
-      const target = flag.colors[state.activeSlotIdx];
-      document.getElementById('collageTargetDot').style.background = target.hex;
-      document.getElementById('collageTargetName').textContent = 'ถ่าย ' + target.name;
+      document.getElementById('collageTargetDot').classList.add('hidden');
+      document.getElementById('collageTargetName').textContent = 'ประเทศปริศนา ???';
       document.getElementById('collageSvgOverlay').innerHTML = buildCollageSvg(
         flag, state.slotPhotos, state.activeSlotIdx, false
       );
@@ -2502,8 +2517,7 @@
         const isActive = idx === state.activeSlotIdx;
         btn.className = 'collage-pill' + (isActive ? ' active' : '') + (isDone ? ' done' : '');
         btn.innerHTML = `
-          <span class="mini-dot" style="width:14px; height:14px; background:${c.hex};"></span>
-          <span>${c.name}${isDone ? ' (' + state.slotScores[idx] + '%)' : ''}</span>
+          <span>ส่วนที่ ${idx + 1}${isDone ? ' (' + state.slotScores[idx] + '%)' : ''}</span>
         `;
         btn.addEventListener('click', () => {
           playPop();
@@ -2533,6 +2547,7 @@
         state.stream = stream;
         video.srcObject = stream;
         fallback.classList.add('hidden');
+        startCollageLiveMeter();
       } catch (e) {
         fallback.classList.remove('hidden');
       }
@@ -2693,6 +2708,44 @@
       document.getElementById('btnShowCollageFlag').classList.remove('active');
       document.getElementById('revealFlagBox').innerHTML = flag.svg;
     });
+
+    let collageMeterId = null;
+
+    function startCollageLiveMeter() {
+      stopCollageLiveMeter();
+      collageMeterId = setInterval(() => {
+        const video = document.getElementById('collageVideo');
+        if (!video || !video.videoWidth || !state.currentFlag) return;
+        const canvas = document.getElementById('samplerCanvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        canvas.width = 40;
+        canvas.height = 40;
+        const crop = Math.min(video.videoWidth, video.videoHeight) * 0.2;
+        const sx = Math.max(0, (video.videoWidth - crop) / 2);
+        const sy = Math.max(0, (video.videoHeight - crop) / 2);
+        ctx.drawImage(video, sx, sy, crop, crop, 0, 0, 40, 40);
+        const data = ctx.getImageData(0, 0, 40, 40).data;
+        let r = 0, g = 0, b = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          r += data[i]; g += data[i + 1]; b += data[i + 2];
+        }
+        const avgRgb = { r: Math.round(r / 1600), g: Math.round(g / 1600), b: Math.round(b / 1600) };
+        const targetRgb = hexToRgb(state.currentFlag.colors[state.activeSlotIdx].hex);
+        const pct = calcColorMatchPercent(avgRgb, targetRgb);
+        const el = document.getElementById('collageLiveMatch');
+        if (el) {
+          el.textContent = `ส่วนที่ ${state.activeSlotIdx + 1} ตอนนี้เหมือน: ${pct}%`;
+          el.style.background = pct >= 85 ? '#D4F8D9' : (pct >= 70 ? '#FFF8D6' : '#FFE3E3');
+        }
+      }, 250);
+    }
+
+    function stopCollageLiveMeter() {
+      if (collageMeterId) {
+        clearInterval(collageMeterId);
+        collageMeterId = null;
+      }
+    }
 
     // เริ่มต้นโหลดสถิติ
     loadStats();
